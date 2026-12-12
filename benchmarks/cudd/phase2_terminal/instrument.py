@@ -30,12 +30,12 @@ t=replace_once(t,"    U nodes()const{",'''    U probe_peak_slots()const{return p
         auto branch=[&](Id id,unsigned start)->__uint128_t{
             if(!id)return 0;
             if(id==1)return __uint128_t(1)<<(64-start);
-            return cnt[id]<<(nodes_[id].level-start);
+            return cnt[id]<<(nodes_.p[id].level-start);
         };
         for(Id i=2;i<used_;++i){
-            auto n=nodes_[i];cnt[i]=branch(n.lo,n.level+1)+branch(n.hi,n.level+1);
+            auto n=nodes_.p[i];cnt[i]=branch(n.lo,n.level+1)+branch(n.hi,n.level+1);
         }
-        return cnt[root_]<<nodes_[root_].level;
+        return cnt[root_]<<nodes_.p[root_].level;
     }
     U nodes()const{''')
 s=s[:i]+t+s[j:]
