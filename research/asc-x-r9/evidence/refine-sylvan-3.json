@@ -1,0 +1,2118 @@
+{
+  "name": "native (sylvan, 3)",
+  "id": 150830556074,
+  "data": {
+    "status": {
+      "sylvan1/exact": 120,
+      "view/exact": 120,
+      "sylvan4/exact": 120,
+      "r8/exact": 120,
+      "graph/exact": 120,
+      "cache/exact": 120,
+      "sylvan_cache/exact": 120,
+      "plan/exact": 120
+    },
+    "comparisons": [
+      {
+        "family": 3,
+        "op": 0,
+        "candidate": "view",
+        "baseline": "cache",
+        "metric": "cold",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 1.002812161229546,
+        "ci95": [
+          0.953194444967797,
+          1.0350434819501988
+        ],
+        "wins": 15
+      },
+      {
+        "family": 3,
+        "op": 0,
+        "candidate": "view",
+        "baseline": "cache",
+        "metric": "first",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 1.0369634064591242,
+        "ci95": [
+          0.9843725695318112,
+          1.1014162133208054
+        ],
+        "wins": 15
+      },
+      {
+        "family": 3,
+        "op": 0,
+        "candidate": "view",
+        "baseline": "cache",
+        "metric": "repeat",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.0034901000662602433,
+        "ci95": [
+          0.0031493206880567892,
+          0.004092381440959291
+        ],
+        "wins": 0
+      },
+      {
+        "family": 3,
+        "op": 0,
+        "candidate": "view",
+        "baseline": "cache",
+        "metric": "changed",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.9953529093591678,
+        "ci95": [
+          0.9747881045314843,
+          1.0369779184430006
+        ],
+        "wins": 17
+      },
+      {
+        "family": 3,
+        "op": 0,
+        "candidate": "view",
+        "baseline": "cache",
+        "metric": "membership",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 1.454669677061747,
+        "ci95": [
+          1.255559847562587,
+          1.5803009624079292
+        ],
+        "wins": 27
+      },
+      {
+        "family": 3,
+        "op": 0,
+        "candidate": "view",
+        "baseline": "graph",
+        "metric": "cold",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.5742971825711086,
+        "ci95": [
+          0.5011214175369207,
+          0.6376222264729241
+        ],
+        "wins": 0
+      },
+      {
+        "family": 3,
+        "op": 0,
+        "candidate": "view",
+        "baseline": "graph",
+        "metric": "first",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 1.1139915575611383,
+        "ci95": [
+          0.9877904144750894,
+          1.311688207264475
+        ],
+        "wins": 20
+      },
+      {
+        "family": 3,
+        "op": 0,
+        "candidate": "view",
+        "baseline": "graph",
+        "metric": "repeat",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.0014452413701632437,
+        "ci95": [
+          0.0013612298468188508,
+          0.0015344378636073896
+        ],
+        "wins": 0
+      },
+      {
+        "family": 3,
+        "op": 0,
+        "candidate": "view",
+        "baseline": "graph",
+        "metric": "changed",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.6052390071111086,
+        "ci95": [
+          0.5080396342839347,
+          0.688481806689767
+        ],
+        "wins": 0
+      },
+      {
+        "family": 3,
+        "op": 0,
+        "candidate": "view",
+        "baseline": "graph",
+        "metric": "membership",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 9.156428563129605,
+        "ci95": [
+          8.204307797682816,
+          10.20916155103465
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 0,
+        "candidate": "view",
+        "baseline": "plan",
+        "metric": "cold",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 1.6936532703324914,
+        "ci95": [
+          1.642832746680103,
+          1.7435386428626467
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 0,
+        "candidate": "view",
+        "baseline": "plan",
+        "metric": "first",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.9433215381832458,
+        "ci95": [
+          0.9020669629190138,
+          0.9690043830207269
+        ],
+        "wins": 11
+      },
+      {
+        "family": 3,
+        "op": 0,
+        "candidate": "view",
+        "baseline": "plan",
+        "metric": "repeat",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 1.0231530244819498,
+        "ci95": [
+          0.9828526795811955,
+          1.067101898440949
+        ],
+        "wins": 14
+      },
+      {
+        "family": 3,
+        "op": 0,
+        "candidate": "view",
+        "baseline": "plan",
+        "metric": "changed",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 1.0686784797506195,
+        "ci95": [
+          1.0661736601989613,
+          1.0717459400947804
+        ],
+        "wins": 20
+      },
+      {
+        "family": 3,
+        "op": 0,
+        "candidate": "view",
+        "baseline": "plan",
+        "metric": "membership",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 1.062678259880182,
+        "ci95": [
+          0.9538150602384539,
+          1.129887242221355
+        ],
+        "wins": 14
+      },
+      {
+        "family": 3,
+        "op": 0,
+        "candidate": "view",
+        "baseline": "r8",
+        "metric": "cold",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.9959509297132136,
+        "ci95": [
+          0.9555532182185701,
+          1.0451198555331251
+        ],
+        "wins": 14
+      },
+      {
+        "family": 3,
+        "op": 0,
+        "candidate": "view",
+        "baseline": "r8",
+        "metric": "first",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 1.0037977884445035,
+        "ci95": [
+          0.9340717515398943,
+          1.066198601378163
+        ],
+        "wins": 14
+      },
+      {
+        "family": 3,
+        "op": 0,
+        "candidate": "view",
+        "baseline": "r8",
+        "metric": "repeat",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 1.037521835957675,
+        "ci95": [
+          1.0198787554245932,
+          1.0710287980339017
+        ],
+        "wins": 15
+      },
+      {
+        "family": 3,
+        "op": 0,
+        "candidate": "view",
+        "baseline": "r8",
+        "metric": "changed",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 1.0046807623465777,
+        "ci95": [
+          0.9643584207674948,
+          1.0340425022502862
+        ],
+        "wins": 15
+      },
+      {
+        "family": 3,
+        "op": 0,
+        "candidate": "view",
+        "baseline": "r8",
+        "metric": "membership",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.7581974846017131,
+        "ci95": [
+          0.698466972737618,
+          0.8143301913826752
+        ],
+        "wins": 8
+      },
+      {
+        "family": 3,
+        "op": 0,
+        "candidate": "view",
+        "baseline": "sylvan1",
+        "metric": "cold",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 56.33001537072407,
+        "ci95": [
+          48.87471256622481,
+          62.498312078628615
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 0,
+        "candidate": "view",
+        "baseline": "sylvan1",
+        "metric": "first",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 6.001109010049821,
+        "ci95": [
+          5.526979595246822,
+          6.4811998275606335
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 0,
+        "candidate": "view",
+        "baseline": "sylvan1",
+        "metric": "repeat",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.0034590336551326905,
+        "ci95": [
+          0.0031619734257633657,
+          0.004014528805124266
+        ],
+        "wins": 0
+      },
+      {
+        "family": 3,
+        "op": 0,
+        "candidate": "view",
+        "baseline": "sylvan1",
+        "metric": "changed",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 5.020662892431272,
+        "ci95": [
+          4.727011163656936,
+          5.547237468574428
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 0,
+        "candidate": "view",
+        "baseline": "sylvan1",
+        "metric": "membership",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 60.360640889174384,
+        "ci95": [
+          54.47730138292821,
+          66.47332495073113
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 0,
+        "candidate": "view",
+        "baseline": "sylvan4",
+        "metric": "cold",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 103.33007275396669,
+        "ci95": [
+          91.80934427378945,
+          109.65737149053808
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 0,
+        "candidate": "view",
+        "baseline": "sylvan4",
+        "metric": "first",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 6.227763339395995,
+        "ci95": [
+          5.288671675140905,
+          7.206614786927995
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 0,
+        "candidate": "view",
+        "baseline": "sylvan4",
+        "metric": "repeat",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.0030297711045840126,
+        "ci95": [
+          0.0025583573044857043,
+          0.003686961881386277
+        ],
+        "wins": 0
+      },
+      {
+        "family": 3,
+        "op": 0,
+        "candidate": "view",
+        "baseline": "sylvan4",
+        "metric": "changed",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 5.644204877330443,
+        "ci95": [
+          5.480729063832398,
+          5.7965200320411245
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 0,
+        "candidate": "view",
+        "baseline": "sylvan4",
+        "metric": "membership",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 63.49780746543337,
+        "ci95": [
+          53.47504499240033,
+          70.39080418277715
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 0,
+        "candidate": "view",
+        "baseline": "sylvan_cache",
+        "metric": "cold",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 56.14907487605531,
+        "ci95": [
+          49.68238557983363,
+          61.417582076160365
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 0,
+        "candidate": "view",
+        "baseline": "sylvan_cache",
+        "metric": "first",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 6.124519558969304,
+        "ci95": [
+          5.716906955309084,
+          6.861615030984552
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 0,
+        "candidate": "view",
+        "baseline": "sylvan_cache",
+        "metric": "repeat",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.004621278760669146,
+        "ci95": [
+          0.004466045986808049,
+          0.004715775452654263
+        ],
+        "wins": 0
+      },
+      {
+        "family": 3,
+        "op": 0,
+        "candidate": "view",
+        "baseline": "sylvan_cache",
+        "metric": "changed",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 5.160372570469376,
+        "ci95": [
+          4.818817225215885,
+          5.556792459949537
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 0,
+        "candidate": "view",
+        "baseline": "sylvan_cache",
+        "metric": "membership",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 59.85308290303159,
+        "ci95": [
+          56.47917702705569,
+          65.83329288500279
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 1,
+        "candidate": "view",
+        "baseline": "cache",
+        "metric": "cold",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.9225602533050766,
+        "ci95": [
+          0.8866028218121923,
+          0.9484425845603662
+        ],
+        "wins": 11
+      },
+      {
+        "family": 3,
+        "op": 1,
+        "candidate": "view",
+        "baseline": "cache",
+        "metric": "first",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.9234600643732377,
+        "ci95": [
+          0.8961572470268439,
+          0.9456674767778446
+        ],
+        "wins": 10
+      },
+      {
+        "family": 3,
+        "op": 1,
+        "candidate": "view",
+        "baseline": "cache",
+        "metric": "repeat",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.0025027015217213835,
+        "ci95": [
+          0.002188523007471064,
+          0.002730478098689601
+        ],
+        "wins": 0
+      },
+      {
+        "family": 3,
+        "op": 1,
+        "candidate": "view",
+        "baseline": "cache",
+        "metric": "changed",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.961772597158429,
+        "ci95": [
+          0.900019926821554,
+          1.0043667430179133
+        ],
+        "wins": 15
+      },
+      {
+        "family": 3,
+        "op": 1,
+        "candidate": "view",
+        "baseline": "cache",
+        "metric": "membership",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 1.2668100160341784,
+        "ci95": [
+          1.126041262519879,
+          1.3965037090126726
+        ],
+        "wins": 21
+      },
+      {
+        "family": 3,
+        "op": 1,
+        "candidate": "view",
+        "baseline": "graph",
+        "metric": "cold",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.47312937670588684,
+        "ci95": [
+          0.4512119061034259,
+          0.48571130682359676
+        ],
+        "wins": 0
+      },
+      {
+        "family": 3,
+        "op": 1,
+        "candidate": "view",
+        "baseline": "graph",
+        "metric": "first",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.5067055588279699,
+        "ci95": [
+          0.49828423004095074,
+          0.5169914899751203
+        ],
+        "wins": 0
+      },
+      {
+        "family": 3,
+        "op": 1,
+        "candidate": "view",
+        "baseline": "graph",
+        "metric": "repeat",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.0014727562862674928,
+        "ci95": [
+          0.0013652617429327665,
+          0.001615645414130925
+        ],
+        "wins": 0
+      },
+      {
+        "family": 3,
+        "op": 1,
+        "candidate": "view",
+        "baseline": "graph",
+        "metric": "changed",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.32445115646912864,
+        "ci95": [
+          0.2750520932123287,
+          0.3625391267045205
+        ],
+        "wins": 0
+      },
+      {
+        "family": 3,
+        "op": 1,
+        "candidate": "view",
+        "baseline": "graph",
+        "metric": "membership",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 3.265016634784934,
+        "ci95": [
+          2.960753679484064,
+          3.4833046825231424
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 1,
+        "candidate": "view",
+        "baseline": "plan",
+        "metric": "cold",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 1.5772313485637819,
+        "ci95": [
+          1.3562973265024352,
+          1.7274673622737997
+        ],
+        "wins": 29
+      },
+      {
+        "family": 3,
+        "op": 1,
+        "candidate": "view",
+        "baseline": "plan",
+        "metric": "first",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.9063653034178983,
+        "ci95": [
+          0.8891553031941569,
+          0.9384452892838425
+        ],
+        "wins": 13
+      },
+      {
+        "family": 3,
+        "op": 1,
+        "candidate": "view",
+        "baseline": "plan",
+        "metric": "repeat",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.9199372855029303,
+        "ci95": [
+          0.8528646655441531,
+          0.9683914253477158
+        ],
+        "wins": 11
+      },
+      {
+        "family": 3,
+        "op": 1,
+        "candidate": "view",
+        "baseline": "plan",
+        "metric": "changed",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.9829494724487461,
+        "ci95": [
+          0.9656862949113723,
+          1.0148969944720292
+        ],
+        "wins": 15
+      },
+      {
+        "family": 3,
+        "op": 1,
+        "candidate": "view",
+        "baseline": "plan",
+        "metric": "membership",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.908523795954876,
+        "ci95": [
+          0.8708620477511214,
+          0.9752152810112111
+        ],
+        "wins": 10
+      },
+      {
+        "family": 3,
+        "op": 1,
+        "candidate": "view",
+        "baseline": "r8",
+        "metric": "cold",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.9442293420463191,
+        "ci95": [
+          0.9197449695796843,
+          0.9587539544656023
+        ],
+        "wins": 8
+      },
+      {
+        "family": 3,
+        "op": 1,
+        "candidate": "view",
+        "baseline": "r8",
+        "metric": "first",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.976985172140036,
+        "ci95": [
+          0.9341608621121213,
+          1.0341009608983178
+        ],
+        "wins": 11
+      },
+      {
+        "family": 3,
+        "op": 1,
+        "candidate": "view",
+        "baseline": "r8",
+        "metric": "repeat",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 1.0028930293758054,
+        "ci95": [
+          0.9606746931911267,
+          1.0699747940346223
+        ],
+        "wins": 14
+      },
+      {
+        "family": 3,
+        "op": 1,
+        "candidate": "view",
+        "baseline": "r8",
+        "metric": "changed",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 1.038677343053649,
+        "ci95": [
+          1.0260985123854145,
+          1.052352310088803
+        ],
+        "wins": 20
+      },
+      {
+        "family": 3,
+        "op": 1,
+        "candidate": "view",
+        "baseline": "r8",
+        "metric": "membership",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.6533342084835422,
+        "ci95": [
+          0.6189569903160683,
+          0.7173015540052134
+        ],
+        "wins": 3
+      },
+      {
+        "family": 3,
+        "op": 1,
+        "candidate": "view",
+        "baseline": "sylvan1",
+        "metric": "cold",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 51.89222479510137,
+        "ci95": [
+          50.12048015433387,
+          55.436558862977655
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 1,
+        "candidate": "view",
+        "baseline": "sylvan1",
+        "metric": "first",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 2.7119905391453853,
+        "ci95": [
+          2.479621186248132,
+          2.910230686878441
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 1,
+        "candidate": "view",
+        "baseline": "sylvan1",
+        "metric": "repeat",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.003121315491499237,
+        "ci95": [
+          0.0028555851359611576,
+          0.0033120456499890847
+        ],
+        "wins": 0
+      },
+      {
+        "family": 3,
+        "op": 1,
+        "candidate": "view",
+        "baseline": "sylvan1",
+        "metric": "changed",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 1.8919231357835289,
+        "ci95": [
+          1.7674338963791052,
+          2.086685515167833
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 1,
+        "candidate": "view",
+        "baseline": "sylvan1",
+        "metric": "membership",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 41.02456266157312,
+        "ci95": [
+          37.42616444888667,
+          48.44667850626759
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 1,
+        "candidate": "view",
+        "baseline": "sylvan4",
+        "metric": "cold",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 99.94988069485127,
+        "ci95": [
+          96.474185309894,
+          105.06783629199424
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 1,
+        "candidate": "view",
+        "baseline": "sylvan4",
+        "metric": "first",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 3.114812144395727,
+        "ci95": [
+          2.716312636189607,
+          3.349169510888777
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 1,
+        "candidate": "view",
+        "baseline": "sylvan4",
+        "metric": "repeat",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.002979778788424211,
+        "ci95": [
+          0.0028182660359709227,
+          0.003072476463223797
+        ],
+        "wins": 0
+      },
+      {
+        "family": 3,
+        "op": 1,
+        "candidate": "view",
+        "baseline": "sylvan4",
+        "metric": "changed",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 2.204239313694888,
+        "ci95": [
+          1.8477312133652417,
+          2.526871346611921
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 1,
+        "candidate": "view",
+        "baseline": "sylvan4",
+        "metric": "membership",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 41.661948930083135,
+        "ci95": [
+          38.683991171356226,
+          45.33355845392312
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 1,
+        "candidate": "view",
+        "baseline": "sylvan_cache",
+        "metric": "cold",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 52.153575147133346,
+        "ci95": [
+          50.92707616565043,
+          52.80548797283884
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 1,
+        "candidate": "view",
+        "baseline": "sylvan_cache",
+        "metric": "first",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 2.4877086779080595,
+        "ci95": [
+          2.257242028940004,
+          2.726032694988505
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 1,
+        "candidate": "view",
+        "baseline": "sylvan_cache",
+        "metric": "repeat",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.00400835291351585,
+        "ci95": [
+          0.003860589919058499,
+          0.0041458825849540965
+        ],
+        "wins": 0
+      },
+      {
+        "family": 3,
+        "op": 1,
+        "candidate": "view",
+        "baseline": "sylvan_cache",
+        "metric": "changed",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 1.985757409657405,
+        "ci95": [
+          1.827761503685418,
+          2.1402687736982116
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 1,
+        "candidate": "view",
+        "baseline": "sylvan_cache",
+        "metric": "membership",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 42.486101496087805,
+        "ci95": [
+          37.695801153016575,
+          48.645877901759455
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 2,
+        "candidate": "view",
+        "baseline": "cache",
+        "metric": "cold",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 1.1057511109924911,
+        "ci95": [
+          0.9094443069361673,
+          1.4371023407348267
+        ],
+        "wins": 17
+      },
+      {
+        "family": 3,
+        "op": 2,
+        "candidate": "view",
+        "baseline": "cache",
+        "metric": "first",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 1.0355607030726823,
+        "ci95": [
+          1.0018538095913436,
+          1.0965009339317582
+        ],
+        "wins": 17
+      },
+      {
+        "family": 3,
+        "op": 2,
+        "candidate": "view",
+        "baseline": "cache",
+        "metric": "repeat",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.003305260079983474,
+        "ci95": [
+          0.003051744266269063,
+          0.0036097610711129094
+        ],
+        "wins": 0
+      },
+      {
+        "family": 3,
+        "op": 2,
+        "candidate": "view",
+        "baseline": "cache",
+        "metric": "changed",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 1.0238866596456364,
+        "ci95": [
+          0.9613018498811191,
+          1.1125795633749365
+        ],
+        "wins": 18
+      },
+      {
+        "family": 3,
+        "op": 2,
+        "candidate": "view",
+        "baseline": "cache",
+        "metric": "membership",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 1.5218840280742525,
+        "ci95": [
+          1.3601674037351819,
+          1.71604611382339
+        ],
+        "wins": 24
+      },
+      {
+        "family": 3,
+        "op": 2,
+        "candidate": "view",
+        "baseline": "graph",
+        "metric": "cold",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.47135930370635637,
+        "ci95": [
+          0.454480378529463,
+          0.4922927654847654
+        ],
+        "wins": 0
+      },
+      {
+        "family": 3,
+        "op": 2,
+        "candidate": "view",
+        "baseline": "graph",
+        "metric": "first",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.5060418413358704,
+        "ci95": [
+          0.4874021264709799,
+          0.5319032374712152
+        ],
+        "wins": 1
+      },
+      {
+        "family": 3,
+        "op": 2,
+        "candidate": "view",
+        "baseline": "graph",
+        "metric": "repeat",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.0014488383385213408,
+        "ci95": [
+          0.0013618489247296465,
+          0.001563597910999788
+        ],
+        "wins": 0
+      },
+      {
+        "family": 3,
+        "op": 2,
+        "candidate": "view",
+        "baseline": "graph",
+        "metric": "changed",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.29321949817125276,
+        "ci95": [
+          0.29068977831422876,
+          0.2951952829296114
+        ],
+        "wins": 0
+      },
+      {
+        "family": 3,
+        "op": 2,
+        "candidate": "view",
+        "baseline": "graph",
+        "metric": "membership",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 4.4871309355717335,
+        "ci95": [
+          4.444620067288767,
+          4.517789426527307
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 2,
+        "candidate": "view",
+        "baseline": "plan",
+        "metric": "cold",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 1.84040913864945,
+        "ci95": [
+          1.750717991324473,
+          2.0132411418908043
+        ],
+        "wins": 29
+      },
+      {
+        "family": 3,
+        "op": 2,
+        "candidate": "view",
+        "baseline": "plan",
+        "metric": "first",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 1.0350907588725595,
+        "ci95": [
+          0.9415865331364893,
+          1.0954629846287476
+        ],
+        "wins": 19
+      },
+      {
+        "family": 3,
+        "op": 2,
+        "candidate": "view",
+        "baseline": "plan",
+        "metric": "repeat",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 1.096730373602791,
+        "ci95": [
+          0.9980297197028501,
+          1.2537307750721964
+        ],
+        "wins": 16
+      },
+      {
+        "family": 3,
+        "op": 2,
+        "candidate": "view",
+        "baseline": "plan",
+        "metric": "changed",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 1.1454509125356718,
+        "ci95": [
+          1.0642845414573403,
+          1.266404633191813
+        ],
+        "wins": 23
+      },
+      {
+        "family": 3,
+        "op": 2,
+        "candidate": "view",
+        "baseline": "plan",
+        "metric": "membership",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 1.1347881276850653,
+        "ci95": [
+          1.100063284654798,
+          1.2069962045607183
+        ],
+        "wins": 14
+      },
+      {
+        "family": 3,
+        "op": 2,
+        "candidate": "view",
+        "baseline": "r8",
+        "metric": "cold",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 1.0410350412040632,
+        "ci95": [
+          0.9323189646268886,
+          1.107336635308903
+        ],
+        "wins": 15
+      },
+      {
+        "family": 3,
+        "op": 2,
+        "candidate": "view",
+        "baseline": "r8",
+        "metric": "first",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 1.0692392875191383,
+        "ci95": [
+          1.003836701246662,
+          1.155374214743125
+        ],
+        "wins": 17
+      },
+      {
+        "family": 3,
+        "op": 2,
+        "candidate": "view",
+        "baseline": "r8",
+        "metric": "repeat",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 1.046588009167191,
+        "ci95": [
+          0.9423514231790475,
+          1.1156991565386936
+        ],
+        "wins": 16
+      },
+      {
+        "family": 3,
+        "op": 2,
+        "candidate": "view",
+        "baseline": "r8",
+        "metric": "changed",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 1.0028245913107843,
+        "ci95": [
+          0.9210853604669866,
+          1.0772717217480083
+        ],
+        "wins": 18
+      },
+      {
+        "family": 3,
+        "op": 2,
+        "candidate": "view",
+        "baseline": "r8",
+        "metric": "membership",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.7314853386072778,
+        "ci95": [
+          0.689707059851651,
+          0.7622685904846661
+        ],
+        "wins": 5
+      },
+      {
+        "family": 3,
+        "op": 2,
+        "candidate": "view",
+        "baseline": "sylvan1",
+        "metric": "cold",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 53.775690840126046,
+        "ci95": [
+          48.931129163903904,
+          59.69319169673744
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 2,
+        "candidate": "view",
+        "baseline": "sylvan1",
+        "metric": "first",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 4.220882464449499,
+        "ci95": [
+          4.121279074339189,
+          4.423062750888158
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 2,
+        "candidate": "view",
+        "baseline": "sylvan1",
+        "metric": "repeat",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.003420474208252882,
+        "ci95": [
+          0.003174991139671527,
+          0.0038672919822998705
+        ],
+        "wins": 0
+      },
+      {
+        "family": 3,
+        "op": 2,
+        "candidate": "view",
+        "baseline": "sylvan1",
+        "metric": "changed",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 3.2519903018714755,
+        "ci95": [
+          2.9196732501793736,
+          3.617274417834741
+        ],
+        "wins": 29
+      },
+      {
+        "family": 3,
+        "op": 2,
+        "candidate": "view",
+        "baseline": "sylvan1",
+        "metric": "membership",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 66.98696949379053,
+        "ci95": [
+          64.64622685560357,
+          68.42411476871133
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 2,
+        "candidate": "view",
+        "baseline": "sylvan4",
+        "metric": "cold",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 103.46518584091848,
+        "ci95": [
+          90.96266514484834,
+          112.55160439538506
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 2,
+        "candidate": "view",
+        "baseline": "sylvan4",
+        "metric": "first",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 4.0549937301986025,
+        "ci95": [
+          3.6450388494176487,
+          4.380981013712184
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 2,
+        "candidate": "view",
+        "baseline": "sylvan4",
+        "metric": "repeat",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.0033946076608915273,
+        "ci95": [
+          0.0030056315110928373,
+          0.0040737658959306595
+        ],
+        "wins": 0
+      },
+      {
+        "family": 3,
+        "op": 2,
+        "candidate": "view",
+        "baseline": "sylvan4",
+        "metric": "changed",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 3.147940592216033,
+        "ci95": [
+          2.9440591720635636,
+          3.3860056764535647
+        ],
+        "wins": 29
+      },
+      {
+        "family": 3,
+        "op": 2,
+        "candidate": "view",
+        "baseline": "sylvan4",
+        "metric": "membership",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 68.95114986132728,
+        "ci95": [
+          62.024540438985696,
+          73.24493778468448
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 2,
+        "candidate": "view",
+        "baseline": "sylvan_cache",
+        "metric": "cold",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 57.821404623059905,
+        "ci95": [
+          51.61169648342179,
+          62.44224857264303
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 2,
+        "candidate": "view",
+        "baseline": "sylvan_cache",
+        "metric": "first",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 4.076549753753371,
+        "ci95": [
+          3.8257207550749124,
+          4.51020380030048
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 2,
+        "candidate": "view",
+        "baseline": "sylvan_cache",
+        "metric": "repeat",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.004188663488165609,
+        "ci95": [
+          0.003253602424427901,
+          0.004765564199410287
+        ],
+        "wins": 0
+      },
+      {
+        "family": 3,
+        "op": 2,
+        "candidate": "view",
+        "baseline": "sylvan_cache",
+        "metric": "changed",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 3.2278565802430603,
+        "ci95": [
+          2.975872974641066,
+          3.527722133667109
+        ],
+        "wins": 29
+      },
+      {
+        "family": 3,
+        "op": 2,
+        "candidate": "view",
+        "baseline": "sylvan_cache",
+        "metric": "membership",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 65.93137410333215,
+        "ci95": [
+          62.708727472628915,
+          70.54602663610012
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 3,
+        "candidate": "view",
+        "baseline": "cache",
+        "metric": "cold",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.9966261332789021,
+        "ci95": [
+          0.9940302790464679,
+          0.997950394147203
+        ],
+        "wins": 11
+      },
+      {
+        "family": 3,
+        "op": 3,
+        "candidate": "view",
+        "baseline": "cache",
+        "metric": "first",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.9974945320275929,
+        "ci95": [
+          0.9949334565940833,
+          0.9988338536294684
+        ],
+        "wins": 11
+      },
+      {
+        "family": 3,
+        "op": 3,
+        "candidate": "view",
+        "baseline": "cache",
+        "metric": "repeat",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.0000193327892542788,
+        "ci95": [
+          0.00001853427301652712,
+          0.00001976941403571783
+        ],
+        "wins": 0
+      },
+      {
+        "family": 3,
+        "op": 3,
+        "candidate": "view",
+        "baseline": "cache",
+        "metric": "changed",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 1.0114131838937095,
+        "ci95": [
+          1.009442660206428,
+          1.0131720937414008
+        ],
+        "wins": 29
+      },
+      {
+        "family": 3,
+        "op": 3,
+        "candidate": "view",
+        "baseline": "cache",
+        "metric": "membership",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.9410722696996817,
+        "ci95": [
+          0.918725385522392,
+          0.972749401511208
+        ],
+        "wins": 10
+      },
+      {
+        "family": 3,
+        "op": 3,
+        "candidate": "view",
+        "baseline": "graph",
+        "metric": "cold",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.3578095148368609,
+        "ci95": [
+          0.357590912188868,
+          0.3580788336063821
+        ],
+        "wins": 0
+      },
+      {
+        "family": 3,
+        "op": 3,
+        "candidate": "view",
+        "baseline": "graph",
+        "metric": "first",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.356786032279532,
+        "ci95": [
+          0.35655909307338696,
+          0.3570758332751875
+        ],
+        "wins": 0
+      },
+      {
+        "family": 3,
+        "op": 3,
+        "candidate": "view",
+        "baseline": "graph",
+        "metric": "repeat",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.00001873064050742396,
+        "ci95": [
+          0.000017920693507594628,
+          0.000019577194022634804
+        ],
+        "wins": 0
+      },
+      {
+        "family": 3,
+        "op": 3,
+        "candidate": "view",
+        "baseline": "graph",
+        "metric": "changed",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.20057730588174003,
+        "ci95": [
+          0.19961869721920056,
+          0.20190061617308522
+        ],
+        "wins": 0
+      },
+      {
+        "family": 3,
+        "op": 3,
+        "candidate": "view",
+        "baseline": "graph",
+        "metric": "membership",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 1.7387124207362374,
+        "ci95": [
+          1.637602440715423,
+          1.9247154309403305
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 3,
+        "candidate": "view",
+        "baseline": "plan",
+        "metric": "cold",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 1.0046667100986435,
+        "ci95": [
+          1.0001132354286126,
+          1.0081701808011014
+        ],
+        "wins": 23
+      },
+      {
+        "family": 3,
+        "op": 3,
+        "candidate": "view",
+        "baseline": "plan",
+        "metric": "first",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.9955702830358715,
+        "ci95": [
+          0.9910734783535087,
+          0.9989873493478854
+        ],
+        "wins": 11
+      },
+      {
+        "family": 3,
+        "op": 3,
+        "candidate": "view",
+        "baseline": "plan",
+        "metric": "repeat",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 1.003582056924445,
+        "ci95": [
+          0.999404017986134,
+          1.0060325639996421
+        ],
+        "wins": 17
+      },
+      {
+        "family": 3,
+        "op": 3,
+        "candidate": "view",
+        "baseline": "plan",
+        "metric": "changed",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 1.0042838275904418,
+        "ci95": [
+          0.9971525989168183,
+          1.0120587709343158
+        ],
+        "wins": 20
+      },
+      {
+        "family": 3,
+        "op": 3,
+        "candidate": "view",
+        "baseline": "plan",
+        "metric": "membership",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 1.0933041992992862,
+        "ci95": [
+          0.9677003852994672,
+          1.2625643880404398
+        ],
+        "wins": 20
+      },
+      {
+        "family": 3,
+        "op": 3,
+        "candidate": "view",
+        "baseline": "r8",
+        "metric": "cold",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.9955742046089162,
+        "ci95": [
+          0.9917740379628773,
+          0.9989110196758743
+        ],
+        "wins": 9
+      },
+      {
+        "family": 3,
+        "op": 3,
+        "candidate": "view",
+        "baseline": "r8",
+        "metric": "first",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.996345616608204,
+        "ci95": [
+          0.9924123331446421,
+          0.9995734225921743
+        ],
+        "wins": 11
+      },
+      {
+        "family": 3,
+        "op": 3,
+        "candidate": "view",
+        "baseline": "r8",
+        "metric": "repeat",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.9989718444791483,
+        "ci95": [
+          0.9966316390532131,
+          1.000364837619701
+        ],
+        "wins": 10
+      },
+      {
+        "family": 3,
+        "op": 3,
+        "candidate": "view",
+        "baseline": "r8",
+        "metric": "changed",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 1.0044570000377422,
+        "ci95": [
+          0.9980193361294809,
+          1.0142858786562334
+        ],
+        "wins": 14
+      },
+      {
+        "family": 3,
+        "op": 3,
+        "candidate": "view",
+        "baseline": "r8",
+        "metric": "membership",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.8864667813451395,
+        "ci95": [
+          0.8248440062718111,
+          0.9778303883549522
+        ],
+        "wins": 9
+      },
+      {
+        "family": 3,
+        "op": 3,
+        "candidate": "view",
+        "baseline": "sylvan1",
+        "metric": "cold",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 52.077164470101685,
+        "ci95": [
+          51.52698363678404,
+          52.57645715663501
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 3,
+        "candidate": "view",
+        "baseline": "sylvan1",
+        "metric": "first",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 49.94692642331878,
+        "ci95": [
+          49.464463929726314,
+          50.29899827316654
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 3,
+        "candidate": "view",
+        "baseline": "sylvan1",
+        "metric": "repeat",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 14.438424015234467,
+        "ci95": [
+          14.200208488602419,
+          14.744816441591782
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 3,
+        "candidate": "view",
+        "baseline": "sylvan1",
+        "metric": "changed",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 53.49047705413801,
+        "ci95": [
+          52.87652405116776,
+          53.96569938756304
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 3,
+        "candidate": "view",
+        "baseline": "sylvan1",
+        "metric": "membership",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 5.8585378517680455,
+        "ci95": [
+          5.538865206284873,
+          6.359290090110437
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 3,
+        "candidate": "view",
+        "baseline": "sylvan4",
+        "metric": "cold",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 61.02103648539504,
+        "ci95": [
+          60.51154679252792,
+          61.82057642092646
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 3,
+        "candidate": "view",
+        "baseline": "sylvan4",
+        "metric": "first",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 56.05912495901779,
+        "ci95": [
+          55.25319180875553,
+          56.93927582249011
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 3,
+        "candidate": "view",
+        "baseline": "sylvan4",
+        "metric": "repeat",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 2.7347411226388103,
+        "ci95": [
+          1.2746095822354582,
+          11.164213496989476
+        ],
+        "wins": 26
+      },
+      {
+        "family": 3,
+        "op": 3,
+        "candidate": "view",
+        "baseline": "sylvan4",
+        "metric": "changed",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 64.47828008267143,
+        "ci95": [
+          64.43896917803298,
+          64.50649684478573
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 3,
+        "candidate": "view",
+        "baseline": "sylvan4",
+        "metric": "membership",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 7.862327378281197,
+        "ci95": [
+          7.590281685409963,
+          8.341495122506386
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 3,
+        "candidate": "view",
+        "baseline": "sylvan_cache",
+        "metric": "cold",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 52.66295287913948,
+        "ci95": [
+          52.393201920171165,
+          53.14357787723821
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 3,
+        "candidate": "view",
+        "baseline": "sylvan_cache",
+        "metric": "first",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 50.53906376282883,
+        "ci95": [
+          50.25362064122639,
+          51.10798552625221
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 3,
+        "candidate": "view",
+        "baseline": "sylvan_cache",
+        "metric": "repeat",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 0.00003420049152059406,
+        "ci95": [
+          0.00003213349557314802,
+          0.00003694562406595426
+        ],
+        "wins": 0
+      },
+      {
+        "family": 3,
+        "op": 3,
+        "candidate": "view",
+        "baseline": "sylvan_cache",
+        "metric": "changed",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 59.78292009731267,
+        "ci95": [
+          59.40206955250039,
+          60.37425526958179
+        ],
+        "wins": 30
+      },
+      {
+        "family": 3,
+        "op": 3,
+        "candidate": "view",
+        "baseline": "sylvan_cache",
+        "metric": "membership",
+        "pairs": 30,
+        "seeds": 3,
+        "ratio": 5.942994578952671,
+        "ci95": [
+          5.7278732244778086,
+          6.32868230379724
+        ],
+        "wins": 30
+      }
+    ]
+  }
+}

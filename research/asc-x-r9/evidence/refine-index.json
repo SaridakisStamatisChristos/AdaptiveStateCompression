@@ -1,0 +1,296 @@
+{
+  "run": 49035899686,
+  "source_commit": "c92bf3be0dd40eb5f17472b5ad622ba04ba8cb2c",
+  "counts": {
+    "exact": 11940,
+    "resource": 120
+  },
+  "by": {
+    "cudd/cold": {
+      "wins": 27,
+      "cells": 27,
+      "min": 2.461170777895103,
+      "max": 687.4325253507936
+    },
+    "cudd/first": {
+      "wins": 23,
+      "cells": 27,
+      "min": 0.014294767697580436,
+      "max": 921.7535976213852
+    },
+    "cudd/repeat": {
+      "wins": 3,
+      "cells": 27,
+      "min": 0.000008801275678139717,
+      "max": 1.5978694756157805
+    },
+    "cudd/changed": {
+      "wins": 23,
+      "cells": 27,
+      "min": 0.008336351707475426,
+      "max": 1266.6010789573595
+    },
+    "cudd/membership": {
+      "wins": 25,
+      "cells": 27,
+      "min": 0.24373478458495818,
+      "max": 51.65307835695104
+    },
+    "sylvan/cold": {
+      "wins": 24,
+      "cells": 24,
+      "min": 9.895054282494607,
+      "max": 9318.661181706399
+    },
+    "sylvan/first": {
+      "wins": 20,
+      "cells": 24,
+      "min": 0.03542896499858077,
+      "max": 1727.2733974810526
+    },
+    "sylvan/repeat": {
+      "wins": 5,
+      "cells": 24,
+      "min": 0.00003420049152059406,
+      "max": 4.3463704553013915
+    },
+    "sylvan/changed": {
+      "wins": 20,
+      "cells": 24,
+      "min": 0.011911723831289352,
+      "max": 2101.524347030944
+    },
+    "sylvan/membership": {
+      "wins": 22,
+      "cells": 24,
+      "min": 0.31694653244207976,
+      "max": 78.74789831729062
+    }
+  },
+  "symbol": {
+    "sylvan/0/cold": 647.135,
+    "sylvan/0/first": 39.496,
+    "sylvan/0/repeat": 4.075,
+    "sylvan/0/changed": 214.601,
+    "sylvan/0/membership": 1.452,
+    "sylvan/1/cold": 561.269,
+    "sylvan/1/first": 30.549,
+    "sylvan/1/repeat": 4.017,
+    "sylvan/1/changed": 150.89,
+    "sylvan/1/membership": 0.317,
+    "sylvan/2/cold": 710.756,
+    "sylvan/2/first": 44.697,
+    "sylvan/2/repeat": 4.346,
+    "sylvan/2/changed": 163.095,
+    "sylvan/2/membership": 0.802,
+    "sylvan/3/cold": 1300.034,
+    "sylvan/3/first": 79.567,
+    "sylvan/3/repeat": 0.575,
+    "sylvan/3/changed": 69.568,
+    "sylvan/3/membership": 1.653,
+    "cudd/0/cold": 144.337,
+    "cudd/0/first": 6.042,
+    "cudd/0/repeat": 1.598,
+    "cudd/0/changed": 75.546,
+    "cudd/0/membership": 1.102,
+    "cudd/1/cold": 145.813,
+    "cudd/1/first": 5.317,
+    "cudd/1/repeat": 1.502,
+    "cudd/1/changed": 36.869,
+    "cudd/1/membership": 0.244,
+    "cudd/2/cold": 145.214,
+    "cudd/2/first": 8.642,
+    "cudd/2/repeat": 1.498,
+    "cudd/2/changed": 55.378,
+    "cudd/2/membership": 0.596,
+    "cudd/3/cold": 138.417,
+    "cudd/3/first": 19.27,
+    "cudd/3/repeat": 0.139,
+    "cudd/3/changed": 19.708,
+    "cudd/3/membership": 1.119
+  },
+  "jobs": [
+    {
+      "name": "portable (ubuntu-24.04, g++, OFF)",
+      "id": 150830555628,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "portable (ubuntu-24.04, clang++, ON)",
+      "id": 150830555838,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "portable (windows-2022, default, OFF)",
+      "id": 150830555871,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "native (cudd, 2)",
+      "id": 150830555914,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "native (cudd, 0)",
+      "id": 150830555930,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "native (cudd, 3)",
+      "id": 150830555936,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "native (sylvan, 4)",
+      "id": 150830555972,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "native (sylvan, 2)",
+      "id": 150830555977,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "native (cudd, 1)",
+      "id": 150830556008,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "native (sylvan, 5)",
+      "id": 150830556014,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "native (sylvan, 1)",
+      "id": 150830556022,
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "name": "native (sylvan, 6)",
+      "id": 150830556023,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "native (sylvan, 0)",
+      "id": 150830556033,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "native (cudd, 5)",
+      "id": 150830556041,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "native (sylvan, 3)",
+      "id": 150830556074,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "native (cudd, 4)",
+      "id": 150830556091,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "native (cudd, 6)",
+      "id": 150830556097,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "r91-cudd-1",
+      "id": 16643650987,
+      "size_in_bytes": 44210,
+      "expired": false
+    },
+    {
+      "name": "r91-cudd-3",
+      "id": 16643421582,
+      "size_in_bytes": 51202,
+      "expired": false
+    },
+    {
+      "name": "r91-sylvan-3",
+      "id": 16643342217,
+      "size_in_bytes": 54806,
+      "expired": false
+    },
+    {
+      "name": "r91-sylvan-5",
+      "id": 16643201697,
+      "size_in_bytes": 53889,
+      "expired": false
+    },
+    {
+      "name": "r91-cudd-2",
+      "id": 16643171912,
+      "size_in_bytes": 49981,
+      "expired": false
+    },
+    {
+      "name": "r91-cudd-6",
+      "id": 16643082184,
+      "size_in_bytes": 49582,
+      "expired": false
+    },
+    {
+      "name": "r91-sylvan-2",
+      "id": 16643063069,
+      "size_in_bytes": 51948,
+      "expired": false
+    },
+    {
+      "name": "r91-sylvan-0",
+      "id": 16642928635,
+      "size_in_bytes": 53524,
+      "expired": false
+    },
+    {
+      "name": "r91-sylvan-4",
+      "id": 16642832151,
+      "size_in_bytes": 52046,
+      "expired": false
+    },
+    {
+      "name": "r91-cudd-5",
+      "id": 16642828904,
+      "size_in_bytes": 49579,
+      "expired": false
+    },
+    {
+      "name": "r91-sylvan-6",
+      "id": 16642737391,
+      "size_in_bytes": 52837,
+      "expired": false
+    },
+    {
+      "name": "r91-cudd-0",
+      "id": 16642547952,
+      "size_in_bytes": 49163,
+      "expired": false
+    },
+    {
+      "name": "r91-cudd-4",
+      "id": 16642389256,
+      "size_in_bytes": 48042,
+      "expired": false
+    }
+  ]
+}
