@@ -1,0 +1,81 @@
+name: ASC qualification
+on:
+  push:
+    branches: [main, 'feature/**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: asc-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native:
+    name: ${{ matrix.preset }} full suite
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-24.04, preset: linux-gcc}
+          - {os: ubuntu-24.04, preset: linux-portable}
+          - {os: windows-2022, preset: windows-msvc}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check generated headers
+        run: python tools/consolidate.py --check
+      - name: Configure
+        run: cmake --preset ${{ matrix.preset }}
+      - name: Build
+        run: cmake --build --preset ${{ matrix.preset }} --parallel 2
+      - name: Full regression matrix
+        run: ctest --preset ${{ matrix.preset }} --parallel 2 --output-on-failure
+  symbolic-only:
+    name: Independent symbolic installation
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: cmake -S . -B build-symbolic -DASC_BUILD_FULL=OFF -DASC_BUILD_TESTS=ON -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build-symbolic --config Release --parallel 2
+      - run: ctest --test-dir build-symbolic -C Release --output-on-failure
+      - run: cmake --install build-symbolic --config Release --prefix install-symbolic
+  sanitizer:
+    name: ${{ matrix.kind }} targeted checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {kind: ASan-UBSan, compiler: clang++, flags: 'address,undefined', pattern: 'maintenance_|asc_rc2_contract|asc_v15_diagnostics|asc_rc2_minkowski$'}
+          - {kind: TSan, compiler: g++, flags: thread, pattern: 'asc_port_v13_test'}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Configure instrumentation
+        run: cmake -S . -B build-san -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_CXX_COMPILER=${{ matrix.compiler }} -DASC_SANITIZER=${{ matrix.flags }}
+      - name: Build targeted executables
+        shell: bash
+        run: |
+          if [[ '${{ matrix.kind }}' == 'TSan' ]]; then
+            cmake --build build-san --target asc_port_v13_test --parallel 2
+          else
+            cmake --build build-san --target asc_maintenance_modes maintenance_symbolic asc_rc2_contract asc_v15_diagnostics asc_rc2_minkowski --parallel 2
+          fi
+      - name: Instrumented tests
+        run: ctest --test-dir build-san -R '${{ matrix.pattern }}' --output-on-failure
+        env:
+          ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
+          UBSAN_OPTIONS: halt_on_error=1
+          TSAN_OPTIONS: halt_on_error=1

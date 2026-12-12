@@ -1,0 +1,20 @@
+[0/2] Re-checking globbed directories...
+[1/57] Building CXX object CMakeFiles/v15_diagram.dir/tests/v15_diagram.cpp.o
+[2/57] Building CXX object CMakeFiles/v15_large_graph.dir/tests/v15_large_graph.cpp.o
+[3/57] Building CXX object CMakeFiles/asc_v15_diagnostics.dir/tests/v15_diagnostics.cpp.o
+[4/57] Building CXX object CMakeFiles/asc_contract.dir/tests/contract.cpp.o
+[5/57] Building CXX object CMakeFiles/asc_rc2_contract.dir/tests/rc2_contract.cpp.o
+[6/57] Building CXX object CMakeFiles/asc_rc2_large_graph.dir/tests/rc2_large_graph.cpp.o
+[7/57] Building CXX object CMakeFiles/asc_rc2_minkowski.dir/tests/rc2_minkowski.cpp.o
+[8/57] Building CXX object CMakeFiles/asc_original_contract.dir/tests/original_contract.cpp.o
+[9/57] Building CXX object CMakeFiles/asc_fault_injection.dir/tests/fault_injection.cpp.o
+[10/57] Building CXX object CMakeFiles/asc_port_compiler_modes_test.dir/tests/ported/compiler-modes-test.cpp.o
+[11/57] Building CXX object CMakeFiles/asc_port_decomposition_test.dir/tests/ported/decomposition-test.cpp.o
+[12/57] Building CXX object CMakeFiles/asc_port_holdout_test.dir/tests/ported/holdout-test.cpp.o
+[13/57] Building CXX object CMakeFiles/asc_port_index_test.dir/tests/ported/index-test.cpp.o
+[14/57] Building CXX object CMakeFiles/asc_port_hybrid_test.dir/tests/ported/hybrid-test.cpp.o
+[15/57] Building CXX object CMakeFiles/asc_port_new_structural_test.dir/tests/ported/new-structural-test.cpp.o
+[16/57] Building CXX object CMakeFiles/asc_port_structural_test.dir/tests/ported/structural-test.cpp.o
+[17/57] Building CXX object CMakeFiles/asc_port_planner_test.dir/tests/ported/planner-test.cpp.o
+[18/57] Building CXX object CMakeFiles/asc_port_v10_test.dir/tests/ported/v10-test.cpp.o
+[19/57] Building CXX object CMakeFiles/asc_port_test.dir/tests/ported/test.cpp.o

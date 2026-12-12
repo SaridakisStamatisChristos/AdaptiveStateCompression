@@ -34,7 +34,7 @@ struct Window {
         }
         return -1;
     }
-    int reduce(Mode m){
+    int reduce(ExecutionMode m){
         U total=0;
         bool overflow=false;
         for(U i=0;i<n;++i){
@@ -52,7 +52,7 @@ struct Window {
         for(int pass=0;pass<4;++pass){
             trim();
             if(!n)return 0;
-            if(m!="basic" && m!="noband"){
+            if(m!=ExecutionMode::basic && m!=ExecutionMode::noband){
                 while(n && *a<=hi-lo+1){
                     if(*a>=lo)return 1;
                     lo-=*a++;
@@ -69,10 +69,10 @@ struct Window {
                 if(lo>hi)return 0;
                 for(U i=0;i<n;++i)a[i]/=g;
             }
-            if(m=="basic")break;
+            if(m==ExecutionMode::basic)break;
             U prior=stats.offsets;
-            if(m!="nooffset"){
-                int result=offset(m!="noshift");
+            if(m!=ExecutionMode::nooffset){
+                int result=offset(m!=ExecutionMode::noshift);
                 if(result>=0)return result;
             }
             if(prior==stats.offsets && g==1)break;
@@ -81,6 +81,7 @@ struct Window {
         if(!n)return 0;
         return -1;
     }
+    int reduce(Mode mode){return reduce(parse_mode(mode));}
     Input expand(U* start){
         U* suffix=a;
         U width=hi-lo,covered=0;
@@ -136,17 +137,20 @@ inline int probe(Input a,U t,Budget& b,U limit=2048){
     }
     return 0;
 }
-inline Mode backend(Input a,U t,Budget& b){
+inline ExecutionMode select_backend(Input a,U t,Budget& b){
     U words=t/64+1,n=a.size();
     if(n<=42 && n>=2 && b.fits(U(1)<<(n/2),8) &&
         (!b.fits(words,8) || static_cast<double>(words)*static_cast<double>(n)>16.0*static_cast<
-            double>(U(1)<<((n+1)/2))))return "mitm";
+            double>(U(1)<<((n+1)/2))))return ExecutionMode::mitm;
     if(n>=16 && n<=44 && !b.fits(words,8) && (n>42 || !b.fits(U(1)<<(n/2),
-        8)) && b.fits(U(1)<<((n+3)/4),64))return "quarter";
-    if(b.fits(words,8) && words<=128)return "dense";
+        8)) && b.fits(U(1)<<((n+3)/4),64))return ExecutionMode::quarter;
+    if(b.fits(words,8) && words<=128)return ExecutionMode::dense;
     // Runs preserve contiguous ranges more compactly than blocks. Use local
     // run-to-dense switching by default; blocks remain an explicit backend.
-    return "local";
+    return ExecutionMode::local;
+}
+inline Mode backend(Input weights,U target,Budget& budget){
+    return mode_name(select_backend(weights,target,budget));
 }
 // Portable modular product, with an optional native double-width fast path.
 inline U mulmod(U a,U b,U m){
@@ -228,7 +232,7 @@ inline int small_alphabet(Input a,U t){
         std::swap(c[i],c[j]);
         std::swap(v[i],v[j]);
     }
-    U work=1,limit=n==3?4097:8192;
+    U work=1,limit=n==3?detail::triple_scan_limit:detail::count_scan_limit;
     for(U i=0;i<n-2;++i){
         if(c[i]>=limit || c[i]+1>limit/work)return -1;
         work*=c[i]+1;
@@ -379,7 +383,7 @@ inline int wide_residue(Input a,U t,U mod,Stats& z){
 // Only run an early wide sieve when sampled weights exhibit a narrow
 // residue distribution. The full cyclic scan, never the sample, certifies.
 inline int quick_wide(Input a,U t,Stats& z){
-    if(a.size()<64 || a.size()>4096 || t<(U(1)<<30))return -1;
+    if(a.size()<64 || a.size()>4096 || t<detail::wide_target)return -1;
     for(U m:{U(509),U(1021),U(4093)}){
         bool promising=true;
         for(U i:{U(0),U(1),U(2),U(a.size()/2),U(a.size()-1)}){
@@ -397,7 +401,8 @@ inline int quick_wide(Input a,U t,Stats& z){
     return -1;
 }
 inline int search_portfolio(Input a,U t,Budget& b,bool late=false){
-    if(a.size()<16 || a.size()>4096 || t<(U(1)<<20) || !std::is_sorted(a.begin(),a.end()))return -1;
+    if(a.size()<16 || a.size()>4096 || t<detail::structured_target || !std::is_sorted(a.begin(),
+        a.end()))return -1;
     U n=a.size(),distinct=1,total=0;
     bool gap=false;
     if(!late && n<43 && a.front() && a.back()/a.front()<16)return -1;
@@ -428,7 +433,7 @@ inline int search_portfolio(Input a,U t,Budget& b,bool late=false){
 // if exactly one subset of it is compatible with the target residue.
 // A candidate modulus is only a hint; the full divisibility scan is proof.
 inline int congruence_peel(U* a,U& n,U& t,Stats& z){
-    if(n<8 || t<(U(1)<<20))return -1;
+    if(n<8 || t<detail::structured_target)return -1;
     for(int pass=0;pass<4 && n>=8;++pass){
         U g1=a[0],g2=a[n-1];
         for(U i=1;i<4;++i){
@@ -499,7 +504,7 @@ inline int congruence_peel(U* a,U& n,U& t,Stats& z){
 // Replacing B by P+N+1 is injective on the relevant residual interval.
 // Arithmetic below uses the unsigned floor quotient to avoid overflow.
 inline int radix(U* a,U n,U& t,Stats& z){
-    if(n<3 || t<(U(1)<<30) || a[0]<256)return -1;
+    if(n<3 || t<detail::wide_target || a[0]<256)return -1;
     U min=a[0],pow2=std::bit_floor(min),pow10=1;
     while(pow10<=min/10)pow10*=10;
     std::array<U,6> bases{min,pow2,pow10,pow2/2,

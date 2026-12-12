@@ -1,0 +1,5 @@
+[0/2] Re-checking globbed directories...
+[1/5] Building CXX object CMakeFiles/maintenance_symbolic.dir/tests/maintenance_symbolic.cpp.o
+[2/5] Linking CXX executable maintenance_symbolic
+[3/5] Building CXX object CMakeFiles/asc_maintenance_modes.dir/tests/maintenance_modes.cpp.o
+[4/5] Linking CXX executable asc_maintenance_modes
