@@ -1,0 +1,10 @@
+#include "r10.hpp"
+#include <cassert>
+#include <random>
+#include <set>
+#include <iostream>
+using namespace ascx;
+using r10::Engine;
+int main(){std::mt19937_64 g(0xacc10);size_t probes=0,ops=0;for(int t=0;t<3000;++t){std::vector<U>w;for(int i=0;i<9;++i)w.push_back(t%4==0?g()%32:t%4==1?g():t%4==2?MAX-g()%128:g()%1000000);std::set<U> e{0};for(U x:w){auto z=e;for(U y:e)if(y<=MAX-x)z.insert(y+x);e.swap(z);}auto v=r10::sparse_build(w);assert(v==std::vector<U>(e.begin(),e.end()));for(bool hash:{false,true}){auto x=Engine::build(w,hash);assert(x.count()==(Count{e.size(),false}));for(U a:e){assert(x.query(a));++probes;}for(int k=0;k<32;++k){U a=g();assert(x.query(a)==e.contains(a));++probes;}}}
+for(int t=0;t<300;++t){std::vector<U>a,b;for(int i=0;i<6;++i){a.push_back(g()%1000000);b.push_back(g()%1000000);}r10::Session m({a,b},128,1);auto x=m.operand(0),y=m.operand(1);auto p=r8::Portfolio::build(a),q=r8::Portfolio::build(b);for(auto op:{Op::unite,Op::intersect,Op::difference,Op::minkowski}){auto z=m.compose(x,y,op),zz=m.compose(x,y,op);assert(z.id==zz.id);auto truth=r8::Portfolio::compose(p,q,op);assert(m.count(z)==truth.count());for(U v:truth.values(10000))assert(m.query(z,v));m.clear_cache();auto again=m.compose(x,y,op);assert(m.count(again)==m.count(z));auto self=m.compose(z,z,Op::difference);assert(m.count(self)==(Count{0,false}));++ops;}}
+std::vector<U>a,b,c;for(unsigned i=0;i<20;++i){a.push_back(U(1)<<(3*i));b.push_back(U(3)<<(3*i));c.push_back(U(2)<<(3*i));}r10::Session s({a,b,c});auto z=s.compose(s.operand(0),s.operand(1),Op::minkowski);assert(s.count(z)==(Count{U(1)<<40,false}));assert(s.query(z,4)&&!s.query(z,2));r10::Session other({a});bool rejected=false;try{(void)other.query(z,0);}catch(const std::invalid_argument&){rejected=true;}assert(rejected);r10::Session limited({{1},{2}},2);rejected=false;try{(void)limited.compose(limited.operand(0),limited.operand(1),Op::unite);}catch(const AlgebraResource&){rejected=true;}assert(rejected&&limited.query(limited.operand(0),1));std::cout<<probes<<" oracle probes; "<<ops<<" chained/cache/collision cases; symbolic and ownership PASS\n";}
