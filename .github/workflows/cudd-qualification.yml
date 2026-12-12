@@ -21,7 +21,8 @@ jobs:
           cd "$RUNNER_TEMP/cudd"
           git checkout --detach f54f533303640afd5dbe47a05ebeabb3066f2a25
           test "$(git rev-parse HEAD)" = f54f533303640afd5dbe47a05ebeabb3066f2a25
-          ./configure --prefix="$RUNNER_TEMP/cudd-install" --enable-static --disable-shared CFLAGS="-O3 -DNDEBUG"
+          autoreconf -fi
+          ./configure --prefix="$RUNNER_TEMP/cudd-install" --enable-static --disable-shared CFLAGS="-O3 -DNDEBUG -std=gnu11"
           make -j2
           make install
       - name: Compile native comparison
