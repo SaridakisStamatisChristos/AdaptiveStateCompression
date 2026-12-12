@@ -1,5 +1,5 @@
 {
-  "status": "EXECUTION_CLOSED_SCOPED_QUALIFICATION",
+  "status": "TERMINAL_QUALIFICATION_IN_PROGRESS",
   "baseline": "796b42644cbaf2b1f9244cba498b259ab0521312",
   "parent": "572ecfff2dd36b1b18d5c55ee25e5a7e79d17006",
   "branch": "research/cudd-qualification-phase-ii",
@@ -61,6 +61,13 @@
       "status": "VERIFIED",
       "smoke": 56,
       "exact": 1680
+    },
+    "terminal": {
+      "id": 48998746842,
+      "status": "IN_PROGRESS",
+      "source": "b9e6b5ea1e869fdf4220d3df1aec446e61db53a1",
+      "previous_compile_failure": 48998641862,
+      "notes": "Diagnostic-only const-access compile fix; no protocol or production changes."
     }
   },
   "campaigns": {
@@ -107,10 +114,15 @@
         "six seeded ASC/CUDD native high-capacity paired builds, 1,239,648 local checks, finite mathematical checks, dynamic and substitution timeouts"
       ],
       "remaining": [
-        "original external weight vectors and logs unavailable",
         "high-capacity algebra and exact resource-exhaustion thresholds not exhaustively mapped",
         "peak node accounting unavailable for original ASC/carry"
-      ]
+      ],
+      "scope_amendment": {
+        "approval": "Owner explicitly removed original reviewer scripts, seeds and logs from qualification requirements.",
+        "protocol": "benchmarks/cudd/phase2_terminal/PROTOCOL.md",
+        "commit": "da67aca2da4a402d5025b5e7d28f445c27bc48a5",
+        "limitation": "Independent seeded experiments, not literal external replication."
+      }
     },
     "Q6": {
       "status": "VERIFIED",
@@ -132,7 +144,7 @@
     }
   },
   "recovery": {
-    "next": "External reviewer may reproduce from final audit package. If original external weights/logs become available, reproduce exact external instances; if requested, add separate instrumented peak-node and high-capacity algebra study without changing frozen production baseline. Do not merge.",
+    "next": "Collect terminal workflow 48998746842 artifacts; verify full coverage and semantic status, publish measurements and close Q1/Q5 on evidence. External reviewer scripts are not required. Do not merge.",
     "raw_dir": "evidence/cudd-phase2",
     "summary": "evidence/cudd-phase2/FINAL-RESULTS.md",
     "commands": [
