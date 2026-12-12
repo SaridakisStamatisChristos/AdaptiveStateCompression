@@ -1,0 +1,50 @@
+name: ASC-X pinned Sylvan comparison
+on:
+  push:
+    branches: [research/asc-x-dominance]
+    paths:
+      - 'research/asc-x-sylvan/**'
+      - '.github/workflows/ascx-sylvan.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sylvan:
+    strategy:
+      fail-fast: false
+      matrix:
+        family: [0,1,2,3,4,5,6]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Configure pinned native libraries
+        run: cmake -S research/asc-x-sylvan -B build/sylvan -DCMAKE_BUILD_TYPE=Release
+      - name: Build comparator
+        run: cmake --build build/sylvan --parallel 2
+      - name: Environment
+        run: |
+          mkdir -p ascx-sylvan-evidence
+          { git rev-parse HEAD; uname -a; lscpu; g++ --version; git -C build/sylvan/_deps/lace-src rev-parse HEAD; git -C build/sylvan/_deps/sylvan-src rev-parse HEAD; } > ascx-sylvan-evidence/environment.txt
+          test "$(git -C build/sylvan/_deps/lace-src rev-parse HEAD)" = d6ff29179d9a5035dd91a8f6b58f635964460e34
+          test "$(git -C build/sylvan/_deps/sylvan-src rev-parse HEAD)" = fe8f9463a5f64ea8542534d82dd74a6766de127b
+      - name: First exact smoke
+        run: |
+          python3 research/asc-x-sylvan/src/run_sylvan.py ascx-sylvan-evidence/smoke.csv build/sylvan/ascx_sylvan ${{ matrix.family }} smoke
+          cat ascx-sylvan-evidence/smoke.csv
+      - name: Frozen paired qualification
+        run: python3 research/asc-x-sylvan/src/run_sylvan.py ascx-sylvan-evidence/paired.csv build/sylvan/ascx_sylvan ${{ matrix.family }} full
+      - name: Analyze and retain outcomes
+        if: always()
+        run: |
+          if test -f ascx-sylvan-evidence/paired.csv; then python3 research/asc-x/src/analyze_r7.py ascx-sylvan-evidence/paired.csv > ascx-sylvan-evidence/summary-vs-r7.json; cat ascx-sylvan-evidence/summary-vs-r7.json; fi
+          cd ascx-sylvan-evidence
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ascx-sylvan-${{ matrix.family }}
+          path: ascx-sylvan-evidence/
+          if-no-files-found: warn
