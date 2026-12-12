@@ -1,0 +1,1 @@
+typed_modes=29 baseline_parity_checks=26100 resource=2849 mismatches=0

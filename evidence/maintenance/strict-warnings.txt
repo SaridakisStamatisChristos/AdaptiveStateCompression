@@ -1,0 +1,4 @@
+g++ asc_compile.cpp strict warning compilation and execution PASS
+g++ asc_symbolic_compile.cpp strict warning compilation and execution PASS
+clang++ asc_compile.cpp strict warning compilation and execution PASS
+clang++ asc_symbolic_compile.cpp strict warning compilation and execution PASS

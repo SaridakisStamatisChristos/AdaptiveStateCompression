@@ -18,3 +18,46 @@
 [17/57] Building CXX object CMakeFiles/asc_port_planner_test.dir/tests/ported/planner-test.cpp.o
 [18/57] Building CXX object CMakeFiles/asc_port_v10_test.dir/tests/ported/v10-test.cpp.o
 [19/57] Building CXX object CMakeFiles/asc_port_test.dir/tests/ported/test.cpp.o
+[0/2] Re-checking globbed directories...
+[1/2] Re-running CMake...
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/asc-maint-gcc
+[0/4] Re-checking globbed directories...
+[1/40] Building CXX object CMakeFiles/asc_port_v12_test.dir/tests/ported/v12-test.cpp.o
+[2/40] Building CXX object CMakeFiles/asc_port_v14_test.dir/tests/ported/v14-test.cpp.o
+[3/40] Building CXX object CMakeFiles/asc_port_v13_test.dir/tests/ported/v13-test.cpp.o
+[4/40] Building CXX object CMakeFiles/asc_port_v11_test.dir/tests/ported/v11-test.cpp.o
+[5/40] Building CXX object CMakeFiles/asc_port_v6_holdout.dir/tests/ported/v6-holdout.cpp.o
+[6/40] Building CXX object CMakeFiles/asc_port_v6_test.dir/tests/ported/v6-test.cpp.o
+[7/40] Linking CXX executable v15_diagram
+[8/40] Linking CXX executable v15_large_graph
+[9/40] Linking CXX executable asc_contract
+[10/40] Linking CXX executable asc_v15_diagnostics
+[11/40] Linking CXX executable asc_rc2_contract
+[12/40] Linking CXX executable asc_rc2_minkowski
+[13/40] Linking CXX executable asc_rc2_large_graph
+[14/40] Linking CXX executable asc_fault_injection
+[15/40] Linking CXX executable asc_original_contract
+[16/40] Linking CXX executable asc_port_compiler_modes_test
+[17/40] Linking CXX executable asc_port_decomposition_test
+[18/40] Linking CXX executable asc_port_holdout_test
+[19/40] Linking CXX executable asc_port_hybrid_test
+[20/40] Linking CXX executable asc_port_index_test
+[21/40] Linking CXX executable asc_port_new_structural_test
+[22/40] Linking CXX executable asc_port_planner_test
+[23/40] Linking CXX executable asc_port_structural_test
+[24/40] Linking CXX executable asc_port_test
+[25/40] Linking CXX executable asc_port_v10_test
+[26/40] Linking CXX executable asc_port_v11_test
+[27/40] Linking CXX executable asc_port_v12_test
+[28/40] Linking CXX executable asc_port_v13_test
+[29/40] Linking CXX executable asc_port_v14_test
+[30/40] Linking CXX executable asc_port_v6_holdout
+[31/40] Linking CXX executable asc_port_v6_test
+[32/40] Building CXX object CMakeFiles/asc_port_v7_test.dir/tests/ported/v7-test.cpp.o
+[33/40] Linking CXX executable asc_port_v7_test
+[34/40] Building CXX object CMakeFiles/asc_port_v8_test.dir/tests/ported/v8-test.cpp.o
+[35/40] Linking CXX executable asc_port_v8_test
+[36/40] Building CXX object CMakeFiles/asc_port_v9_test.dir/tests/ported/v9-test.cpp.o
+[37/40] Linking CXX executable asc_port_v9_test
