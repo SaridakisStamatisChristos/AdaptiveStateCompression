@@ -1,5 +1,5 @@
 {
-  "status": "PARTIAL",
+  "status": "EXECUTION_CLOSED_SCOPED_QUALIFICATION",
   "baseline": "796b42644cbaf2b1f9244cba498b259ab0521312",
   "parent": "572ecfff2dd36b1b18d5c55ee25e5a7e79d17006",
   "branch": "research/cudd-qualification-phase-ii",
@@ -13,23 +13,29 @@
     },
     "repeated": {
       "id": 48989871728,
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "completed_shards": [
+        0,
         1,
         2,
         3,
         4,
         5,
         6,
-        7
-      ],
-      "pending_shards": [
-        0,
+        7,
         8
       ],
-      "exact": 13024,
-      "resource": 60,
-      "timeout": 4
+      "normal": {
+        "trials": 16688,
+        "exact": 16624,
+        "resource": 60,
+        "timeout": 4
+      },
+      "large": {
+        "trials": 24,
+        "exact": 15,
+        "timeout": 9
+      }
     },
     "controls": {
       "id": 48990047965,
@@ -43,111 +49,103 @@
       "checks": 108851,
       "reorders": 460,
       "exact": 360
+    },
+    "closure": {
+      "id": 48995708196,
+      "status": "VERIFIED",
+      "smoke": 262,
+      "exact": 7860
+    },
+    "lifetime": {
+      "id": 48996260253,
+      "status": "VERIFIED",
+      "smoke": 56,
+      "exact": 1680
     }
   },
   "campaigns": {
     "Q1": {
       "status": "PARTIAL",
       "verified": [
-        "native fixed/post-sift/auto-sift/window/interleave smoke",
-        "exact completed repeated cells",
-        "128 randomized native qualification cases, 108851 checks across ordering and arithmetic"
+        "fixed, post-sift, automatic sifting/window, prescribed interleave, randomized permutations and resource screens"
       ],
       "remaining": [
-        "remaining repeated shard",
-        "broader resource-limit qualification"
+        "exact intermediate-node count for ASC and legacy carry unavailable in original adapters"
       ]
     },
     "Q2": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "verified": [
-        "recursive carry",
-        "interleaved full relation",
-        "fused relational product",
-        "partitioned early abstraction; 180 matched pairs across six families"
+        "carry, interleaved full relation, fused, partitioned, prebuilt fused/unfused, first/repeat/changed operations"
       ],
       "negative": [
         "six grouped relation timeout screens"
       ],
-      "remaining": [
-        "reuse of prebuilt relation",
-        "remaining repeated shard",
-        "cross-policy final synthesis"
-      ]
+      "remaining": []
     },
     "Q3": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "verified": [
-        "shared store first/repeat algebra",
-        "explicit CUDD result cache",
-        "managed mixed pipeline"
-      ],
-      "negative": [
-        "60 default pool resource refusals"
+        "default/enlarged pools, equivalent result and weight caches, related append, shared-manager reuse, cross-manager transfer, trusted and verified snapshots, 512-op cache/churn, explicit collection"
       ],
       "remaining": [
-        "related-instance cache hit/miss isolation",
-        "cross-instance and GC cost isolation",
-        "larger shared pool"
+        "CUDD automatic GC not triggered in bounded churn; no forced GC or allocator-equivalence claim"
       ]
     },
     "Q4": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "verified": [
-        "AdaptiveSet",
-        "decide_batch",
-        "direct eligible interval/lattice and sorted-sum baseline"
+        "AdaptiveSet and batch solver, independent sparse/interval/lattice controls, six additional mixed families and eight instances, arithmetic/sparse/interval/symbolic observed"
       ],
       "remaining": [
-        "broader mixed representations and modular/multiscale/factorization portfolio"
+        "No general representation-portfolio superiority claim"
       ]
     },
     "Q5": {
       "status": "PARTIAL",
       "verified": [
-        "local 3 seeds x 2 large ASC builds, 1,239,648 membership checks",
-        "477 formula configurations",
-        "131072 carry/borrow checks"
+        "six seeded ASC/CUDD native high-capacity paired builds, 1,239,648 local checks, finite mathematical checks, dynamic and substitution timeouts"
       ],
       "remaining": [
-        "high-capacity native CUDD comparison",
-        "original external inputs unavailable"
+        "original external weight vectors and logs unavailable",
+        "high-capacity algebra and exact resource-exhaustion thresholds not exhaustively mapped",
+        "peak node accounting unavailable for original ASC/carry"
       ]
     },
     "Q6": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "verified": [
-        "frozen paired random order",
-        "30 repetitions per principal completed cell",
-        "raw timing and failure preservation",
-        "per-cell and cluster estimates"
+        "all repeated shards, frozen paired 30-repeat principal cells, separate large-resource screen, raw outcomes, per-cell and hierarchical conditional uncertainty"
       ],
       "remaining": [
-        "complete all shards",
-        "check host variation and resource constraints"
+        "cross-shard hardware variation documented; no population-wide inference"
       ]
     },
     "Q7": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "verified": [
-        "pinned workflows",
-        "source archives and integrity manifests",
-        "draft PR",
-        "durable raw evidence"
+        "all raw workflow records, pinned source snapshots, integrity manifests, draft PR, final results report and audit package preparation"
       ],
       "remaining": [
-        "complete external independent audit",
-        "final aggregate and publication-ready complete package"
+        "external human review is not performed; no claim of complete paper"
       ]
     }
   },
   "recovery": {
-    "next": "Fetch outstanding workflow 48989871728 shards 0 and 8; verify manifests; preserve raw logs and large outcomes; rerun aggregate.py; review remaining obligations and update ledger. Do not merge.",
+    "next": "External reviewer may reproduce from final audit package. If original external weights/logs become available, reproduce exact external instances; if requested, add separate instrumented peak-node and high-capacity algebra study without changing frozen production baseline. Do not merge.",
     "raw_dir": "evidence/cudd-phase2",
+    "summary": "evidence/cudd-phase2/FINAL-RESULTS.md",
     "commands": [
       "python3 benchmarks/cudd/phase2_final/aggregate.py cudd-phase2-final-*.zip",
       "sha256sum -c SHA256SUMS"
     ],
-    "notes": "Snapshot counts apply only to downloaded completed artifacts. In-progress GitHub log retrieval returned 404; not treated as failure. Controls ran 30 paired repeats directly instead of separately exported smoke. No baseline changes."
+    "notes": "All planned native workflow runs in this continuation completed. Scientific qualification is scoped to tested workloads; no SOTA or novelty claim."
+  },
+  "totals": {
+    "native_trials": 30286,
+    "exact": 30211,
+    "resource": 60,
+    "timeout": 15,
+    "unexpected_failure": 0
   }
 }
