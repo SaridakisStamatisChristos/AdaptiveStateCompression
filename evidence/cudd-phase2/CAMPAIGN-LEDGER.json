@@ -38,8 +38,11 @@
     },
     "adversarial": {
       "id": 48990714709,
-      "status": "EXECUTED",
-      "qualification": "pending outcome"
+      "status": "VERIFIED",
+      "random_cases": 128,
+      "checks": 108851,
+      "reorders": 460,
+      "exact": 360
     }
   },
   "campaigns": {
@@ -47,11 +50,12 @@
       "status": "PARTIAL",
       "verified": [
         "native fixed/post-sift/auto-sift/window/interleave smoke",
-        "exact completed repeated cells"
+        "exact completed repeated cells",
+        "128 randomized native qualification cases, 108851 checks across ordering and arithmetic"
       ],
       "remaining": [
-        "adversarial follow-up evidence",
-        "remaining shard"
+        "remaining repeated shard",
+        "broader resource-limit qualification"
       ]
     },
     "Q2": {
@@ -59,14 +63,16 @@
       "verified": [
         "recursive carry",
         "interleaved full relation",
-        "fused relational product"
+        "fused relational product",
+        "partitioned early abstraction; 180 matched pairs across six families"
       ],
       "negative": [
         "six grouped relation timeout screens"
       ],
       "remaining": [
-        "partitioned product follow-up",
-        "reuse of prebuilt relation"
+        "reuse of prebuilt relation",
+        "remaining repeated shard",
+        "cross-policy final synthesis"
       ]
     },
     "Q3": {
@@ -136,7 +142,7 @@
     }
   },
   "recovery": {
-    "next": "Fetch workflow jobs/artifacts for 48989871728 and 48990714709; preserve raw logs for completed shard 0 and high-capacity shard 8, verify manifests; audit partitioned qualification; rerun aggregate.py and update this ledger; do not merge. If any unexpected failure, preserve counterexample before research-only repair.",
+    "next": "Fetch outstanding workflow 48989871728 shards 0 and 8; verify manifests; preserve raw logs and large outcomes; rerun aggregate.py; review remaining obligations and update ledger. Do not merge.",
     "raw_dir": "evidence/cudd-phase2",
     "commands": [
       "python3 benchmarks/cudd/phase2_final/aggregate.py cudd-phase2-final-*.zip",
