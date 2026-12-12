@@ -1,0 +1,348 @@
+{
+  "run": 49035379823,
+  "source_commit": "07395145135cbd07e2d2273998ea1d9ab5d87a6c",
+  "counts": {
+    "exact": 11130,
+    "resource": 210
+  },
+  "totals": {
+    "sylvan1/exact": 810,
+    "sylvan4/exact": 810,
+    "sylvan_cache/exact": 810,
+    "graph/exact": 1680,
+    "cache/exact": 1680,
+    "plan/exact": 1680,
+    "r8/exact": 1680,
+    "carry_cache/exact": 810,
+    "carry/exact": 810,
+    "fused/exact": 180,
+    "unfused/exact": 180,
+    "carry_cache/resource": 30,
+    "carry/resource": 30,
+    "fused/resource": 30,
+    "unfused/resource": 30,
+    "sylvan1/resource": 30,
+    "sylvan4/resource": 30,
+    "sylvan_cache/resource": 30
+  },
+  "by": {
+    "sylvan/plan/cold": {
+      "wins": 27,
+      "cells": 27,
+      "min": 8.187250632932138,
+      "max": 6937.82964685878
+    },
+    "sylvan/graph/cold": {
+      "wins": 27,
+      "cells": 27,
+      "min": 30.488518085767673,
+      "max": 1396.59360273704
+    },
+    "sylvan/cache/cold": {
+      "wins": 27,
+      "cells": 27,
+      "min": 8.857024490905964,
+      "max": 7231.149888852482
+    },
+    "sylvan/plan/first": {
+      "wins": 21,
+      "cells": 27,
+      "min": 0.031921353617281274,
+      "max": 1432.6262917939962
+    },
+    "sylvan/graph/first": {
+      "wins": 13,
+      "cells": 27,
+      "min": 0.3943001700124994,
+      "max": 178.87803238598798
+    },
+    "sylvan/cache/first": {
+      "wins": 20,
+      "cells": 27,
+      "min": 0.030967495717016184,
+      "max": 1413.8238937351887
+    },
+    "sylvan/plan/repeat": {
+      "wins": 0,
+      "cells": 27,
+      "min": 0.00003345715332761768,
+      "max": 0.830357358788965
+    },
+    "sylvan/graph/repeat": {
+      "wins": 27,
+      "cells": 27,
+      "min": 1.4276293544513894,
+      "max": 3.976287812210775
+    },
+    "sylvan/cache/repeat": {
+      "wins": 26,
+      "cells": 27,
+      "min": 0.9341902501153688,
+      "max": 2.626034798992082
+    },
+    "sylvan/plan/changed": {
+      "wins": 21,
+      "cells": 27,
+      "min": 0.011185549356169847,
+      "max": 1532.9988557008892
+    },
+    "sylvan/graph/changed": {
+      "wins": 10,
+      "cells": 27,
+      "min": 0.3433216277173753,
+      "max": 276.6596391989857
+    },
+    "sylvan/cache/changed": {
+      "wins": 20,
+      "cells": 27,
+      "min": 0.010544045846339204,
+      "max": 1490.4138488751762
+    },
+    "cudd/plan/cold": {
+      "wins": 27,
+      "cells": 27,
+      "min": 2.476660267175312,
+      "max": 721.3528320427084
+    },
+    "cudd/graph/cold": {
+      "wins": 27,
+      "cells": 27,
+      "min": 6.043563587157867,
+      "max": 107.30146683540751
+    },
+    "cudd/cache/cold": {
+      "wins": 27,
+      "cells": 27,
+      "min": 2.774140560358938,
+      "max": 796.51955156112
+    },
+    "cudd/plan/first": {
+      "wins": 20,
+      "cells": 27,
+      "min": 0.013817752229301834,
+      "max": 961.5389214325726
+    },
+    "cudd/graph/first": {
+      "wins": 9,
+      "cells": 27,
+      "min": 0.19998677217186675,
+      "max": 114.19470649672434
+    },
+    "cudd/cache/first": {
+      "wins": 17,
+      "cells": 27,
+      "min": 0.01381844875748972,
+      "max": 931.4758916364748
+    },
+    "cudd/plan/repeat": {
+      "wins": 0,
+      "cells": 27,
+      "min": 0.0000068248844860016,
+      "max": 0.451747842015808
+    },
+    "cudd/graph/repeat": {
+      "wins": 0,
+      "cells": 27,
+      "min": 0.5147252840903206,
+      "max": 0.9491412139947305
+    },
+    "cudd/cache/repeat": {
+      "wins": 6,
+      "cells": 27,
+      "min": 0.8419135469275859,
+      "max": 1.1260952075736574
+    },
+    "cudd/plan/changed": {
+      "wins": 21,
+      "cells": 27,
+      "min": 0.009429352480896883,
+      "max": 994.2404516712536
+    },
+    "cudd/graph/changed": {
+      "wins": 9,
+      "cells": 27,
+      "min": 0.2180585867035792,
+      "max": 98.48615417810836
+    },
+    "cudd/cache/changed": {
+      "wins": 19,
+      "cells": 27,
+      "min": 0.009151422590707612,
+      "max": 951.5649932407025
+    }
+  },
+  "jobs": [
+    {
+      "name": "portable (ubuntu-24.04, clang++, ON)",
+      "id": 150828859698,
+      "conclusion": "success"
+    },
+    {
+      "name": "native (sylvan, 4)",
+      "id": 150828859954,
+      "conclusion": "success"
+    },
+    {
+      "name": "portable (ubuntu-24.04, g++, OFF)",
+      "id": 150828860008,
+      "conclusion": "success"
+    },
+    {
+      "name": "portable (windows-2022, default, OFF)",
+      "id": 150828860069,
+      "conclusion": "success"
+    },
+    {
+      "name": "native (cudd, 6)",
+      "id": 150828860093,
+      "conclusion": "success"
+    },
+    {
+      "name": "native (sylvan, 0)",
+      "id": 150828860107,
+      "conclusion": "success"
+    },
+    {
+      "name": "native (cudd, 2)",
+      "id": 150828860124,
+      "conclusion": "success"
+    },
+    {
+      "name": "native (cudd, 4)",
+      "id": 150828860191,
+      "conclusion": "success"
+    },
+    {
+      "name": "native (cudd, 3)",
+      "id": 150828860242,
+      "conclusion": "success"
+    },
+    {
+      "name": "native (sylvan, 2)",
+      "id": 150828860267,
+      "conclusion": "success"
+    },
+    {
+      "name": "native (sylvan, 6)",
+      "id": 150828860269,
+      "conclusion": "success"
+    },
+    {
+      "name": "native (cudd, 0)",
+      "id": 150828860303,
+      "conclusion": "success"
+    },
+    {
+      "name": "native (cudd, 1)",
+      "id": 150828860323,
+      "conclusion": "success"
+    },
+    {
+      "name": "native (sylvan, 1)",
+      "id": 150828860347,
+      "conclusion": "success"
+    },
+    {
+      "name": "native (sylvan, 5)",
+      "id": 150828860355,
+      "conclusion": "success"
+    },
+    {
+      "name": "native (sylvan, 3)",
+      "id": 150828860420,
+      "conclusion": "success"
+    },
+    {
+      "name": "native (cudd, 5)",
+      "id": 150828860461,
+      "conclusion": "success"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "r9-sylvan-5",
+      "id": 16643340317,
+      "size_in_bytes": 35824,
+      "expired": false
+    },
+    {
+      "name": "r9-sylvan-2",
+      "id": 16643335342,
+      "size_in_bytes": 35579,
+      "expired": false
+    },
+    {
+      "name": "r9-cudd-5",
+      "id": 16643295670,
+      "size_in_bytes": 32898,
+      "expired": false
+    },
+    {
+      "name": "r9-cudd-4",
+      "id": 16643295614,
+      "size_in_bytes": 31704,
+      "expired": false
+    },
+    {
+      "name": "r9-cudd-0",
+      "id": 16643011186,
+      "size_in_bytes": 32163,
+      "expired": false
+    },
+    {
+      "name": "r9-sylvan-4",
+      "id": 16642852358,
+      "size_in_bytes": 35533,
+      "expired": false
+    },
+    {
+      "name": "r9-cudd-2",
+      "id": 16642716623,
+      "size_in_bytes": 33319,
+      "expired": false
+    },
+    {
+      "name": "r9-cudd-3",
+      "id": 16642693637,
+      "size_in_bytes": 34871,
+      "expired": false
+    },
+    {
+      "name": "r9-cudd-1",
+      "id": 16642578603,
+      "size_in_bytes": 28405,
+      "expired": false
+    },
+    {
+      "name": "r9-sylvan-3",
+      "id": 16642407753,
+      "size_in_bytes": 37113,
+      "expired": false
+    },
+    {
+      "name": "r9-sylvan-0",
+      "id": 16642392572,
+      "size_in_bytes": 34650,
+      "expired": false
+    },
+    {
+      "name": "r9-cudd-6",
+      "id": 16642229445,
+      "size_in_bytes": 33170,
+      "expired": false
+    },
+    {
+      "name": "r9-sylvan-6",
+      "id": 16641993682,
+      "size_in_bytes": 35950,
+      "expired": false
+    },
+    {
+      "name": "r9-sylvan-1",
+      "id": 16641944766,
+      "size_in_bytes": 33111,
+      "expired": false
+    }
+  ],
+  "warning": "Per-cell minimum across completed native policies, post-hoc strongest comparator. Aggregate over all observed cells, not every possible workload. Summary logs filtered to plan/graph/cache and native/R8 baselines; full raw data in workflow artifacts."
+}
