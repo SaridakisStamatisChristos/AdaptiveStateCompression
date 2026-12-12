@@ -1,0 +1,3 @@
+n,seed,cardinality,status,build_us,nodes,peak_payload,rss_kib,checks,reason
+17,0,131072,exact,1.22058e+06,3852236,150994944,149656,141072,0
+18,0,262144,exact,3.19026e+06,7224432,603979776,493272,272144,0
