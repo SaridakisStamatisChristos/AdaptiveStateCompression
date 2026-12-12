@@ -1,5 +1,5 @@
 {
-  "status": "TERMINAL_QUALIFICATION_IN_PROGRESS",
+  "status": "VERIFIED_ALL_CAMPAIGNS_SCOPED",
   "baseline": "796b42644cbaf2b1f9244cba498b259ab0521312",
   "parent": "572ecfff2dd36b1b18d5c55ee25e5a7e79d17006",
   "branch": "research/cudd-qualification-phase-ii",
@@ -64,7 +64,7 @@
     },
     "terminal": {
       "id": 48998746842,
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "source": "b9e6b5ea1e869fdf4220d3df1aec446e61db53a1",
       "previous_compile_failure": 48998641862,
       "notes": "Diagnostic-only const-access compile fix; no protocol or production changes.",
@@ -85,18 +85,48 @@
         "sweep_exact": 54,
         "sweep_resource": 90,
         "contract_assertions": 109
+      },
+      "completed_shards": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "counts": {
+        "observations": 4669,
+        "exact": 4579,
+        "resource": 90,
+        "timeout": 0,
+        "unexpected_failure": 0,
+        "order_paired": 4440,
+        "fingerprint_observations": 48
       }
     }
   },
   "campaigns": {
     "Q1": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "verified": [
-        "fixed, post-sift, automatic sifting/window, prescribed interleave, randomized permutations and resource screens"
+        "fixed, post-sift, automatic sifting/window, prescribed interleave, randomized permutations and resource screens",
+        "2220 matched diagnostic pairs, 4440 exact timing observations across 74 policy/workload cells",
+        "24 exact diagnostic/reference fingerprint pairs",
+        "exact defined ASC occupied-slot and fixed carry resident-table peaks; public CUDD dynamic counters",
+        "bounded ASC optimizer independent profile/holdout and ordered cardinality DP"
       ],
-      "remaining": [
-        "exact intermediate-node count for ASC and legacy carry unavailable in original adapters"
-      ]
+      "remaining": [],
+      "result": "evidence/cudd-phase2/Q1-TERMINAL-RESULTS.md"
     },
     "Q2": {
       "status": "VERIFIED",
@@ -164,19 +194,23 @@
     }
   },
   "recovery": {
-    "next": "Complete and collect Q1 ordering shards 3 and 4, verify all terminal coverage and update full evidence package. Q5 verified; original reviewer scripts not required.",
+    "next": "All Q1–Q7 verified within the amended experimental scope. Independent human review is external, not a qualification dependency. Do not merge without approval.",
     "raw_dir": "evidence/cudd-phase2",
     "summary": "evidence/cudd-phase2/FINAL-RESULTS.md",
-    "commands": [
-      "python3 benchmarks/cudd/phase2_final/aggregate.py cudd-phase2-final-*.zip",
-      "sha256sum -c SHA256SUMS"
+    "terminal_results": [
+      "evidence/cudd-phase2/Q1-TERMINAL-RESULTS.md",
+      "evidence/cudd-phase2/Q5-TERMINAL-RESULTS.md"
     ],
-    "notes": "All planned native workflow runs in this continuation completed. Scientific qualification is scoped to tested workloads; no SOTA or novelty claim."
+    "commands": [
+      "python3 benchmarks/cudd/phase2_terminal/verify_raw.py",
+      "python3 benchmarks/cudd/phase2_final/aggregate.py cudd-phase2-final-*.zip"
+    ],
+    "notes": "Finite tested scope; original external inputs not required; no literal external replication, global SOTA or novelty claim. All 16 terminal jobs complete; initial compile failure preserved."
   },
   "totals": {
-    "native_trials": 30286,
-    "exact": 30211,
-    "resource": 60,
+    "native_trials": 34955,
+    "exact": 34790,
+    "resource": 150,
     "timeout": 15,
     "unexpected_failure": 0
   }
