@@ -323,6 +323,7 @@ void bench(unsigned id,const std::string& engine,bool optimize){
     std::cout<<"ROW,"<<c.name<<","<<engine<<","<<optimize<<",exact,"<<build<<","<<order<<","<<query
              <<","<<before<<","<<nodes<<","<<mem<<","<<usage.ru_maxrss<<","<<hits<<"\n";
 }
+#ifndef ASC_CUDD_LIBRARY_ONLY
 int main(int argc,char** argv){
     try{
         if(argc==2&&std::string(argv[1])=="qualify"){qualify();return 0;}
@@ -332,3 +333,5 @@ int main(int argc,char** argv){
     catch(const std::bad_alloc&){std::cout<<"RESOURCE\n";return 3;}
     catch(const std::exception& e){std::cerr<<"FAIL "<<e.what()<<"\n";return 1;}
 }
+
+#endif

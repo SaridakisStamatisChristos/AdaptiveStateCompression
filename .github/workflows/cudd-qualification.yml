@@ -2,13 +2,14 @@ name: CUDD scientific qualification
 on:
   push:
     branches: ['research/cudd-qualification']
+    paths: ['benchmarks/cudd/**', '.github/workflows/cudd-qualification.yml']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   compare:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -30,6 +31,7 @@ jobs:
         run: |
           set -euxo pipefail
           g++ -std=c++20 -O3 -DNDEBUG -Wall -Wextra -I"$RUNNER_TEMP/cudd-install/include" benchmarks/cudd/compare.cpp "$RUNNER_TEMP/cudd-install/lib/libcudd.a" -lm -o cudd-compare
+          g++ -std=c++20 -O3 -DNDEBUG -Wall -Wextra -I"$RUNNER_TEMP/cudd-install/include" benchmarks/cudd/extended.cpp "$RUNNER_TEMP/cudd-install/lib/libcudd.a" -lm -o cudd-extended
       - name: Record environment and execute frozen protocol
         shell: bash
         run: |
@@ -37,6 +39,7 @@ jobs:
           mkdir -p cudd-evidence
           { git rev-parse HEAD; uname -a; lscpu; g++ --version; python3 --version; git -C "$RUNNER_TEMP/cudd" rev-parse HEAD; } > cudd-evidence/environment.txt
           python3 benchmarks/cudd/run.py ./cudd-compare cudd-evidence
+          python3 benchmarks/cudd/run_extended.py ./cudd-extended cudd-evidence
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
