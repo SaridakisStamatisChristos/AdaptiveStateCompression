@@ -1,0 +1,84 @@
+name: ASC-X full R7 portable and native qualification
+on:
+  push:
+    branches: [research/asc-x-dominance]
+    paths:
+      - 'research/asc-x/**'
+      - '.github/workflows/ascx-r7.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  portable:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-24.04, compiler: g++, sanitize: OFF}
+          - {os: ubuntu-24.04, compiler: clang++, sanitize: OFF}
+          - {os: ubuntu-24.04, compiler: clang++, sanitize: ON}
+          - {os: windows-2022, compiler: default, sanitize: OFF}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Configure Linux
+        if: runner.os == 'Linux'
+        run: cmake -S research/asc-x -B build/ascx -DCMAKE_CXX_COMPILER=${{ matrix.compiler }} -DCMAKE_BUILD_TYPE=RelWithDebInfo -DASCX_SANITIZE=${{ matrix.sanitize }}
+      - name: Configure Windows
+        if: runner.os == 'Windows'
+        run: cmake -S research/asc-x -B build/ascx
+      - name: Build
+        run: cmake --build build/ascx --config RelWithDebInfo --parallel 2
+      - name: Test (assertions enabled)
+        run: ctest --test-dir build/ascx -C RelWithDebInfo --output-on-failure --verbose
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        family: [0,1,2,3,4,5,6]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Record environment and frozen baseline
+        run: |
+          set -euxo pipefail
+          mkdir -p ascx-evidence
+          { git rev-parse HEAD; uname -a; lscpu; g++ --version; python3 --version; } > ascx-evidence/environment.txt
+          echo 'b0618fdad119d17a4971e1261313f51206ab92ebce53ceb78db7de457d6218af  asc.hpp' | sha256sum -c
+          git archive --format=zip --output=ascx-evidence/source.zip HEAD research/asc-x .github/workflows/ascx-r7.yml
+      - name: Build pinned CUDD
+        run: |
+          set -euxo pipefail
+          git clone https://github.com/cuddorg/cudd.git "$RUNNER_TEMP/cudd"
+          cd "$RUNNER_TEMP/cudd"
+          git checkout --detach f54f533303640afd5dbe47a05ebeabb3066f2a25
+          test "$(git rev-parse HEAD)" = f54f533303640afd5dbe47a05ebeabb3066f2a25
+          autoreconf -fi
+          ./configure --prefix="$RUNNER_TEMP/cudd-install" --enable-static --disable-shared CFLAGS="-O3 -DNDEBUG -std=gnu11"
+          make -j2
+          make install
+      - name: Compile R7 comparator
+        run: |
+          g++ -std=c++20 -O3 -DNDEBUG -DASCX_NATIVE_CUDD -I"$RUNNER_TEMP/cudd-install/include" research/asc-x/src/qualify_build.cpp "$RUNNER_TEMP/cudd-install/lib/libcudd.a" -lm -pthread -o /tmp/ascx-qualify
+      - name: Run frozen native comparison
+        run: python3 research/asc-x/src/run_qualification.py ascx-evidence/native.csv /tmp/ascx-qualify native ${{ matrix.family }}
+      - name: Analyze all rows
+        if: always()
+        run: |
+          if test -f ascx-evidence/native.csv; then python3 research/asc-x/src/analyze_r7.py ascx-evidence/native.csv > ascx-evidence/summary.json; cat ascx-evidence/summary.json; fi
+      - name: Manifest
+        if: always()
+        run: |
+          cd ascx-evidence
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ascx-r7-native-${{ matrix.family }}
+          path: ascx-evidence/

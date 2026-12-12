@@ -1,0 +1,4 @@
+#include "shared_dag.hpp"
+#include <cassert>
+#include <iostream>
+int main(){ascx::SharedDag m,n;auto a=m.build({1,3,7}),b=m.build({2,4}),other=n.build({2,4});auto r=m.compose(a,b,3);assert(r.query(17)&&!r.query(18));auto repeat=m.compose(a,b,3);assert(repeat.same(r));auto cached=m.memo();assert(cached>0);m.clear_memo();assert(m.memo()==0&&r.query(17));assert(m.compose(a,b,3).same(r));bool refused=false;try{(void)m.compose(a,other,0);}catch(const std::invalid_argument&){refused=true;}assert(refused);auto survivor=[](){ascx::SharedDag x;return x.build({5,9});}();assert(survivor.query(14)&&survivor.count()==4);refused=false;try{(void)m.build({29,31,43},0);}catch(const od::Resource&){refused=true;}assert(refused&&r.query(17));std::cout<<"shared lifetime, canonical repeat, cache clear, foreign handle and failure isolation PASS\n";}
