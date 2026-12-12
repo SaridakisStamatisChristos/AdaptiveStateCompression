@@ -1,0 +1,147 @@
+{
+  "status": "PARTIAL",
+  "baseline": "796b42644cbaf2b1f9244cba498b259ab0521312",
+  "parent": "572ecfff2dd36b1b18d5c55ee25e5a7e79d17006",
+  "branch": "research/cudd-qualification-phase-ii",
+  "review_pr": 2,
+  "workflows": {
+    "smoke": {
+      "id": 48988793525,
+      "status": "VERIFIED",
+      "exact": 174,
+      "timeout": 2
+    },
+    "repeated": {
+      "id": 48989871728,
+      "status": "PARTIAL",
+      "completed_shards": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "pending_shards": [
+        0,
+        8
+      ],
+      "exact": 13024,
+      "resource": 60,
+      "timeout": 4
+    },
+    "controls": {
+      "id": 48990047965,
+      "status": "VERIFIED",
+      "exact": 3180
+    },
+    "adversarial": {
+      "id": 48990714709,
+      "status": "EXECUTED",
+      "qualification": "pending outcome"
+    }
+  },
+  "campaigns": {
+    "Q1": {
+      "status": "PARTIAL",
+      "verified": [
+        "native fixed/post-sift/auto-sift/window/interleave smoke",
+        "exact completed repeated cells"
+      ],
+      "remaining": [
+        "adversarial follow-up evidence",
+        "remaining shard"
+      ]
+    },
+    "Q2": {
+      "status": "PARTIAL",
+      "verified": [
+        "recursive carry",
+        "interleaved full relation",
+        "fused relational product"
+      ],
+      "negative": [
+        "six grouped relation timeout screens"
+      ],
+      "remaining": [
+        "partitioned product follow-up",
+        "reuse of prebuilt relation"
+      ]
+    },
+    "Q3": {
+      "status": "PARTIAL",
+      "verified": [
+        "shared store first/repeat algebra",
+        "explicit CUDD result cache",
+        "managed mixed pipeline"
+      ],
+      "negative": [
+        "60 default pool resource refusals"
+      ],
+      "remaining": [
+        "related-instance cache hit/miss isolation",
+        "cross-instance and GC cost isolation",
+        "larger shared pool"
+      ]
+    },
+    "Q4": {
+      "status": "PARTIAL",
+      "verified": [
+        "AdaptiveSet",
+        "decide_batch",
+        "direct eligible interval/lattice and sorted-sum baseline"
+      ],
+      "remaining": [
+        "broader mixed representations and modular/multiscale/factorization portfolio"
+      ]
+    },
+    "Q5": {
+      "status": "PARTIAL",
+      "verified": [
+        "local 3 seeds x 2 large ASC builds, 1,239,648 membership checks",
+        "477 formula configurations",
+        "131072 carry/borrow checks"
+      ],
+      "remaining": [
+        "high-capacity native CUDD comparison",
+        "original external inputs unavailable"
+      ]
+    },
+    "Q6": {
+      "status": "PARTIAL",
+      "verified": [
+        "frozen paired random order",
+        "30 repetitions per principal completed cell",
+        "raw timing and failure preservation",
+        "per-cell and cluster estimates"
+      ],
+      "remaining": [
+        "complete all shards",
+        "check host variation and resource constraints"
+      ]
+    },
+    "Q7": {
+      "status": "PARTIAL",
+      "verified": [
+        "pinned workflows",
+        "source archives and integrity manifests",
+        "draft PR",
+        "durable raw evidence"
+      ],
+      "remaining": [
+        "complete external independent audit",
+        "final aggregate and publication-ready complete package"
+      ]
+    }
+  },
+  "recovery": {
+    "next": "Fetch workflow jobs/artifacts for 48989871728 and 48990714709; preserve raw logs for completed shard 0 and high-capacity shard 8, verify manifests; audit partitioned qualification; rerun aggregate.py and update this ledger; do not merge. If any unexpected failure, preserve counterexample before research-only repair.",
+    "raw_dir": "evidence/cudd-phase2",
+    "commands": [
+      "python3 benchmarks/cudd/phase2_final/aggregate.py cudd-phase2-final-*.zip",
+      "sha256sum -c SHA256SUMS"
+    ],
+    "notes": "Snapshot counts apply only to downloaded completed artifacts. In-progress GitHub log retrieval returned 404; not treated as failure. Controls ran 30 paired repeats directly instead of separately exported smoke. No baseline changes."
+  }
+}
