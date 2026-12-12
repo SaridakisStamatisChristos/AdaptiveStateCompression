@@ -3,7 +3,7 @@ namespace life {
 using namespace r9b;
 using r9b::us; using r9b::rss;
 using Pair=std::pair<U,U>;using Optional=std::optional<Pair>;
-struct Input{Case c;V queries,reachable;U extra;};
+struct Input{r9b::Case c;V queries,reachable;U extra;};
 Input input(unsigned f,unsigned seed){Input x{create(f,seed,Op::minkowski),{},{},0};x.queries.assign(x.c.first.probe.begin(),x.c.first.probe.begin()+64);std::mt19937_64 g(0x9091511+seed+f);auto& a=x.c.w[0];for(int i=0;i<16;++i){U v=0;for(U w:a)if((g()&1)&&w<=MAX-v)v+=w;x.reachable.push_back(v);}x.extra=f==6?U(1)<<60:1+g()%127;return x;}
 bool member(const V& w,unsigned f,U x,bool right=false){if(f==6){if(x>>60)return false;for(unsigned i=0;i<20;++i){U v=(x>>(3*i))&7;if(v&&v!=(right?3:1))return false;}return true;}auto e=enumerate(w);return std::binary_search(e.begin(),e.end(),x);}
 void check_split(const Input& x,unsigned f,const std::vector<Optional>& r){for(size_t i=0;i<r.size();++i){U t=x.queries[i];if(bool(r[i])!=x.c.first.has(t))throw std::runtime_error("split answer");if(r[i]&&(r[i]->first>t||r[i]->second!=t-r[i]->first||!member(x.c.w[0],f,r[i]->first)||!member(x.c.w[1],f,r[i]->second,true)))throw std::runtime_error("split witness");}}
