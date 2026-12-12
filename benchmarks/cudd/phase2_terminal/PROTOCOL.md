@@ -13,3 +13,6 @@ Q5:
 - Explicit ASC reason/transactionality: node/fuel/memory/item refusal, clamp visibility, success clears reason, failed append preserves existing graph; invalidated failed nonalias compose, split fuel reason and no mutation. Run boundary assertions on small oracle.
 - Original external review scripts, exact seeds and inputs are absent from owner-supplied document and retrieved prior records. Independent seeded qualification is the executable gate; do not claim literal reproduction of absent external inputs. External provenance is separate from completed internal qualification.
 - All results retained; any unexpected semantic mismatch fails job. No claim of global superiority or new algorithm. Final status conditional on evidence, not green CI alone.
+
+## Owner-approved scope amendment
+Original external reviewer scripts, seeds, and logs are explicitly not a qualification requirement. Independent disclosed seeded reproduction, exact reference oracles, and bounded resource characterization are the Q5 acceptance gates. This removes a provenance dependency, not any internal correctness or measurement test. No literal replication of the external reviewer is claimed.
