@@ -1,4 +1,6 @@
-# ASC v15.0 — consolidated exact reachability engine
+# ASC v15.0 — Adaptive State Compression
+
+Development branch: behavior-preserving maintenance campaign. See [maintenance notes](docs/MAINTENANCE.md).
 
 ASC is a C++20, header-only exact subset-sum and reachability-set algebra system for nonnegative uint64 weights. This is the next locally qualified research release after independently reviewed ASC v14.0 Consolidated RC2. The feature-development freeze is retained: v15 extracts the symbolic library, repairs diagnostics and configuration, and documents exact structured-family bounds. No general polynomial-time or SOTA claim is made.
 
@@ -6,7 +8,7 @@ ASC is a C++20, header-only exact subset-sum and reachability-set algebra system
 
 **`asc.hpp` is the complete standalone v15.0 implementation.** It contains the solver, transformations, symbolic compiler, witness reconstruction, adaptive set algebra, knowledge stores and concurrency support. It is generated from `include/asc/detail/`; it does not depend on other project files. `asc-v15.0.hpp` and `asc-v14.0.hpp` are compatibility *include wrappers*, not standalone files. For an existing caller, replace its old standalone `asc.hpp` with the new one.
 
-**`asc-symbolic.hpp` is optional and contains only the symbolic reachability engine**, including exact membership, append, set operations, target splitting, cardinality, snapshot handling and query-oriented variable reordering. It excludes the full solver, witness tree, stores and threading layer. Use the modular `<asc/diagram.hpp>` for an equivalent interface. Do not mix multiple amalgamated headers (or an amalgamation and its corresponding modular headers) in one translation unit; use modular includes when combining subsystems.
+**`asc-symbolic.hpp` is optional and contains only the symbolic reachability engine**, including exact membership, append, set operations, target splitting, cardinality, snapshot handling and query-oriented variable reordering. It includes the persistent `WitnessIndex` and excludes the full solver, one-shot witness fallback, stores and threading layer. Use the modular `<asc/diagram.hpp>` for an equivalent interface. Do not mix multiple amalgamated headers (or an amalgamation and its corresponding modular headers) in one translation unit; use modular includes when combining subsystems.
 
 ```cpp
 #include "asc.hpp"
@@ -51,4 +53,4 @@ See `docs/V15-RELEASE-REPORT.md`, `docs/SYMBOLIC-THEOREMS.md`, `docs/RELEASE-GAT
 
 A budget measures tracked heap payload and specified child objects, not total process RSS, allocator metadata or caller buffers. Resource results are not negative certificates. A trusted snapshot has structurally validated graph bytes, not authenticated weight provenance. KnowledgeStore's fallback requires scratch headroom in addition to the reserved store pool and the final result; a 4 MiB cap may legitimately refuse a composition. The theoretical key encoding ceiling is not a guarantee of buildability under any given fuel or memory budget.
 
-Native Windows/MSVC and Ubuntu, direct CUDD comparison, full implementation formal verification and independent review of v15 remain open. No license was assigned or public release authorized. No remote repository was changed.
+Native Windows/MSVC and Ubuntu, direct CUDD comparison, full implementation formal verification and independent review of v15 remain open. No license was assigned or public release authorized. The frozen v15.0 baseline is retained separately from the maintenance branch.

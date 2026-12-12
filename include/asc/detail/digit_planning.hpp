@@ -3,7 +3,7 @@ namespace asc {
 // Modular decomposition. Solve the divisible core once; query all
 // compatible exceptional subsets in quotient space.
 inline int residue_join(Input a,U t,Budget& b,U g){
-    if(g<16 || t/g>(U(1)<<20) || t<g)return -1;
+    if(g<16 || t/g>detail::quotient_span_limit || t<g)return -1;
     std::array<U,16> out{};
     U k=0,core=0,reach=0,q=t/g;
     for(U x:a)if(x && x<=t){
@@ -226,7 +226,7 @@ inline int gcd_propagate(U* a,U& n,U& t,Stats& z){
 
 inline int discover_join(Input a,U t,Budget& b){
     U n=a.size();
-    if(n<24 || t<(U(1)<<20))return -1;
+    if(n<24 || t<detail::structured_target)return -1;
     std::array<U,3> starts{0,n/2,n-4},seen{};
     U count=0;
     for(U start:starts){
@@ -248,17 +248,17 @@ inline int discover_join(Input a,U t,Budget& b){
 // Plan selection is deterministic and cost-aware; failure never rejects.
 inline int plan_digits(U* a,U& n,U& t,Budget& b){
     while(n && a[n-1]>t)--n;
-    if(n<24 || n>4096 || t<(U(1)<<30))return -1;
+    if(n<24 || n>4096 || t<detail::wide_target)return -1;
     Input in{a,static_cast<std::size_t>(n)};
     std::array<U,6> candidates{};
     U count=0;
     for(U start:{U(0),n/2,n-4}){
         U g=a[start];
         for(U j=1;j<4 && g>=16;++j)g=std::gcd(g,a[start+j]);
-        if(g>=65536)candidates[count++]=g;
+        if(g>=detail::minimum_scale)candidates[count++]=g;
         U h=0;
         for(U j=1;j<4;++j)h=std::gcd(h,a[start+j]-a[start]);
-        if(h>=65536)candidates[count++]=h;
+        if(h>=detail::minimum_scale)candidates[count++]=h;
     }
     DigitPlan best{};
     for(U i=0;i<count;++i){
@@ -373,7 +373,7 @@ inline int hierarchy_execute(Input a,U t,const HierarchyPlan& p,Budget& b){
 // A heuristic candidate cannot reject without a complete mathematical scan.
 inline int discover_hierarchy(U* a,U& n,U& t,Budget& b){
     while(n && a[n-1]>t)--n;
-    if(n<24 || n>4096 || t<(U(1)<<30))return -1;
+    if(n<24 || n>4096 || t<detail::wide_target)return -1;
     Input in{a,static_cast<std::size_t>(n)};
     std::array<U,6> bases{};
     U nb=0;
@@ -387,8 +387,8 @@ inline int discover_hierarchy(U* a,U& n,U& t,Budget& b){
             g=std::gcd(g,a[start+j]);
             d=std::gcd(d,a[start+j]-a[start]);
         }
-        if(g>=65536)add(bases,nb,g);
-        if(d>=65536)add(bases,nb,d);
+        if(g>=detail::minimum_scale)add(bases,nb,g);
+        if(d>=detail::minimum_scale)add(bases,nb,d);
     }
     HierarchyPlan best{};
     for(U k=0;k<nb;++k){

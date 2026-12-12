@@ -3,39 +3,47 @@ namespace asc {
 struct Policy {
     double credit=0;
     bool vote=false;
-    bool select(Mode mode,List<Run>& s,Input rest,U pos,U force){
-        U r=s.n,t=s.t,w=t/64+1,h=s.a[r-1].hi;
-        auto& b=s.a.b;
+    bool select(ExecutionMode mode,List<Run>& state,Input rest,U position,U switch_at){
+        U run_count=state.n,target=state.t,word_count=target/64+1,
+            reachable_high=state.a[run_count-1].hi;
+        auto& budget=state.a.b;
         // Exclude the reduction buffer from backend availability.
-        U cap=b.cap-b.s.live+(s.a.capacity+s.tmp.capacity)*sizeof(Run);
-        if(mode=="schedule") return pos>=force;
-        if(w>std::numeric_limits<std::ptrdiff_t>::max()/sizeof(U)
-            || w>(cap-s.a.capacity*sizeof(Run))/sizeof(U)) return false;
+        U available=budget.cap-budget.s.live+(state.a.capacity+state.tmp.capacity)*sizeof(Run);
+        if(mode==ExecutionMode::schedule) return position>=switch_at;
+        if(word_count>std::numeric_limits<std::ptrdiff_t>::max()/sizeof(U)
+            || word_count>(available-state.a.capacity*sizeof(Run))/sizeof(U)) return false;
         // Keep the option to paint after the next buffer swap.
-        if(std::max(s.tmp.capacity,2*r)>(cap-8*w)/sizeof(Run)) return true;
-        if(2*r>(cap-s.a.capacity*sizeof(Run))/sizeof(Run)) return true;
-        if(mode=="threshold") return r>w/6;
-        if(mode=="local") return r>(1+std::min(h,t-rest.front())/64)/6 && r>w/48;
-        if(r==1 && rest.front()<=h+1){
+        if(std::max(state.tmp.capacity,2*run_count)>(available
+            -8*word_count)/sizeof(Run)) return true;
+        if(2*run_count>(available-state.a.capacity*sizeof(Run))/sizeof(Run)) return true;
+        if(mode==ExecutionMode::threshold) return run_count>word_count/6;
+        if(mode==ExecutionMode::local) return run_count>(1+std::min(reachable_high,
+            target-rest.front())/64)/6 && run_count>word_count/48;
+        if(run_count==1 && rest.front()<=reachable_high+1){
             vote=false;
             credit=0;
             return false;
         }
-        double cost=2.0*static_cast<double>(w)+3.0*static_cast<double>(r), gain=0;
-        for(U x:rest.first(std::min<std::size_t>(rest.size(),mode=="credit"?1:8))){
-            if(!x || x>t) continue;
-            gain+=6.0*static_cast<double>(r)-static_cast<double>(1+std::min(h,t-x)/64);
-            h+=std::min(x,t-h);
+        double cost=2.0*static_cast<double>(word_count)+3.0*static_cast<double>(run_count), gain=0;
+        for(U weight:rest.first(std::min<std::size_t>(rest.size(),
+            mode==ExecutionMode::credit?1:8))){
+            if(!weight || weight>target) continue;
+            gain+=6.0*static_cast<double>(run_count)-static_cast<double>(1+std::min(reachable_high,
+                target-weight)/64);
+            reachable_high+=std::min(weight,target-reachable_high);
         }
-        if(mode=="credit"){
+        if(mode==ExecutionMode::credit){
             credit=std::max(0.,credit+gain);
             return credit>cost;
         }
-        if(mode=="free") return gain>0;
-        bool v=gain>(mode=="nomargin"?1.:1.5)*cost;
-        bool go=v && (mode!="full" || vote);
-        vote=v;
-        return go;
+        if(mode==ExecutionMode::free) return gain>0;
+        bool profitable=gain>(mode==ExecutionMode::nomargin?1.:1.5)*cost;
+        bool should_switch=profitable && (mode!=ExecutionMode::full || vote);
+        vote=profitable;
+        return should_switch;
+    }
+    bool select(Mode mode,List<Run>& state,Input rest,U pos,U force){
+        return select(parse_mode(mode),state,rest,pos,force);
     }
 };
 inline void paint(Bits& bits,List<Run>& s){
@@ -179,83 +187,88 @@ inline bool polynomial_ntt(Input a,U t,Budget& b,U fuel=80000000){
 }
 
 template<bool Profile=false>
-inline bool solve(Input a,U t,Mode mode,Budget& b,U force=~U(0)){
-    if(mode=="schedule"&&force==~U(0))force=a.size()/2;
-    if(!t) return true;
-    U reach=0;
-    for(U x:a) if(x<=t){
-        if(x==t) return true;
-        reach+=std::min(x,t-reach);
+inline bool solve(Input weights,U target,ExecutionMode mode,Budget& budget,U switch_at=~U(0)){
+    if(mode==ExecutionMode::schedule&&switch_at==~U(0))switch_at=weights.size()/2;
+    if(!target) return true;
+    U reachable=0;
+    for(U weight:weights) if(weight<=target){
+        if(weight==target) return true;
+        reachable+=std::min(weight,target-reachable);
     }
-    if(reach<t) return false;
+    if(reachable<target) return false;
     auto scan=[&](auto& state,Input tail){
-        for(U i=0;i<tail.size();++i){
-            U x=tail[i];
-            if(!x || x>t) continue;
-            ++b.s.steps;
+        for(U index=0;index<tail.size();++index){
+            U weight=tail[index];
+            if(!weight || weight>target) continue;
+            ++budget.s.steps;
             if constexpr(std::is_same_v<std::remove_reference_t<decltype(state)>,Bits>){
-                if(state.step(x)) return true;
-            }else if(state.advance(x,tail.subspan(i))) return true;
+                if(state.step(weight)) return true;
+            }else if(state.advance(weight,tail.subspan(index))) return true;
         }
         return false;
     };
-    if(mode=="ntt")return polynomial_ntt(a,t,b);
-    if(mode=="sparse"){
-        List<U> s(b,t);
-        return scan(s,a);
+    if(mode==ExecutionMode::ntt)return polynomial_ntt(weights,target,budget);
+    if(mode==ExecutionMode::sparse){
+        List<U> sparse_states(budget,target);
+        return scan(sparse_states,weights);
     }
-    if(mode=="mitm")return mitm_sorted(a,t,b);
-    if(mode=="quarter")return quarter_mitm(a,t,b);
-    if(mode=="blocks"){
-        Blocks blocks(b,t);
-        for(U x:a)if(x && x<=t){
-            ++b.s.steps;
-            if(blocks.step(x))return true;
+    if(mode==ExecutionMode::mitm)return mitm_sorted(weights,target,budget);
+    if(mode==ExecutionMode::quarter)return quarter_mitm(weights,target,budget);
+    if(mode==ExecutionMode::blocks){
+        Blocks blocks(budget,target);
+        for(U weight:weights)if(weight && weight<=target){
+            ++budget.s.steps;
+            if(blocks.step(weight))return true;
         }
         return false;
     }
-    Bits bits(b,t,mode=="grow");
-    if((mode=="static" || mode=="direct") && !a.empty()){
-        bool pack=a.front()>1 && (t/64+1)/256<a.size();
-        mode=pack?"dense":(mode=="static"?"runs":"threshold");
+    Bits bits(budget,target,mode==ExecutionMode::grow);
+    if((mode==ExecutionMode::static_ || mode==ExecutionMode::direct) && !weights.empty()){
+        bool use_bitmap=weights.front()>1 && (target/64+1)/256<weights.size();
+        mode=use_bitmap?ExecutionMode::dense:(mode==ExecutionMode::static_
+            ?ExecutionMode::runs:ExecutionMode::threshold);
     }
-    if(mode=="dense" || mode=="grow"){
+    if(mode==ExecutionMode::dense || mode==ExecutionMode::grow){
         bits.init();
-        return scan(bits,a);
+        return scan(bits,weights);
     }
-    if(mode!="runs" && mode!="schedule" && b.fits(t/64+1,8) &&
-        b.cap-b.s.live-8*(t/64+1)<sizeof(Run)){
+    if(mode!=ExecutionMode::runs && mode!=ExecutionMode::schedule && budget.fits(target/64+1,8) &&
+        budget.cap-budget.s.live-8*(target/64+1)<sizeof(Run)){
         bits.init();
-        return scan(bits,a);
+        return scan(bits,weights);
     }
-    List<Run> runs(b,t);
-    if(mode=="runs") return scan(runs,a);
-    Policy p;
-    for(U i=0;i<a.size();++i){
-        U x=a[i];
-        if(!x || x>t) continue;
+    List<Run> runs(budget,target);
+    if(mode==ExecutionMode::runs) return scan(runs,weights);
+    Policy policy;
+    for(U index=0;index<weights.size();++index){
+        U weight=weights[index];
+        if(!weight || weight>target) continue;
         Clock::time_point start;
         if constexpr(Profile) start=Clock::now();
-        bool go=p.select(mode,runs,a.subspan(i),i,force);
-        if constexpr(Profile) b.s.controller+=elapsed(start);
-        if(go){
+        bool should_switch=policy.select(mode,runs,weights.subspan(index),index,switch_at);
+        if constexpr(Profile) budget.s.controller+=elapsed(start);
+        if(should_switch){
             if constexpr(Profile) start=Clock::now();
             try {
                 paint(bits,runs);
             }
             catch(Limit&){
-                return runs.finish(a.subspan(i));
+                return runs.finish(weights.subspan(index));
             }
             catch(std::bad_alloc&){
-                return runs.finish(a.subspan(i));
+                return runs.finish(weights.subspan(index));
             }
-            if constexpr(Profile) b.s.conversion+=elapsed(start);
-            ++b.s.switches;
-            return scan(bits,a.subspan(i));
+            if constexpr(Profile) budget.s.conversion+=elapsed(start);
+            ++budget.s.switches;
+            return scan(bits,weights.subspan(index));
         }
-        ++b.s.steps;
-        if(runs.advance(x,a.subspan(i))) return true;
+        ++budget.s.steps;
+        if(runs.advance(weight,weights.subspan(index))) return true;
     }
     return false;
+}
+template<bool Profile=false>
+inline bool solve(Input weights,U target,Mode mode,Budget& budget,U force=~U(0)){
+    return solve<Profile>(weights,target,parse_mode(mode),budget,force);
 }
 }

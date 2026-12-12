@@ -21,9 +21,97 @@
 #include <system_error>
 namespace asc {
 // ASC v15.0: exact, budgeted adaptive subset sum. C++20.
-using U=std::uint64_t;
+using Word=std::uint64_t;
+using U=Word; // compatibility alias used by the original implementation
 using Input=std::span<const U>;
+// Legacy spelling retained for source compatibility; new code uses ExecutionMode.
 using Mode=std::string_view;
+enum class ExecutionMode : std::uint8_t {
+    auto_, trained, noshift, threshold, dense, runs, sparse, local,
+    direct, static_, basic, nooffset, noband, full, credit, free,
+    nomargin, predict, mitm, blocks, grow, quarter, ntt, dag,
+    bdd, compile, super, adaptive, schedule,
+    invalid
+};
+// One canonical mapping for every historical mode; unknown text stays invalid.
+inline constexpr ExecutionMode parse_mode(Mode name) noexcept {
+    if(name=="auto")return ExecutionMode::auto_;
+    if(name=="trained")return ExecutionMode::trained;
+    if(name=="noshift")return ExecutionMode::noshift;
+    if(name=="threshold")return ExecutionMode::threshold;
+    if(name=="dense")return ExecutionMode::dense;
+    if(name=="runs")return ExecutionMode::runs;
+    if(name=="sparse")return ExecutionMode::sparse;
+    if(name=="local")return ExecutionMode::local;
+    if(name=="direct")return ExecutionMode::direct;
+    if(name=="static")return ExecutionMode::static_;
+    if(name=="basic")return ExecutionMode::basic;
+    if(name=="nooffset")return ExecutionMode::nooffset;
+    if(name=="noband")return ExecutionMode::noband;
+    if(name=="full")return ExecutionMode::full;
+    if(name=="credit")return ExecutionMode::credit;
+    if(name=="free")return ExecutionMode::free;
+    if(name=="nomargin")return ExecutionMode::nomargin;
+    if(name=="predict")return ExecutionMode::predict;
+    if(name=="mitm")return ExecutionMode::mitm;
+    if(name=="blocks")return ExecutionMode::blocks;
+    if(name=="grow")return ExecutionMode::grow;
+    if(name=="quarter")return ExecutionMode::quarter;
+    if(name=="ntt")return ExecutionMode::ntt;
+    if(name=="dag")return ExecutionMode::dag;
+    if(name=="bdd")return ExecutionMode::bdd;
+    if(name=="compile")return ExecutionMode::compile;
+    if(name=="super")return ExecutionMode::super;
+    if(name=="adaptive")return ExecutionMode::adaptive;
+    if(name=="schedule")return ExecutionMode::schedule;
+    return ExecutionMode::invalid;
+}
+inline constexpr Mode mode_name(ExecutionMode mode) noexcept {
+    switch(mode){
+    case ExecutionMode::auto_:return "auto";
+    case ExecutionMode::trained:return "trained";
+    case ExecutionMode::noshift:return "noshift";
+    case ExecutionMode::threshold:return "threshold";
+    case ExecutionMode::dense:return "dense";
+    case ExecutionMode::runs:return "runs";
+    case ExecutionMode::sparse:return "sparse";
+    case ExecutionMode::local:return "local";
+    case ExecutionMode::direct:return "direct";
+    case ExecutionMode::static_:return "static";
+    case ExecutionMode::basic:return "basic";
+    case ExecutionMode::nooffset:return "nooffset";
+    case ExecutionMode::noband:return "noband";
+    case ExecutionMode::full:return "full";
+    case ExecutionMode::credit:return "credit";
+    case ExecutionMode::free:return "free";
+    case ExecutionMode::nomargin:return "nomargin";
+    case ExecutionMode::predict:return "predict";
+    case ExecutionMode::mitm:return "mitm";
+    case ExecutionMode::blocks:return "blocks";
+    case ExecutionMode::grow:return "grow";
+    case ExecutionMode::quarter:return "quarter";
+    case ExecutionMode::ntt:return "ntt";
+    case ExecutionMode::dag:return "dag";
+    case ExecutionMode::bdd:return "bdd";
+    case ExecutionMode::compile:return "compile";
+    case ExecutionMode::super:return "super";
+    case ExecutionMode::adaptive:return "adaptive";
+    case ExecutionMode::schedule:return "schedule";
+    default:return {};
+    }
+}
+namespace detail {
+    // Historical profitability gates, not mathematical correctness conditions.
+    // These values intentionally preserve v15 dispatch and work budgets.
+    inline constexpr U small_target=8192;       // cheap bitmap/prefix regime
+    inline constexpr U structured_target=U(1)<<20; // try arithmetic reductions
+    inline constexpr U wide_target=U(1)<<30;    // expensive hierarchical analysis
+    inline constexpr U coordinate_target=U(1)<<36; // deepest coordinate discovery
+    inline constexpr U minimum_scale=65536;     // avoid low-payoff scale candidates
+    inline constexpr U triple_scan_limit=4097;  // bounded three-count enumeration
+    inline constexpr U count_scan_limit=8192;   // bounded multi-count enumeration
+    inline constexpr U quotient_span_limit=U(1)<<20; // quotient DP storage gate
+}
 inline constexpr std::string_view version="15.0.0";
 enum class Answer { no, yes, resource, invalid };
 struct Run { U lo,hi; };
@@ -74,6 +162,126 @@ struct Stats {
     U dag_calls=0,dag_nodes=0,dag_hits=0,dag_cuts=0,dag_certificates=0;
     LimitReason limit_reason=LimitReason::none;
     U fast_paths=0, speculative_steps=0, mitm_calls=0, block_steps=0, growths=0, backend_retries=0;
+    // Grouped reporting snapshots; no additional stored counters or layout changes.
+    struct ExecutionMetrics {
+        U live;
+        U peak;
+        U steps;
+        U switches;
+        U controller;
+        U conversion;
+        U fast_paths;
+        U speculative_steps;
+        U mitm_calls;
+        U block_steps;
+        U growths;
+        U backend_retries;
+    };
+    constexpr ExecutionMetrics execution_metrics() const noexcept {
+        return {
+            live, peak, steps, switches, controller, conversion, fast_paths, speculative_steps,
+            mitm_calls, block_steps, growths, backend_retries
+        };
+    }
+    struct ReductionMetrics {
+        U pre;
+        U absorbed;
+        U offsets;
+        U span;
+        U reduced;
+        U retries;
+        U count_certificates;
+        U congruence_peels;
+        U congruence_rejections;
+        U radix_compressions;
+        U radix_rejections;
+        U duplicate_items;
+        U forced_items;
+        U residue_rejections;
+        U sorted_mitm;
+        U affine_compressions;
+        U affine_rejections;
+        U modular_forced;
+        U modular_rejections;
+        U cardinality_certificates;
+        U recursive_passes;
+        U bounded_nodes;
+        U bounded_certificates;
+    };
+    constexpr ReductionMetrics reduction_metrics() const noexcept {
+        return {
+            pre, absorbed, offsets, span, reduced, retries, count_certificates,
+            congruence_peels, congruence_rejections, radix_compressions, radix_rejections,
+            duplicate_items, forced_items, residue_rejections, sorted_mitm, affine_compressions,
+            affine_rejections, modular_forced, modular_rejections, cardinality_certificates,
+            recursive_passes, bounded_nodes, bounded_certificates
+        };
+    }
+    struct PlanningMetrics {
+        U quarter_calls;
+        U quarter_pops;
+        U join_certificates;
+        U join_steps;
+        U digit_plans;
+        U digit_transforms;
+        U digit_certificates;
+        U digit_steps;
+        U digit_rejections;
+        U residue_bound_certificates;
+        U residue_bound_steps;
+        U gcd_choice_forced;
+        U gcd_choice_rejections;
+        U hierarchy_plans;
+        U hierarchy_transforms;
+        U hierarchy_certificates;
+        U hierarchy_rejections;
+        U hierarchy_steps;
+        U coordinate_plans;
+        U coordinate_transforms;
+        U coordinate_certificates;
+        U coordinate_rejections;
+        U coordinate_steps;
+    };
+    constexpr PlanningMetrics planning_metrics() const noexcept {
+        return {
+            quarter_calls, quarter_pops, join_certificates, join_steps, digit_plans,
+            digit_transforms, digit_certificates, digit_steps, digit_rejections,
+            residue_bound_certificates, residue_bound_steps, gcd_choice_forced,
+            gcd_choice_rejections, hierarchy_plans, hierarchy_transforms,
+            hierarchy_certificates, hierarchy_rejections, hierarchy_steps, coordinate_plans,
+            coordinate_transforms, coordinate_certificates, coordinate_rejections,
+            coordinate_steps
+        };
+    }
+    struct SearchMetrics {
+        U group_calls;
+        U group_nodes;
+        U group_memo_hits;
+        U group_band_hits;
+        U group_certificates;
+        U wide_residue_steps;
+        U wide_residue_certificates;
+        U portfolio_attempts;
+        U ntt_calls;
+        U ntt_merges;
+        U ntt_work;
+        U compiled_calls;
+        U compiled_certificates;
+        U compiled_factors;
+        U dag_calls;
+        U dag_nodes;
+        U dag_hits;
+        U dag_cuts;
+        U dag_certificates;
+    };
+    constexpr SearchMetrics search_metrics() const noexcept {
+        return {
+            group_calls, group_nodes, group_memo_hits, group_band_hits, group_certificates,
+            wide_residue_steps, wide_residue_certificates, portfolio_attempts, ntt_calls,
+            ntt_merges, ntt_work, compiled_calls, compiled_certificates, compiled_factors,
+            dag_calls, dag_nodes, dag_hits, dag_cuts, dag_certificates
+        };
+    }
 };
 struct Budget {
     U cap;
@@ -465,39 +673,47 @@ inline bool quarter_mitm(Input in,U t,Budget& b){
 struct Policy {
     double credit=0;
     bool vote=false;
-    bool select(Mode mode,List<Run>& s,Input rest,U pos,U force){
-        U r=s.n,t=s.t,w=t/64+1,h=s.a[r-1].hi;
-        auto& b=s.a.b;
+    bool select(ExecutionMode mode,List<Run>& state,Input rest,U position,U switch_at){
+        U run_count=state.n,target=state.t,word_count=target/64+1,
+            reachable_high=state.a[run_count-1].hi;
+        auto& budget=state.a.b;
         // Exclude the reduction buffer from backend availability.
-        U cap=b.cap-b.s.live+(s.a.capacity+s.tmp.capacity)*sizeof(Run);
-        if(mode=="schedule") return pos>=force;
-        if(w>std::numeric_limits<std::ptrdiff_t>::max()/sizeof(U)
-            || w>(cap-s.a.capacity*sizeof(Run))/sizeof(U)) return false;
+        U available=budget.cap-budget.s.live+(state.a.capacity+state.tmp.capacity)*sizeof(Run);
+        if(mode==ExecutionMode::schedule) return position>=switch_at;
+        if(word_count>std::numeric_limits<std::ptrdiff_t>::max()/sizeof(U)
+            || word_count>(available-state.a.capacity*sizeof(Run))/sizeof(U)) return false;
         // Keep the option to paint after the next buffer swap.
-        if(std::max(s.tmp.capacity,2*r)>(cap-8*w)/sizeof(Run)) return true;
-        if(2*r>(cap-s.a.capacity*sizeof(Run))/sizeof(Run)) return true;
-        if(mode=="threshold") return r>w/6;
-        if(mode=="local") return r>(1+std::min(h,t-rest.front())/64)/6 && r>w/48;
-        if(r==1 && rest.front()<=h+1){
+        if(std::max(state.tmp.capacity,2*run_count)>(available
+            -8*word_count)/sizeof(Run)) return true;
+        if(2*run_count>(available-state.a.capacity*sizeof(Run))/sizeof(Run)) return true;
+        if(mode==ExecutionMode::threshold) return run_count>word_count/6;
+        if(mode==ExecutionMode::local) return run_count>(1+std::min(reachable_high,
+            target-rest.front())/64)/6 && run_count>word_count/48;
+        if(run_count==1 && rest.front()<=reachable_high+1){
             vote=false;
             credit=0;
             return false;
         }
-        double cost=2.0*static_cast<double>(w)+3.0*static_cast<double>(r), gain=0;
-        for(U x:rest.first(std::min<std::size_t>(rest.size(),mode=="credit"?1:8))){
-            if(!x || x>t) continue;
-            gain+=6.0*static_cast<double>(r)-static_cast<double>(1+std::min(h,t-x)/64);
-            h+=std::min(x,t-h);
+        double cost=2.0*static_cast<double>(word_count)+3.0*static_cast<double>(run_count), gain=0;
+        for(U weight:rest.first(std::min<std::size_t>(rest.size(),
+            mode==ExecutionMode::credit?1:8))){
+            if(!weight || weight>target) continue;
+            gain+=6.0*static_cast<double>(run_count)-static_cast<double>(1+std::min(reachable_high,
+                target-weight)/64);
+            reachable_high+=std::min(weight,target-reachable_high);
         }
-        if(mode=="credit"){
+        if(mode==ExecutionMode::credit){
             credit=std::max(0.,credit+gain);
             return credit>cost;
         }
-        if(mode=="free") return gain>0;
-        bool v=gain>(mode=="nomargin"?1.:1.5)*cost;
-        bool go=v && (mode!="full" || vote);
-        vote=v;
-        return go;
+        if(mode==ExecutionMode::free) return gain>0;
+        bool profitable=gain>(mode==ExecutionMode::nomargin?1.:1.5)*cost;
+        bool should_switch=profitable && (mode!=ExecutionMode::full || vote);
+        vote=profitable;
+        return should_switch;
+    }
+    bool select(Mode mode,List<Run>& state,Input rest,U pos,U force){
+        return select(parse_mode(mode),state,rest,pos,force);
     }
 };
 inline void paint(Bits& bits,List<Run>& s){
@@ -641,84 +857,89 @@ inline bool polynomial_ntt(Input a,U t,Budget& b,U fuel=80000000){
 }
 
 template<bool Profile=false>
-inline bool solve(Input a,U t,Mode mode,Budget& b,U force=~U(0)){
-    if(mode=="schedule"&&force==~U(0))force=a.size()/2;
-    if(!t) return true;
-    U reach=0;
-    for(U x:a) if(x<=t){
-        if(x==t) return true;
-        reach+=std::min(x,t-reach);
+inline bool solve(Input weights,U target,ExecutionMode mode,Budget& budget,U switch_at=~U(0)){
+    if(mode==ExecutionMode::schedule&&switch_at==~U(0))switch_at=weights.size()/2;
+    if(!target) return true;
+    U reachable=0;
+    for(U weight:weights) if(weight<=target){
+        if(weight==target) return true;
+        reachable+=std::min(weight,target-reachable);
     }
-    if(reach<t) return false;
+    if(reachable<target) return false;
     auto scan=[&](auto& state,Input tail){
-        for(U i=0;i<tail.size();++i){
-            U x=tail[i];
-            if(!x || x>t) continue;
-            ++b.s.steps;
+        for(U index=0;index<tail.size();++index){
+            U weight=tail[index];
+            if(!weight || weight>target) continue;
+            ++budget.s.steps;
             if constexpr(std::is_same_v<std::remove_reference_t<decltype(state)>,Bits>){
-                if(state.step(x)) return true;
-            }else if(state.advance(x,tail.subspan(i))) return true;
+                if(state.step(weight)) return true;
+            }else if(state.advance(weight,tail.subspan(index))) return true;
         }
         return false;
     };
-    if(mode=="ntt")return polynomial_ntt(a,t,b);
-    if(mode=="sparse"){
-        List<U> s(b,t);
-        return scan(s,a);
+    if(mode==ExecutionMode::ntt)return polynomial_ntt(weights,target,budget);
+    if(mode==ExecutionMode::sparse){
+        List<U> sparse_states(budget,target);
+        return scan(sparse_states,weights);
     }
-    if(mode=="mitm")return mitm_sorted(a,t,b);
-    if(mode=="quarter")return quarter_mitm(a,t,b);
-    if(mode=="blocks"){
-        Blocks blocks(b,t);
-        for(U x:a)if(x && x<=t){
-            ++b.s.steps;
-            if(blocks.step(x))return true;
+    if(mode==ExecutionMode::mitm)return mitm_sorted(weights,target,budget);
+    if(mode==ExecutionMode::quarter)return quarter_mitm(weights,target,budget);
+    if(mode==ExecutionMode::blocks){
+        Blocks blocks(budget,target);
+        for(U weight:weights)if(weight && weight<=target){
+            ++budget.s.steps;
+            if(blocks.step(weight))return true;
         }
         return false;
     }
-    Bits bits(b,t,mode=="grow");
-    if((mode=="static" || mode=="direct") && !a.empty()){
-        bool pack=a.front()>1 && (t/64+1)/256<a.size();
-        mode=pack?"dense":(mode=="static"?"runs":"threshold");
+    Bits bits(budget,target,mode==ExecutionMode::grow);
+    if((mode==ExecutionMode::static_ || mode==ExecutionMode::direct) && !weights.empty()){
+        bool use_bitmap=weights.front()>1 && (target/64+1)/256<weights.size();
+        mode=use_bitmap?ExecutionMode::dense:(mode==ExecutionMode::static_
+            ?ExecutionMode::runs:ExecutionMode::threshold);
     }
-    if(mode=="dense" || mode=="grow"){
+    if(mode==ExecutionMode::dense || mode==ExecutionMode::grow){
         bits.init();
-        return scan(bits,a);
+        return scan(bits,weights);
     }
-    if(mode!="runs" && mode!="schedule" && b.fits(t/64+1,8) &&
-        b.cap-b.s.live-8*(t/64+1)<sizeof(Run)){
+    if(mode!=ExecutionMode::runs && mode!=ExecutionMode::schedule && budget.fits(target/64+1,8) &&
+        budget.cap-budget.s.live-8*(target/64+1)<sizeof(Run)){
         bits.init();
-        return scan(bits,a);
+        return scan(bits,weights);
     }
-    List<Run> runs(b,t);
-    if(mode=="runs") return scan(runs,a);
-    Policy p;
-    for(U i=0;i<a.size();++i){
-        U x=a[i];
-        if(!x || x>t) continue;
+    List<Run> runs(budget,target);
+    if(mode==ExecutionMode::runs) return scan(runs,weights);
+    Policy policy;
+    for(U index=0;index<weights.size();++index){
+        U weight=weights[index];
+        if(!weight || weight>target) continue;
         Clock::time_point start;
         if constexpr(Profile) start=Clock::now();
-        bool go=p.select(mode,runs,a.subspan(i),i,force);
-        if constexpr(Profile) b.s.controller+=elapsed(start);
-        if(go){
+        bool should_switch=policy.select(mode,runs,weights.subspan(index),index,switch_at);
+        if constexpr(Profile) budget.s.controller+=elapsed(start);
+        if(should_switch){
             if constexpr(Profile) start=Clock::now();
             try {
                 paint(bits,runs);
             }
             catch(Limit&){
-                return runs.finish(a.subspan(i));
+                return runs.finish(weights.subspan(index));
             }
             catch(std::bad_alloc&){
-                return runs.finish(a.subspan(i));
+                return runs.finish(weights.subspan(index));
             }
-            if constexpr(Profile) b.s.conversion+=elapsed(start);
-            ++b.s.switches;
-            return scan(bits,a.subspan(i));
+            if constexpr(Profile) budget.s.conversion+=elapsed(start);
+            ++budget.s.switches;
+            return scan(bits,weights.subspan(index));
         }
-        ++b.s.steps;
-        if(runs.advance(x,a.subspan(i))) return true;
+        ++budget.s.steps;
+        if(runs.advance(weight,weights.subspan(index))) return true;
     }
     return false;
+}
+template<bool Profile=false>
+inline bool solve(Input weights,U target,Mode mode,Budget& budget,U force=~U(0)){
+    return solve<Profile>(weights,target,parse_mode(mode),budget,force);
 }
 struct Window {
     U* a;
@@ -754,7 +975,7 @@ struct Window {
         }
         return -1;
     }
-    int reduce(Mode m){
+    int reduce(ExecutionMode m){
         U total=0;
         bool overflow=false;
         for(U i=0;i<n;++i){
@@ -772,7 +993,7 @@ struct Window {
         for(int pass=0;pass<4;++pass){
             trim();
             if(!n)return 0;
-            if(m!="basic" && m!="noband"){
+            if(m!=ExecutionMode::basic && m!=ExecutionMode::noband){
                 while(n && *a<=hi-lo+1){
                     if(*a>=lo)return 1;
                     lo-=*a++;
@@ -789,10 +1010,10 @@ struct Window {
                 if(lo>hi)return 0;
                 for(U i=0;i<n;++i)a[i]/=g;
             }
-            if(m=="basic")break;
+            if(m==ExecutionMode::basic)break;
             U prior=stats.offsets;
-            if(m!="nooffset"){
-                int result=offset(m!="noshift");
+            if(m!=ExecutionMode::nooffset){
+                int result=offset(m!=ExecutionMode::noshift);
                 if(result>=0)return result;
             }
             if(prior==stats.offsets && g==1)break;
@@ -801,6 +1022,7 @@ struct Window {
         if(!n)return 0;
         return -1;
     }
+    int reduce(Mode mode){return reduce(parse_mode(mode));}
     Input expand(U* start){
         U* suffix=a;
         U width=hi-lo,covered=0;
@@ -856,17 +1078,20 @@ inline int probe(Input a,U t,Budget& b,U limit=2048){
     }
     return 0;
 }
-inline Mode backend(Input a,U t,Budget& b){
+inline ExecutionMode select_backend(Input a,U t,Budget& b){
     U words=t/64+1,n=a.size();
     if(n<=42 && n>=2 && b.fits(U(1)<<(n/2),8) &&
         (!b.fits(words,8) || static_cast<double>(words)*static_cast<double>(n)>16.0*static_cast<
-            double>(U(1)<<((n+1)/2))))return "mitm";
+            double>(U(1)<<((n+1)/2))))return ExecutionMode::mitm;
     if(n>=16 && n<=44 && !b.fits(words,8) && (n>42 || !b.fits(U(1)<<(n/2),
-        8)) && b.fits(U(1)<<((n+3)/4),64))return "quarter";
-    if(b.fits(words,8) && words<=128)return "dense";
+        8)) && b.fits(U(1)<<((n+3)/4),64))return ExecutionMode::quarter;
+    if(b.fits(words,8) && words<=128)return ExecutionMode::dense;
     // Runs preserve contiguous ranges more compactly than blocks. Use local
     // run-to-dense switching by default; blocks remain an explicit backend.
-    return "local";
+    return ExecutionMode::local;
+}
+inline Mode backend(Input weights,U target,Budget& budget){
+    return mode_name(select_backend(weights,target,budget));
 }
 // Portable modular product, with an optional native double-width fast path.
 inline U mulmod(U a,U b,U m){
@@ -948,7 +1173,7 @@ inline int small_alphabet(Input a,U t){
         std::swap(c[i],c[j]);
         std::swap(v[i],v[j]);
     }
-    U work=1,limit=n==3?4097:8192;
+    U work=1,limit=n==3?detail::triple_scan_limit:detail::count_scan_limit;
     for(U i=0;i<n-2;++i){
         if(c[i]>=limit || c[i]+1>limit/work)return -1;
         work*=c[i]+1;
@@ -1099,7 +1324,7 @@ inline int wide_residue(Input a,U t,U mod,Stats& z){
 // Only run an early wide sieve when sampled weights exhibit a narrow
 // residue distribution. The full cyclic scan, never the sample, certifies.
 inline int quick_wide(Input a,U t,Stats& z){
-    if(a.size()<64 || a.size()>4096 || t<(U(1)<<30))return -1;
+    if(a.size()<64 || a.size()>4096 || t<detail::wide_target)return -1;
     for(U m:{U(509),U(1021),U(4093)}){
         bool promising=true;
         for(U i:{U(0),U(1),U(2),U(a.size()/2),U(a.size()-1)}){
@@ -1117,7 +1342,8 @@ inline int quick_wide(Input a,U t,Stats& z){
     return -1;
 }
 inline int search_portfolio(Input a,U t,Budget& b,bool late=false){
-    if(a.size()<16 || a.size()>4096 || t<(U(1)<<20) || !std::is_sorted(a.begin(),a.end()))return -1;
+    if(a.size()<16 || a.size()>4096 || t<detail::structured_target || !std::is_sorted(a.begin(),
+        a.end()))return -1;
     U n=a.size(),distinct=1,total=0;
     bool gap=false;
     if(!late && n<43 && a.front() && a.back()/a.front()<16)return -1;
@@ -1148,7 +1374,7 @@ inline int search_portfolio(Input a,U t,Budget& b,bool late=false){
 // if exactly one subset of it is compatible with the target residue.
 // A candidate modulus is only a hint; the full divisibility scan is proof.
 inline int congruence_peel(U* a,U& n,U& t,Stats& z){
-    if(n<8 || t<(U(1)<<20))return -1;
+    if(n<8 || t<detail::structured_target)return -1;
     for(int pass=0;pass<4 && n>=8;++pass){
         U g1=a[0],g2=a[n-1];
         for(U i=1;i<4;++i){
@@ -1219,7 +1445,7 @@ inline int congruence_peel(U* a,U& n,U& t,Stats& z){
 // Replacing B by P+N+1 is injective on the relevant residual interval.
 // Arithmetic below uses the unsigned floor quotient to avoid overflow.
 inline int radix(U* a,U n,U& t,Stats& z){
-    if(n<3 || t<(U(1)<<30) || a[0]<256)return -1;
+    if(n<3 || t<detail::wide_target || a[0]<256)return -1;
     U min=a[0],pow2=std::bit_floor(min),pow10=1;
     while(pow10<=min/10)pow10*=10;
     std::array<U,6> bases{min,pow2,pow10,pow2/2,
@@ -1486,7 +1712,7 @@ inline int bounded_search(Input a,U t,Stats& z,U limit=100000){
 // Modular decomposition. Solve the divisible core once; query all
 // compatible exceptional subsets in quotient space.
 inline int residue_join(Input a,U t,Budget& b,U g){
-    if(g<16 || t/g>(U(1)<<20) || t<g)return -1;
+    if(g<16 || t/g>detail::quotient_span_limit || t<g)return -1;
     std::array<U,16> out{};
     U k=0,core=0,reach=0,q=t/g;
     for(U x:a)if(x && x<=t){
@@ -1709,7 +1935,7 @@ inline int gcd_propagate(U* a,U& n,U& t,Stats& z){
 
 inline int discover_join(Input a,U t,Budget& b){
     U n=a.size();
-    if(n<24 || t<(U(1)<<20))return -1;
+    if(n<24 || t<detail::structured_target)return -1;
     std::array<U,3> starts{0,n/2,n-4},seen{};
     U count=0;
     for(U start:starts){
@@ -1731,17 +1957,17 @@ inline int discover_join(Input a,U t,Budget& b){
 // Plan selection is deterministic and cost-aware; failure never rejects.
 inline int plan_digits(U* a,U& n,U& t,Budget& b){
     while(n && a[n-1]>t)--n;
-    if(n<24 || n>4096 || t<(U(1)<<30))return -1;
+    if(n<24 || n>4096 || t<detail::wide_target)return -1;
     Input in{a,static_cast<std::size_t>(n)};
     std::array<U,6> candidates{};
     U count=0;
     for(U start:{U(0),n/2,n-4}){
         U g=a[start];
         for(U j=1;j<4 && g>=16;++j)g=std::gcd(g,a[start+j]);
-        if(g>=65536)candidates[count++]=g;
+        if(g>=detail::minimum_scale)candidates[count++]=g;
         U h=0;
         for(U j=1;j<4;++j)h=std::gcd(h,a[start+j]-a[start]);
-        if(h>=65536)candidates[count++]=h;
+        if(h>=detail::minimum_scale)candidates[count++]=h;
     }
     DigitPlan best{};
     for(U i=0;i<count;++i){
@@ -1856,7 +2082,7 @@ inline int hierarchy_execute(Input a,U t,const HierarchyPlan& p,Budget& b){
 // A heuristic candidate cannot reject without a complete mathematical scan.
 inline int discover_hierarchy(U* a,U& n,U& t,Budget& b){
     while(n && a[n-1]>t)--n;
-    if(n<24 || n>4096 || t<(U(1)<<30))return -1;
+    if(n<24 || n>4096 || t<detail::wide_target)return -1;
     Input in{a,static_cast<std::size_t>(n)};
     std::array<U,6> bases{};
     U nb=0;
@@ -1870,8 +2096,8 @@ inline int discover_hierarchy(U* a,U& n,U& t,Budget& b){
             g=std::gcd(g,a[start+j]);
             d=std::gcd(d,a[start+j]-a[start]);
         }
-        if(g>=65536)add(bases,nb,g);
-        if(d>=65536)add(bases,nb,d);
+        if(g>=detail::minimum_scale)add(bases,nb,g);
+        if(d>=detail::minimum_scale)add(bases,nb,d);
     }
     HierarchyPlan best{};
     for(U k=0;k<nb;++k){
@@ -2570,68 +2796,77 @@ namespace detail {
     // Fixed-order Boolean kernel. Owners supply identical node/epoch semantics;
     // memory allocation, interning and lifetime policy remain owner-specific.
     struct SymbolicKernel {
-        template<class G> static typename G::Id apply(G& g,typename G::Id a,typename G::Id b,
+        template<class G> static typename G::Id apply(G& graph,typename G::Id lhs,
+            typename G::Id rhs,
             SetOp op) {
             using Id=typename G::Id;
-            g.spend();
+            graph.spend();
             if(op==SetOp::unite){
-                if(a==1||b==1)return 1;
-                if(!a||a==b)return b;
-                if(!b)return a;
+                if(lhs==1||rhs==1)return 1;
+                if(!lhs||lhs==rhs)return rhs;
+                if(!rhs)return lhs;
             }
             else if(op==SetOp::intersect){
-                if(!a||!b)return 0;
-                if(a==1||a==b)return b;
-                if(b==1)return a;
+                if(!lhs||!rhs)return 0;
+                if(lhs==1||lhs==rhs)return rhs;
+                if(rhs==1)return lhs;
             }
             else {
-                if(!a||b==1||a==b)return 0;
-                if(!b)return a;
+                if(!lhs||rhs==1||lhs==rhs)return 0;
+                if(!rhs)return lhs;
             }
-            if(op!=SetOp::difference&&a>b)std::swap(a,b);
-            U key=(U(a)<<32)|b,slot=g.hash(key)&(g.memo_.capacity-1);
-            if(g.memo_[slot].epoch==g.epoch_&&g.memo_[slot].key==key)return g.memo_[slot].value;
-            unsigned lev=std::min(g.level(a),g.level(b));
-            Id lo=apply(g,g.child(a,0,lev),g.child(b,0,lev),op),hi=apply(g,g.child(a,1,lev),
-                g.child(b,1,lev),op);
-            Id r=g.intern(lev,lo,hi);
-            g.memo_[slot]={key,r,g.epoch_};
-            return r;
+            if(op!=SetOp::difference&&lhs>rhs)std::swap(lhs,rhs);
+            U key=(U(lhs)<<32)|rhs,slot=graph.hash(key)&(graph.memo_.capacity-1);
+            if(graph.memo_[slot].epoch==graph.epoch_&&graph.memo_[slot].key
+                ==key)return graph.memo_[slot].value;
+            unsigned level=std::min(graph.level(lhs),graph.level(rhs));
+            Id low=apply(graph,graph.child(lhs,0,level),graph.child(rhs,0,level),op),
+                high=apply(graph,graph.child(lhs,1,level),
+                graph.child(rhs,1,level),op);
+            Id result=graph.intern(level,low,high);
+            graph.memo_[slot]={key,result,graph.epoch_};
+            return result;
         }
-        template<class G> static typename G::Id sum(G& g,typename G::Id a,typename G::Id b,
-            unsigned lev,unsigned carry) {
+        template<class G> static typename G::Id sum(G& graph,typename G::Id lhs,typename G::Id rhs,
+            unsigned level,unsigned carry) {
             using Id=typename G::Id;
-            g.spend();
-            if(!a||!b)return 0;
-            if(lev==64)return carry?0:1;
-            if(a>b)std::swap(a,b);
-            U key=(U(1)<<63)|pair_state_key(a,b,lev,carry);
-            U slot=g.hash(key)&(g.memo_.capacity-1);
-            if(g.memo_[slot].epoch==g.epoch_&&g.memo_[slot].key==key)return g.memo_[slot].value;
-            Id out[2]={0,0};
-            for(unsigned x=0;x<2;++x)for(unsigned y=0;y<2;++y){
-                unsigned v=x+y+carry;
-                Id r=sum(g,g.child(a,x,lev),g.child(b,y,lev),lev+1,v>>1);
-                out[v&1]=apply(g,out[v&1],r,SetOp::unite);
+            graph.spend();
+            if(!lhs||!rhs)return 0;
+            if(level==64)return carry?0:1;
+            if(lhs>rhs)std::swap(lhs,rhs);
+            U key=(U(1)<<63)|pair_state_key(lhs,rhs,level,carry);
+            U slot=graph.hash(key)&(graph.memo_.capacity-1);
+            if(graph.memo_[slot].epoch==graph.epoch_&&graph.memo_[slot].key
+                ==key)return graph.memo_[slot].value;
+            Id children[2]={0,0};
+            for(unsigned lhs_bit=0;lhs_bit<2;++lhs_bit)for(unsigned rhs_bit=0;rhs_bit<2;++rhs_bit){
+                unsigned sum_bits=lhs_bit+rhs_bit+carry;
+                Id result=sum(graph,graph.child(lhs,lhs_bit,level),graph.child(rhs,rhs_bit,level),
+                    level+1,sum_bits>>1);
+                children[sum_bits&1]=apply(graph,children[sum_bits&1],result,SetOp::unite);
             }
-            Id r=g.intern(lev,out[0],out[1]);
-            g.memo_[slot]={key,r,g.epoch_};
-            return r;
+            Id result=graph.intern(level,children[0],children[1]);
+            graph.memo_[slot]={key,result,graph.epoch_};
+            return result;
         }
-        template<class G> static typename G::Id shift(G& g,typename G::Id id,unsigned lev,
-            unsigned carry,U x) {
+        template<class G> static typename G::Id shift(G& graph,typename G::Id id,unsigned level,
+            unsigned carry,U weight) {
             using Id=typename G::Id;
-            g.spend();
+            graph.spend();
             if(!id)return 0;
-            if(lev==64)return carry?0:id;
-            U key=(U(id)<<7)|(U(lev)<<1)|carry,slot=g.hash(key)&(g.memo_.capacity-1);
-            if(g.memo_[slot].epoch==g.epoch_&&g.memo_[slot].key==key)return g.memo_[slot].value;
-            unsigned xb=unsigned((x>>lev)&1),a0=xb^carry,a1=a0^1;
-            Id lo=shift(g,g.child(id,a0,lev),lev+1,(a0+xb+carry)>>1,x);
-            Id hi=shift(g,g.child(id,a1,lev),lev+1,(a1+xb+carry)>>1,x);
-            Id r=g.intern(lev,lo,hi);
-            g.memo_[slot]={key,r,g.epoch_};
-            return r;
+            if(level==64)return carry?0:id;
+            U key=(U(id)<<7)|(U(level)<<1)|carry,slot=graph.hash(key)&(graph.memo_.capacity-1);
+            if(graph.memo_[slot].epoch==graph.epoch_&&graph.memo_[slot].key
+                ==key)return graph.memo_[slot].value;
+            unsigned weight_bit=unsigned((weight>>level)&1),input_zero=weight_bit^carry,
+                input_one=input_zero^1;
+            Id low=shift(graph,graph.child(id,input_zero,level),level+1,
+                (input_zero+weight_bit+carry)>>1,weight);
+            Id high=shift(graph,graph.child(id,input_one,level),level+1,
+                (input_one+weight_bit+carry)>>1,weight);
+            Id result=graph.intern(level,low,high);
+            graph.memo_[slot]={key,result,graph.epoch_};
+            return result;
         }
     };
 }
@@ -3010,31 +3245,33 @@ class DecisionIndex {
     // Solve a+b=target over two compiled sets without building their sum.
     // Direct-mapped negative memo is fixed stack storage; collisions only
     // forget certificates. Failure/exhaustion does not mutate either graph.
-    static Answer split_sum(const DecisionIndex& a,const DecisionIndex& b,U target,U& left,U& right,
+    static Answer split_sum(const DecisionIndex& lhs,const DecisionIndex& rhs,U target,U& left,
+        U& right,
         U fuel,LimitReason* reason){
         if(reason)*reason=LimitReason::none;
         left=right=0;
         if(&left==&right)return Answer::invalid;
-        if(!a.ready_||!b.ready_){
+        if(!lhs.ready_||!rhs.ready_){
             if(reason)*reason=LimitReason::unspecified;
             return Answer::resource;
         }
         std::array<U,1024> negative{};
-        auto walk=[&](auto&& self,Id x,Id y,unsigned lev,unsigned carry)->bool{
+        auto walk=[&](auto&& self,Id lhs_node,Id rhs_node,unsigned level,unsigned carry)->bool{
             if(!fuel)throw Limit{LimitReason::fuel};
             --fuel;
-            if(!x||!y)return false;
-            if(lev==64)return carry==0;
-            U key=detail::pair_state_key(x,y,lev,carry);
+            if(!lhs_node||!rhs_node)return false;
+            if(level==64)return carry==0;
+            U key=detail::pair_state_key(lhs_node,rhs_node,level,carry);
             ++key;
             U slot=hash(key)&(negative.size()-1);
             if(negative[slot]==key)return false;
-            unsigned want=unsigned((target>>lev)&1);
-            for(unsigned i=0;i<2;++i){
-                unsigned j=want^i^carry;
-                if(self(self,a.child(x,i,lev),b.child(y,j,lev),lev+1,(i+j+carry)>>1)){
-                    left|=U(i)<<lev;
-                    right|=U(j)<<lev;
+            unsigned target_bit=unsigned((target>>level)&1);
+            for(unsigned lhs_bit=0;lhs_bit<2;++lhs_bit){
+                unsigned rhs_bit=target_bit^lhs_bit^carry;
+                if(self(self,lhs.child(lhs_node,lhs_bit,level),rhs.child(rhs_node,rhs_bit,level),
+                    level+1,(lhs_bit+rhs_bit+carry)>>1)){
+                    left|=U(lhs_bit)<<level;
+                    right|=U(rhs_bit)<<level;
                     return true;
                 }
             }
@@ -3042,7 +3279,7 @@ class DecisionIndex {
             return false;
         };
         try{
-            return walk(walk,a.root_,b.root_,0,0)?Answer::yes:Answer::no;
+            return walk(walk,lhs.root_,rhs.root_,0,0)?Answer::yes:Answer::no;
         }catch(const Limit& e){
             if(reason)*reason=e.reason;
             left=right=0;
@@ -3092,14 +3329,14 @@ class DecisionIndex {
         }
         return false;
     }
-    Answer query(U t)const{
+    Answer query(U target)const{
         if(!ready_)return Answer::resource;
-        Id i=root_;
-        while(i>=2){
-            const auto& n=nodes_.p[i];
-            i=((t>>n.level)&1)?n.hi:n.lo;
+        Id node_id=root_;
+        while(node_id>=2){
+            const auto& node=nodes_.p[node_id];
+            node_id=((target>>node.level)&1)?node.hi:node.lo;
         }
-        return i?Answer::yes:Answer::no;
+        return node_id?Answer::yes:Answer::no;
     }
     SymbolicLimits symbolic_limits()const noexcept{
         return limits_;
@@ -3634,11 +3871,11 @@ class SuperIndex {
 
 inline int discover_coordinates(U* a,U& n,U& t,Budget& b){
     while(n && a[n-1]>t)--n;
-    if(n<32 || n>4096 || t<(U(1)<<36))return -1;
+    if(n<32 || n>4096 || t<detail::coordinate_target)return -1;
     Input in{a,static_cast<std::size_t>(n)};
     U B=0;
     for(U i=0;i<4;++i)B=std::gcd(B,a[i]);
-    if(B<65536)return -1;
+    if(B<detail::minimum_scale)return -1;
     std::array<U,coordinate_limit-1> scales{};
     scales[0]=B;
     U ns=1;
@@ -3738,419 +3975,456 @@ inline int residue_dag(Input a,U t,Stats& z,U fuel=120000){
 }
 
 template<bool Profile=false>
-inline bool reduced_solve(Input in,U t,Mode m,Budget& b,const Preflight* pf=nullptr){
-    auto& z=b.s;
+inline bool reduced_solve(Input weights,U target,ExecutionMode mode,Budget& budget,
+    const Preflight* preflight=nullptr){
+    auto& stats=budget.s;
     Clock::time_point start;
     if constexpr(Profile)start=Clock::now();
-    auto done=[&](){
-        if constexpr(Profile)z.pre+=elapsed(start);
+    auto record_preprocessing=[&](){
+        if constexpr(Profile)stats.pre+=elapsed(start);
     };
-    if(!t){
-        done();
+    if(!target){
+        record_preprocessing();
         return true;
     }
-    U n=0,reach=0;
-    if(pf){
-        n=pf->n;
-        reach=pf->reach;
+    U usable_count=0,reachable=0;
+    if(preflight){
+        usable_count=preflight->n;
+        reachable=preflight->reach;
     }
-    else for(U x:in)if(x && x<=t){
-        if(x==t){
-            done();
+    else for(U weight:weights)if(weight && weight<=target){
+        if(weight==target){
+            record_preprocessing();
             return true;
         }
-        ++n;
-        reach+=std::min(t-reach,x);
+        ++usable_count;
+        reachable+=std::min(target-reachable,weight);
     }
-    if(reach<t){
-        done();
+    if(reachable<target){
+        record_preprocessing();
         return false;
     }
-    Array<U> work(b);
-    work.reserve(n);
-    U j=0;
-    for(U x:in)if(x && x<=t)work[j++]=x;
-    U* p=work.p.get();
-    if(!std::is_sorted(p,p+n))std::sort(p,p+n);
-    if(m=="auto"){
-        if(t>=(U(1)<<20) && n>=16){
-            int c=small_cardinality({p,static_cast<std::size_t>(n)},t,z);
-            if(c>=0){
-                done();
-                return c!=0;
+    Array<U> work(budget);
+    work.reserve(usable_count);
+    U write_index=0;
+    for(U weight:weights)if(weight && weight<=target)work[write_index++]=weight;
+    U* sorted_weights=work.p.get();
+    if(!std::is_sorted(sorted_weights,sorted_weights+usable_count))std::sort(sorted_weights,
+        sorted_weights+usable_count);
+    if(mode==ExecutionMode::auto_){
+        if(target>=detail::structured_target && usable_count>=16){
+            int candidate=small_cardinality({sorted_weights,static_cast<std::size_t>(usable_count)},
+                target,stats);
+            if(candidate>=0){
+                record_preprocessing();
+                return candidate!=0;
             }
         }
-        int cert=congruence_peel(p,n,t,z);
-        if(cert>=0){
-            done();
-            return cert!=0;
+        int certificate=congruence_peel(sorted_weights,usable_count,target,stats);
+        if(certificate>=0){
+            record_preprocessing();
+            return certificate!=0;
         }
-        cert=force_suffix(p,n,t,z);
-        if(cert>=0){
-            done();
-            return cert!=0;
+        certificate=force_suffix(sorted_weights,usable_count,target,stats);
+        if(certificate>=0){
+            record_preprocessing();
+            return certificate!=0;
         }
     }
-    if(m=="auto"){
-        int c=discover_join({p,static_cast<std::size_t>(n)},t,b);
-        if(c>=0){
-            done();
-            return c!=0;
+    if(mode==ExecutionMode::auto_){
+        int candidate=discover_join({sorted_weights,static_cast<std::size_t>(usable_count)},target,
+            budget);
+        if(candidate>=0){
+            record_preprocessing();
+            return candidate!=0;
         }
         for(int pass=0;pass<3;++pass){
-            U prior=t;
-            c=plan_digits(p,n,t,b);
-            if(c>=0){
-                done();
-                return c!=0;
+            U prior=target;
+            candidate=plan_digits(sorted_weights,usable_count,target,budget);
+            if(candidate>=0){
+                record_preprocessing();
+                return candidate!=0;
             }
-            if(t>=prior)break;
+            if(target>=prior)break;
         }
-        if(t>=(U(1)<<30)){
-            c=discover_hierarchy(p,n,t,b);
-            if(c>=0){
-                done();
-                return c!=0;
+        if(target>=detail::wide_target){
+            candidate=discover_hierarchy(sorted_weights,usable_count,target,budget);
+            if(candidate>=0){
+                record_preprocessing();
+                return candidate!=0;
             }
         }
-        if(t>=(U(1)<<36)){
-            c=discover_coordinates(p,n,t,b);
-            if(c>=0){
-                done();
-                return c!=0;
+        if(target>=detail::coordinate_target){
+            candidate=discover_coordinates(sorted_weights,usable_count,target,budget);
+            if(candidate>=0){
+                record_preprocessing();
+                return candidate!=0;
             }
         }
     }
-    Window w{p,n,t,t,z};
-    int cert=w.reduce(m);
-    if(cert>=0){
-        done();
-        return cert!=0;
+    Window window{sorted_weights,usable_count,target,target,stats};
+    int certificate=window.reduce(mode);
+    if(certificate>=0){
+        record_preprocessing();
+        return certificate!=0;
     }
-    if(m=="auto" && w.lo==w.hi && w.n){
+    if(mode==ExecutionMode::auto_ && window.lo==window.hi && window.n){
         // Compose reductions only on exact targets, with strict progress.
-        for(int pass=0;pass<6 && w.lo==w.hi && w.n && w.hi>=(U(1)<<20);++pass){
-            U before=w.hi,n0=w.n;
-            cert=radix(w.a,w.n,w.hi,z);
-            if(cert>=0){
-                done();
-                return cert!=0;
+        for(int pass=0;pass<6 && window.lo==window.hi && window.n && window.hi
+            >=detail::structured_target;++pass){
+            U previous_target=window.hi,previous_count=window.n;
+            certificate=radix(window.a,window.n,window.hi,stats);
+            if(certificate>=0){
+                record_preprocessing();
+                return certificate!=0;
             }
-            if(w.hi==before){
-                cert=affine(w.a,w.n,w.hi,z);
-                if(cert>=0){
-                    done();
-                    return cert!=0;
+            if(window.hi==previous_target){
+                certificate=affine(window.a,window.n,window.hi,stats);
+                if(certificate>=0){
+                    record_preprocessing();
+                    return certificate!=0;
                 }
             }
-            if(w.hi==before && w.n<=256 && w.n>=8){
+            if(window.hi==previous_target && window.n<=256 && window.n>=8){
                 for(U mod:{U(64),U(63),U(61)}){
-                    cert=modular_peel(w.a,w.n,w.hi,z,mod);
-                    if(cert>=0){
-                        done();
-                        return cert!=0;
+                    certificate=modular_peel(window.a,window.n,window.hi,stats,mod);
+                    if(certificate>=0){
+                        record_preprocessing();
+                        return certificate!=0;
                     }
-                    if(w.n!=n0)break;
+                    if(window.n!=previous_count)break;
                 }
             }
-            if(w.hi==before && w.n==n0){
-                cert=gcd_propagate(w.a,w.n,w.hi,z);
-                if(cert>=0){
-                    done();
-                    return cert!=0;
+            if(window.hi==previous_target && window.n==previous_count){
+                certificate=gcd_propagate(window.a,window.n,window.hi,stats);
+                if(certificate>=0){
+                    record_preprocessing();
+                    return certificate!=0;
                 }
             }
-            if(w.hi==before && w.n==n0)break;
-            ++z.recursive_passes;
-            w.lo=w.hi;
-            cert=w.reduce(m);
-            if(cert>=0){
-                done();
-                return cert!=0;
+            if(window.hi==previous_target && window.n==previous_count)break;
+            ++stats.recursive_passes;
+            window.lo=window.hi;
+            certificate=window.reduce(mode);
+            if(certificate>=0){
+                record_preprocessing();
+                return certificate!=0;
             }
         }
-        if(w.lo==w.hi && w.hi>=(U(1)<<20) && w.n>=8){
-            cert=small_cardinality({w.a,static_cast<std::size_t>(w.n)},w.hi,z);
-            if(cert>=0){
-                done();
-                return cert!=0;
+        if(window.lo==window.hi && window.hi>=detail::structured_target && window.n>=8){
+            certificate=small_cardinality({window.a,static_cast<std::size_t>(window.n)},window.hi,
+                stats);
+            if(certificate>=0){
+                record_preprocessing();
+                return certificate!=0;
             }
         }
     }
-    if(m=="auto" && w.lo==w.hi && w.n){
-        Input exact{w.a,static_cast<std::size_t>(w.n)};
-        int c=quick_wide(exact,w.hi,z);
-        if(c>=0){
-            done();
-            return c!=0;
+    if(mode==ExecutionMode::auto_ && window.lo==window.hi && window.n){
+        Input exact{window.a,static_cast<std::size_t>(window.n)};
+        int candidate=quick_wide(exact,window.hi,stats);
+        if(candidate>=0){
+            record_preprocessing();
+            return candidate!=0;
         }
-        c=search_portfolio(exact,w.hi,b);
-        if(c>=0){
-            done();
-            return c!=0;
+        candidate=search_portfolio(exact,window.hi,budget);
+        if(candidate>=0){
+            record_preprocessing();
+            return candidate!=0;
         }
     }
-    if(m=="auto")w.n=group_duplicates(w.a,w.n,w.hi,z);
-    Input a=w.expand(p);
+    if(mode==ExecutionMode::auto_)window.n=group_duplicates(window.a,window.n,window.hi,stats);
+    Input reduced_weights=window.expand(sorted_weights);
     // Historical v2 empirical threshold; not a trained model.
     constexpr U legacy_dense_target_per_item=1389;
-    if(m=="trained")m=t/in.size()<=legacy_dense_target_per_item?"dense":"runs";
-    z.span=w.hi;
-    z.reduced=a.size();
-    done();
-    bool automatic=m=="auto";
-    if(automatic)m=backend(a,w.hi,b);
-    if(m=="noshift" || m=="basic" || m=="nooffset" || m=="noband")m="local";
-    if(!automatic)return solve<Profile>(a,w.hi,m,b);
+    if(mode==ExecutionMode::trained)mode=target/weights.size()<=legacy_dense_target_per_item
+        ?ExecutionMode::dense:ExecutionMode::runs;
+    stats.span=window.hi;
+    stats.reduced=reduced_weights.size();
+    record_preprocessing();
+    bool automatic=mode==ExecutionMode::auto_;
+    if(automatic)mode=select_backend(reduced_weights,window.hi,budget);
+    if(mode==ExecutionMode::noshift || mode==ExecutionMode::basic || mode==ExecutionMode::nooffset
+        || mode==ExecutionMode::noband)mode=ExecutionMode::local;
+    if(!automatic)return solve<Profile>(reduced_weights,window.hi,mode,budget);
     try{
-        return solve<Profile>(a,w.hi,m,b);
+        return solve<Profile>(reduced_weights,window.hi,mode,budget);
     }
     catch(const Limit&){
     }catch(const std::bad_alloc&){
     }
     // All backend state is reclaimed before retry; retain the exact reduced
     // instance. A failed sparse representation is not a negative decision.
-    ++z.backend_retries;
+    ++stats.backend_retries;
     try{
-        return solve<Profile>(a,w.hi,m=="mitm"?"local":"blocks",b);
+        return solve<Profile>(reduced_weights,window.hi,
+            mode==ExecutionMode::mitm?ExecutionMode::local:ExecutionMode::blocks,budget);
     }
     catch(const Limit&){
     }catch(const std::bad_alloc&){
     }
-    if(m!="quarter" && a.size()>=16 && a.size()<=44){
+    if(mode!=ExecutionMode::quarter && reduced_weights.size()>=16 && reduced_weights.size()<=44){
         try{
-            return quarter_mitm(a,w.hi,b);
+            return quarter_mitm(reduced_weights,window.hi,budget);
         }catch(const Limit&){
         }catch(const std::bad_alloc&){
         }
     }
-    if(w.hi>=(U(1)<<20) && a.size()>=8 && a.size()<=256){
+    if(window.hi>=detail::structured_target && reduced_weights.size()>=8 && reduced_weights.size()
+        <=256){
         for(U mod:{U(127),U(251)}){
-            int c=residue_bounds(a,w.hi,mod,z);
-            if(c>=0)return c!=0;
+            int candidate=residue_bounds(reduced_weights,window.hi,mod,stats);
+            if(candidate>=0)return candidate!=0;
         }
     }
-    int pc=search_portfolio(a,w.hi,b,true);
-    if(pc>=0)return pc!=0;
-    if(a.size()>=16 && a.size()<=128){
-        int c=residue_dag(a,w.hi,z,30000);
-        if(c>=0)return c!=0;
+    int portfolio_result=search_portfolio(reduced_weights,window.hi,budget,true);
+    if(portfolio_result>=0)return portfolio_result!=0;
+    if(reduced_weights.size()>=16 && reduced_weights.size()<=128){
+        int candidate=residue_dag(reduced_weights,window.hi,stats,30000);
+        if(candidate>=0)return candidate!=0;
     }
-    int fallback=bounded_search(a,w.hi,z);
+    int fallback=bounded_search(reduced_weights,window.hi,stats);
     if(fallback>=0)return fallback!=0;
     throw Limit{};
 }
-inline bool valid(Mode m){
-    return m=="bdd" || m=="super" || m=="compile" || m=="dag" || m=="ntt" || m=="quarter" || m
-        =="mitm" || m=="blocks" || m=="grow" || m=="trained" || m=="noshift" || m=="auto" || m
-        =="threshold" || m=="dense" || m=="runs" ||
-    m=="sparse" || m=="local" || m=="direct" || m=="static" ||
-    m=="basic" || m=="nooffset" || m=="noband" || m=="full" ||
-    m=="credit" || m=="free" || m=="nomargin" || m=="predict" || m=="adaptive" || m=="schedule";
+inline constexpr bool valid(ExecutionMode mode) noexcept {
+    return static_cast<unsigned>(mode)<static_cast<unsigned>(ExecutionMode::invalid);
+}
+inline constexpr bool valid(Mode mode) noexcept {
+    return valid(parse_mode(mode));
 }
 template<bool Profile=false>
-inline Answer evaluate_impl(Input a,U t,U cap,Mode m,Stats& z,SolverLimits limits){
-    z={};
-    if(!valid(m))return Answer::invalid;
+inline Answer evaluate_impl(Input weights,U target,U cap,ExecutionMode mode,Stats& stats,
+    SolverLimits limits){
+    stats={};
+    if(!valid(mode))return Answer::invalid;
     // Historical predict was exactly the default adaptive policy. Keep it as a documented alias.
-    if(m=="predict")m="adaptive";
-    Budget b{cap,z,limits.work_limit};
-    if(m=="bdd"){
-        if(!t)return Answer::yes;
+    if(mode==ExecutionMode::predict)mode=ExecutionMode::adaptive;
+    Budget budget{cap,stats,limits.work_limit};
+    if(mode==ExecutionMode::bdd){
+        if(!target)return Answer::yes;
         DecisionIndex index(cap,limits.symbolic);
-        bool ok=index.build(a);
-        z.peak=index.peak_heap();
-        z.limit_reason=index.limit_reason();
-        return ok?index.query(t):Answer::resource;
+        bool ok=index.build(weights);
+        stats.peak=index.peak_heap();
+        stats.limit_reason=index.limit_reason();
+        return ok?index.query(target):Answer::resource;
     }
-    if(m=="super"){
-        if(!t)return Answer::yes;
+    if(mode==ExecutionMode::super){
+        if(!target)return Answer::yes;
         SuperIndex index(cap,limits);
-        bool ok=index.build(a);
-        z.peak=index.peak_heap();
-        z.limit_reason=index.limit_reason();
-        return ok?index.query(t):Answer::resource;
+        bool ok=index.build(weights);
+        stats.peak=index.peak_heap();
+        stats.limit_reason=index.limit_reason();
+        return ok?index.query(target):Answer::resource;
     }
-    if(m=="compile"){
-        if(!t)return Answer::yes;
-        ++z.compiled_calls;
+    if(mode==ExecutionMode::compile){
+        if(!target)return Answer::yes;
+        ++stats.compiled_calls;
         CompiledIndex index(cap,limits.work_limit);
-        bool ok=index.build(a);
-        z.peak=index.peak_heap();
-        z.compiled_factors=index.factors();
+        bool ok=index.build(weights);
+        stats.peak=index.peak_heap();
+        stats.compiled_factors=index.factors();
         if(!ok){
-            z.limit_reason=index.limit_reason();
+            stats.limit_reason=index.limit_reason();
             return Answer::resource;
         }
-        auto r=index.query(t);
-        if(r!=Answer::resource)++z.compiled_certificates;
-        return r;
+        auto reachable=index.query(target);
+        if(reachable!=Answer::resource)++stats.compiled_certificates;
+        return reachable;
     }
-    if(m=="dag"){
-        int c=residue_dag(a,t,z);
-        return c<0?Answer::resource:c?Answer::yes:Answer::no;
+    if(mode==ExecutionMode::dag){
+        int certificate=residue_dag(weights,target,stats);
+        return certificate<0?Answer::resource:certificate?Answer::yes:Answer::no;
     }
     try{
         try{
-            if(m=="auto"){
-                if(t>=8192 && a.size()>=32){
-                    int c=small_alphabet(a,t);
-                    if(c>=0){
-                        ++z.count_certificates;
-                        return c?Answer::yes:Answer::no;
+            if(mode==ExecutionMode::auto_){
+                if(target>=detail::small_target && weights.size()>=32){
+                    int certificate=small_alphabet(weights,target);
+                    if(certificate>=0){
+                        ++stats.count_certificates;
+                        return certificate?Answer::yes:Answer::no;
                     }
                 }
-                if(t<64){
-                    ++z.fast_paths;
-                    U d=1,goal=U(1)<<t;
+                if(target<64){
+                    ++stats.fast_paths;
+                    U d=1,goal=U(1)<<target;
                     if(d&goal)return Answer::yes;
-                    for(U x:a)if(x && x<=t){
-                        ++z.steps;
-                        d|=d<<x;
+                    for(U weight:weights)if(weight && weight<=target){
+                        ++stats.steps;
+                        d|=d<<weight;
                         if(d&goal)return Answer::yes;
                     }
                     return Answer::no;
                 }
                 // Avoid a full input scan when a short, diverse prefix can
                 // already reach a small target. The exact DP continues if needed.
-                if(t<8192 && a.size()>=16 && b.fits(t/64+1,8)){
-                    U r=0,g=0;
-                    for(U x:a.first(8))if(x && x<=t){
-                        r+=std::min(x,t-r);
-                        if(g!=1)g=std::gcd(g,x);
+                if(target<detail::small_target && weights.size()>=16 && budget.fits(target/64+1,8)){
+                    U reachable=0,divisor=0;
+                    for(U weight:weights.first(8))if(weight && weight<=target){
+                        reachable+=std::min(weight,target-reachable);
+                        if(divisor!=1)divisor=std::gcd(divisor,weight);
                     }
-                    if(r==t && g==1){
-                        ++z.fast_paths;
-                        Bits bits(b,t);
+                    if(reachable==target && divisor==1){
+                        ++stats.fast_paths;
+                        Bits bits(budget,target);
                         bits.init();
-                        for(U x:a)if(x && x<=t){
-                            ++z.steps;
-                            if(bits.step(x))return Answer::yes;
+                        for(U weight:weights)if(weight && weight<=target){
+                            ++stats.steps;
+                            if(bits.step(weight))return Answer::yes;
                         }
                         return Answer::no;
                     }
                 }
                 Clock::time_point start;
                 if constexpr(Profile)start=Clock::now();
-                Preflight p=inspect(a,t);
-                if constexpr(Profile)z.pre+=elapsed(start);
-                if(p.cert>=0)return p.cert?Answer::yes:Answer::no;
-                if(t>=(U(1)<<20) && p.n<=256 && !residue64(a,t)){
-                    ++z.residue_rejections;
+                Preflight preflight=inspect(weights,target);
+                if constexpr(Profile)stats.pre+=elapsed(start);
+                if(preflight.cert>=0)return preflight.cert?Answer::yes:Answer::no;
+                if(target>=detail::structured_target && preflight.n<=256 && !residue64(weights,
+                    target)){
+                    ++stats.residue_rejections;
                     return Answer::no;
                 }
-                if(p.n>=64 && t>=(U(1)<<30) && !b.fits(p.n,8)){
-                    int c=quick_wide(a,t,z);
-                    if(c>=0)return c?Answer::yes:Answer::no;
+                if(preflight.n>=64 && target>=detail::wide_target && !budget.fits(preflight.n,8)){
+                    int certificate=quick_wide(weights,target,stats);
+                    if(certificate>=0)return certificate?Answer::yes:Answer::no;
                 }
-                U words=t/64+1;
+                U words=target/64+1;
                 // Direct execution wins when the target is cheap and no
                 // strong compression signal is visible. Preserve input order.
-                if(p.g==1 && b.fits(words,8) &&
-                    (words<=128 || (words<=256 && p.small>1 && p.large-p.small>=p.small && words/p.n
+                if(preflight.g==1 && budget.fits(words,8) &&
+                    (words<=128 || (words<=256 && preflight.small>1 && preflight.large
+                        -preflight.small>=preflight.small && words/preflight.n
                         <=8))){
-                    ++z.fast_paths;
-                    Bits bits(b,t);
+                    ++stats.fast_paths;
+                    Bits bits(budget,target);
                     bits.init();
-                    for(U x:a)if(x && x<=t){
-                        ++z.steps;
-                        if(bits.step(x))return Answer::yes;
+                    for(U weight:weights)if(weight && weight<=target){
+                        ++stats.steps;
+                        if(bits.step(weight))return Answer::yes;
                     }
                     return Answer::no;
                 }
                 // Bounded speculation only when the entire bitmap is small.
                 // Skip clustered/GCD instances that favor exact reduction.
-                if(p.g==1 && p.large-p.small>=p.small && words<=1024 && b.fits(words,8)){
+                if(preflight.g==1 && preflight.large-preflight.small>=preflight.small && words
+                    <=1024 && budget.fits(words,8)){
                     // A probe cannot reach the target before its prefix sum
                     // does. Gate the probe on a short, cheap prefix bound.
                     U prefix=0,work=0;
-                    for(U x:a.first(std::min<std::size_t>(a.size(),8)))if(x && x<=t){
-                        work+=1+std::min(prefix,t-x)/64;
-                        prefix+=std::min(x,t-prefix);
-                        if(prefix==t)break;
+                    for(U weight:weights.first(std::min<std::size_t>(weights.size(),
+                        8)))if(weight && weight<=target){
+                        work+=1+std::min(prefix,target-weight)/64;
+                        prefix+=std::min(weight,target-prefix);
+                        if(prefix==target)break;
                     }
-                    if(prefix==t && work<=2048){
-                        int hit=probe(a,t,b);
+                    if(prefix==target && work<=2048){
+                        int hit=probe(weights,target,budget);
                         if(hit>=0){
-                            ++z.fast_paths;
+                            ++stats.fast_paths;
                             return hit?Answer::yes:Answer::no;
                         }
                     }
                 }
-                return reduced_solve<Profile>(a,t,m,b,&p)?Answer::yes:Answer::no;
+                return reduced_solve<Profile>(weights,target,mode,budget,
+                    &preflight)?Answer::yes:Answer::no;
             }
-            return reduced_solve<Profile>(a,t,m,b)?Answer::yes:Answer::no;
+            return reduced_solve<Profile>(weights,target,mode,budget)?Answer::yes:Answer::no;
         }
         catch(const Limit& e){
-            if(e.reason!=LimitReason::unspecified)z.limit_reason=e.reason;
+            if(e.reason!=LimitReason::unspecified)stats.limit_reason=e.reason;
         }catch(const std::bad_alloc&){
-            z.limit_reason=LimitReason::memory;
+            stats.limit_reason=LimitReason::memory;
         }
         // Reclaim the sort buffer and use the exact original path.
-        ++z.retries;
-        Mode retry=(m=="ntt" || m=="dense" || m=="runs" || m=="sparse" || m=="blocks" || m=="grow"
-            || m=="mitm" || m=="quarter")?m:"threshold";
+        ++stats.retries;
+        ExecutionMode retry=(mode==ExecutionMode::ntt || mode==ExecutionMode::dense || mode
+            ==ExecutionMode::runs || mode==ExecutionMode::sparse || mode==ExecutionMode::blocks
+            || mode==ExecutionMode::grow
+            || mode==ExecutionMode::mitm || mode==ExecutionMode::quarter)
+                ?mode:ExecutionMode::threshold;
         try{
-            return solve<Profile>(a,t,retry,b)?Answer::yes:Answer::no;
+            return solve<Profile>(weights,target,retry,budget)?Answer::yes:Answer::no;
         }
         catch(const Limit& e){
-            if(e.reason!=LimitReason::unspecified)z.limit_reason=e.reason;
+            if(e.reason!=LimitReason::unspecified)stats.limit_reason=e.reason;
         }catch(const std::bad_alloc&){
-            z.limit_reason=LimitReason::memory;
+            stats.limit_reason=LimitReason::memory;
         }
-        // If even the original representation does not fit, attempt a
+        // If even the original representation does not fit, attempt weights
         // bounded exact search without dynamic storage, only in auto mode.
-        if(m=="auto"){
-            if(t>=(U(1)<<20) && a.size()>=8 && a.size()<=256){
+        if(mode==ExecutionMode::auto_){
+            if(target>=detail::structured_target && weights.size()>=8 && weights.size()<=256){
                 for(U mod:{U(127),U(251)}){
-                    int c=residue_bounds(a,t,mod,z);
-                    if(c>=0)return c?Answer::yes:Answer::no;
+                    int certificate=residue_bounds(weights,target,mod,stats);
+                    if(certificate>=0)return certificate?Answer::yes:Answer::no;
                 }
             }
-            int c=bounded_search(a,t,z);
-            if(c>=0)return c?Answer::yes:Answer::no;
-            c=search_portfolio(a,t,b,true);
-            if(c>=0)return c?Answer::yes:Answer::no;
-            if(a.size()>=16 && t>=(U(1)<<20))for(U mod:{U(509),U(1021),U(4093)}){
-                c=wide_residue(a,t,mod,z);
-                if(c>=0)return c?Answer::yes:Answer::no;
+            int certificate=bounded_search(weights,target,stats);
+            if(certificate>=0)return certificate?Answer::yes:Answer::no;
+            certificate=search_portfolio(weights,target,budget,true);
+            if(certificate>=0)return certificate?Answer::yes:Answer::no;
+            if(weights.size()>=16 && target>=detail::structured_target)for(U mod:{U(509),U(1021),
+                U(4093)}){
+                certificate=wide_residue(weights,target,mod,stats);
+                if(certificate>=0)return certificate?Answer::yes:Answer::no;
             }
         }
-        if(m=="auto" && a.size()>=16 && a.size()<=128){
-            int c=residue_dag(a,t,z,30000);
-            if(c>=0)return c?Answer::yes:Answer::no;
+        if(mode==ExecutionMode::auto_ && weights.size()>=16 && weights.size()<=128){
+            int certificate=residue_dag(weights,target,stats,30000);
+            if(certificate>=0)return certificate?Answer::yes:Answer::no;
         }
-        if(m=="auto" && a.size()>=16 && t>=(U(1)<<36)){
-            ++z.compiled_calls;
+        if(mode==ExecutionMode::auto_ && weights.size()>=16 && target>=detail::coordinate_target){
+            ++stats.compiled_calls;
             FactorIndex index(cap);
-            bool ok=index.build(a,nullptr,limits.work_limit);
-            z.peak=std::max(z.peak,index.peak_heap());
+            bool ok=index.build(weights,nullptr,limits.work_limit);
+            stats.peak=std::max(stats.peak,index.peak_heap());
             if(ok){
-                ++z.compiled_certificates;
-                z.compiled_factors=index.factors();
-                return index.query(t);
+                ++stats.compiled_certificates;
+                stats.compiled_factors=index.factors();
+                return index.query(target);
             }
         }
         return Answer::resource;
     }catch(const Limit& e){
-        if(e.reason!=LimitReason::unspecified)z.limit_reason=e.reason;
+        if(e.reason!=LimitReason::unspecified)stats.limit_reason=e.reason;
         return Answer::resource;
     }
     catch(const std::bad_alloc&){
-        z.limit_reason=LimitReason::memory;
+        stats.limit_reason=LimitReason::memory;
         return Answer::resource;
     }
 }
 template<bool Profile=false>
-inline Answer evaluate(Input a,U t,U cap,Mode m,Stats& z,SolverLimits limits){
+inline Answer evaluate(Input a,U t,U cap,ExecutionMode m,Stats& z,SolverLimits limits){
     auto result=evaluate_impl<Profile>(a,t,cap,m,z,limits);
     if(result!=Answer::resource)z.limit_reason=LimitReason::none;
     else if(z.limit_reason==LimitReason::none)z.limit_reason=LimitReason::unspecified;
     return result;
 }
 template<bool Profile=false>
-inline Answer evaluate(Input a,U t,U cap,Mode m,Stats& z){
+inline Answer evaluate(Input a,U t,U cap,ExecutionMode m,Stats& z){
     return evaluate<Profile>(a,t,cap,m,z,SolverLimits{});
+}
+// Source-compatible string entry points parse once; internal dispatch is typed.
+template<bool Profile=false>
+inline Answer evaluate_impl(Input weights,U target,U cap,Mode mode,Stats& stats,
+    SolverLimits limits){
+    return evaluate_impl<Profile>(weights,target,cap,parse_mode(mode),stats,limits);
+}
+template<bool Profile=false>
+inline Answer evaluate(Input weights,U target,U cap,Mode mode,Stats& stats,SolverLimits limits){
+    return evaluate<Profile>(weights,target,cap,parse_mode(mode),stats,limits);
+}
+template<bool Profile=false>
+inline Answer evaluate(Input weights,U target,U cap,Mode mode,Stats& stats){
+    return evaluate<Profile>(weights,target,cap,parse_mode(mode),stats);
+}
+template<bool Profile=false>
+inline bool reduced_solve(Input weights,U target,Mode mode,Budget& budget,
+    const Preflight* preflight=nullptr){
+    return reduced_solve<Profile>(weights,target,parse_mode(mode),budget,preflight);
 }
 inline Answer decide_coordinates(Input a,U t,Input scales,U cap,Stats& z,SolverLimits limits){
     z={};
@@ -4181,13 +4455,19 @@ inline Answer decide_coordinates(Input a,U t,Input scales,U cap,Stats& z,SolverL
 inline Answer decide_coordinates(Input a,U t,Input scales,U cap,Stats& z){
     return decide_coordinates(a,t,scales,cap,z,SolverLimits{});
 }
-inline Answer decide(Input a,U t,U cap,Mode m,SolverLimits limits){
+inline Answer decide(Input a,U t,U cap,ExecutionMode m,SolverLimits limits){
     Stats stats;
     return evaluate(a,t,cap,m,stats,limits);
 }
-inline Answer decide(Input a,U t,U cap=64ULL<<20,Mode m="auto"){
+inline Answer decide(Input a,U t,U cap,ExecutionMode m){
     Stats stats;
     return evaluate(a,t,cap,m,stats);
+}
+inline Answer decide(Input weights,U target,U cap,Mode mode,SolverLimits limits){
+    return decide(weights,target,cap,parse_mode(mode),limits);
+}
+inline Answer decide(Input weights,U target,U cap=64ULL<<20,Mode mode="auto"){
+    return decide(weights,target,cap,parse_mode(mode));
 }
 // Witness reconstruction over original item indices. Caller owns the mask;
 // it is zeroed on any non-Yes result. Compiled child graphs are discarded
@@ -4305,61 +4585,65 @@ class WitnessIndex {
         n_=0;
         composed_=fallback_=0;
     }
-    bool compile(U id,std::size_t begin,std::size_t end,U fuel){
-        if(id>=tree_.capacity){st_.limit_reason=LimitReason::item_limit;return false;}
-        auto& part=tree_[id];
+    bool compile(U part_id,std::size_t begin,std::size_t end,U fuel){
+        if(part_id>=tree_.capacity){st_.limit_reason=LimitReason::item_limit;return false;}
+        auto& part=tree_[part_id];
         part.begin=begin;
         part.end=end;
         bool leaf=end-begin<=8;
         if(!leaf){
-            auto mid=begin+(end-begin)/2;
-            if(!compile(id*2,begin,mid,fuel)||!compile(id*2+1,mid,end,fuel))return false;
+            auto middle=begin+(end-begin)/2;
+            if(!compile(part_id*2,begin,middle,fuel)||!compile(part_id*2+1,middle,end,
+                fuel))return false;
         }
         if(!budget_.fits(1,sizeof(DecisionIndex))){
             st_.limit_reason=LimitReason::memory;return false;
         }
-        auto p=std::make_unique<DecisionIndex>(budget_.cap-st_.live-sizeof(DecisionIndex),limits_);
+        auto graph=std::make_unique<DecisionIndex>(budget_.cap-st_.live-sizeof(DecisionIndex),
+            limits_);
         auto peak=[&](){
-            st_.peak=std::max(st_.peak,st_.live+sizeof(DecisionIndex)+p->peak_heap());
+            st_.peak=std::max(st_.peak,st_.live+sizeof(DecisionIndex)+graph->peak_heap());
         };
-        bool ok=false;
+        bool built=false;
         if(!leaf){
-            ok=p->compose(*tree_[id*2].graph,*tree_[id*2+1].graph,SetOp::minkowski,fuel);
+            built=graph->compose(*tree_[part_id*2].graph,*tree_[part_id*2+1].graph,SetOp::minkowski,
+                fuel);
             peak();
-            if(ok)++composed_;
+            if(built)++composed_;
             else ++fallback_;
         }
-        if(!ok){
-            const U* ptr=weights_.p.get();
-            if(begin)ptr+=begin;
-            ok=p->build({
-                ptr,end-begin
+        if(!built){
+            const U* weight_data=weights_.p.get();
+            if(begin)weight_data+=begin;
+            built=graph->build({
+                weight_data,end-begin
             },fuel);
             peak();
         }
-        if(!ok){st_.limit_reason=failure_reason(p->limit_reason());return false;}
-        st_.live+=sizeof(DecisionIndex)+p->live_heap();
-        part.graph=std::move(p);
+        if(!built){st_.limit_reason=failure_reason(graph->limit_reason());return false;}
+        st_.live+=sizeof(DecisionIndex)+graph->live_heap();
+        part.graph=std::move(graph);
         return true;
     }
-    Answer descend(U id,U t,std::span<std::uint8_t> mask,U fuel,LimitReason* reason)const{
-        if(!t)return Answer::yes;
-        const auto& p=tree_.p[id];
-        std::size_t n=p.end-p.begin;
-        if(n<=8){
-            for(unsigned bits=1;bits<(1u<<n);++bits){
+    Answer descend(U part_id,U target,std::span<std::uint8_t> mask,U fuel,LimitReason* reason)const{
+        if(!target)return Answer::yes;
+        const auto& part=tree_.p[part_id];
+        std::size_t count=part.end-part.begin;
+        if(count<=8){
+            for(unsigned selection=1;selection<(1u<<count);++selection){
                 U sum=0;
-                bool valid=true;
-                for(unsigned j=0;j<n;++j)if((bits>>j)&1){
-                    U x=weights_.p[p.begin+j];
-                    if(x>t-sum){
-                        valid=false;
+                bool fits_target=true;
+                for(unsigned index=0;index<count;++index)if((selection>>index)&1){
+                    U weight=weights_.p[part.begin+index];
+                    if(weight>target-sum){
+                        fits_target=false;
                         break;
                     }
-                    sum+=x;
+                    sum+=weight;
                 }
-                if(valid&&sum==t){
-                    for(unsigned j=0;j<n;++j)mask[p.begin+j]=std::uint8_t((bits>>j)&1);
+                if(fits_target&&sum==target){
+                    for(unsigned index=0;index<count;++index)mask[part.begin+index]
+                        =std::uint8_t((selection>>index)&1);
                     return Answer::yes;
                 }
             }
@@ -4367,16 +4651,17 @@ class WitnessIndex {
             return Answer::resource;
             // impossible for a valid compiled tree
         }
-        U l,r;
-        auto q=DecisionIndex::split_sum(*tree_.p[id*2].graph,*tree_.p[id*2+1].graph,t,l,r,fuel,
+        U left_target,right_target;
+        auto answer=DecisionIndex::split_sum(*tree_.p[part_id*2].graph,*tree_.p[part_id*2+1].graph,
+            target,left_target,right_target,fuel,
             reason);
-        if(q!=Answer::yes){
+        if(answer!=Answer::yes){
             if(reason)*reason=failure_reason(*reason);
             return Answer::resource;
         }
-        q=descend(id*2,l,mask,fuel,reason);
-        if(q!=Answer::yes)return q;
-        return descend(id*2+1,r,mask,fuel,reason);
+        answer=descend(part_id*2,left_target,mask,fuel,reason);
+        if(answer!=Answer::yes)return answer;
+        return descend(part_id*2+1,right_target,mask,fuel,reason);
     }
     public:
     explicit WitnessIndex(U cap=64ULL<<20,SymbolicLimits limits={}):limits_(limits),budget_{cap,st_}

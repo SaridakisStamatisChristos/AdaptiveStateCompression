@@ -17,9 +17,97 @@
 #include <limits>
 namespace asc {
 // ASC v15.0: exact, budgeted adaptive subset sum. C++20.
-using U=std::uint64_t;
+using Word=std::uint64_t;
+using U=Word; // compatibility alias used by the original implementation
 using Input=std::span<const U>;
+// Legacy spelling retained for source compatibility; new code uses ExecutionMode.
 using Mode=std::string_view;
+enum class ExecutionMode : std::uint8_t {
+    auto_, trained, noshift, threshold, dense, runs, sparse, local,
+    direct, static_, basic, nooffset, noband, full, credit, free,
+    nomargin, predict, mitm, blocks, grow, quarter, ntt, dag,
+    bdd, compile, super, adaptive, schedule,
+    invalid
+};
+// One canonical mapping for every historical mode; unknown text stays invalid.
+inline constexpr ExecutionMode parse_mode(Mode name) noexcept {
+    if(name=="auto")return ExecutionMode::auto_;
+    if(name=="trained")return ExecutionMode::trained;
+    if(name=="noshift")return ExecutionMode::noshift;
+    if(name=="threshold")return ExecutionMode::threshold;
+    if(name=="dense")return ExecutionMode::dense;
+    if(name=="runs")return ExecutionMode::runs;
+    if(name=="sparse")return ExecutionMode::sparse;
+    if(name=="local")return ExecutionMode::local;
+    if(name=="direct")return ExecutionMode::direct;
+    if(name=="static")return ExecutionMode::static_;
+    if(name=="basic")return ExecutionMode::basic;
+    if(name=="nooffset")return ExecutionMode::nooffset;
+    if(name=="noband")return ExecutionMode::noband;
+    if(name=="full")return ExecutionMode::full;
+    if(name=="credit")return ExecutionMode::credit;
+    if(name=="free")return ExecutionMode::free;
+    if(name=="nomargin")return ExecutionMode::nomargin;
+    if(name=="predict")return ExecutionMode::predict;
+    if(name=="mitm")return ExecutionMode::mitm;
+    if(name=="blocks")return ExecutionMode::blocks;
+    if(name=="grow")return ExecutionMode::grow;
+    if(name=="quarter")return ExecutionMode::quarter;
+    if(name=="ntt")return ExecutionMode::ntt;
+    if(name=="dag")return ExecutionMode::dag;
+    if(name=="bdd")return ExecutionMode::bdd;
+    if(name=="compile")return ExecutionMode::compile;
+    if(name=="super")return ExecutionMode::super;
+    if(name=="adaptive")return ExecutionMode::adaptive;
+    if(name=="schedule")return ExecutionMode::schedule;
+    return ExecutionMode::invalid;
+}
+inline constexpr Mode mode_name(ExecutionMode mode) noexcept {
+    switch(mode){
+    case ExecutionMode::auto_:return "auto";
+    case ExecutionMode::trained:return "trained";
+    case ExecutionMode::noshift:return "noshift";
+    case ExecutionMode::threshold:return "threshold";
+    case ExecutionMode::dense:return "dense";
+    case ExecutionMode::runs:return "runs";
+    case ExecutionMode::sparse:return "sparse";
+    case ExecutionMode::local:return "local";
+    case ExecutionMode::direct:return "direct";
+    case ExecutionMode::static_:return "static";
+    case ExecutionMode::basic:return "basic";
+    case ExecutionMode::nooffset:return "nooffset";
+    case ExecutionMode::noband:return "noband";
+    case ExecutionMode::full:return "full";
+    case ExecutionMode::credit:return "credit";
+    case ExecutionMode::free:return "free";
+    case ExecutionMode::nomargin:return "nomargin";
+    case ExecutionMode::predict:return "predict";
+    case ExecutionMode::mitm:return "mitm";
+    case ExecutionMode::blocks:return "blocks";
+    case ExecutionMode::grow:return "grow";
+    case ExecutionMode::quarter:return "quarter";
+    case ExecutionMode::ntt:return "ntt";
+    case ExecutionMode::dag:return "dag";
+    case ExecutionMode::bdd:return "bdd";
+    case ExecutionMode::compile:return "compile";
+    case ExecutionMode::super:return "super";
+    case ExecutionMode::adaptive:return "adaptive";
+    case ExecutionMode::schedule:return "schedule";
+    default:return {};
+    }
+}
+namespace detail {
+    // Historical profitability gates, not mathematical correctness conditions.
+    // These values intentionally preserve v15 dispatch and work budgets.
+    inline constexpr U small_target=8192;       // cheap bitmap/prefix regime
+    inline constexpr U structured_target=U(1)<<20; // try arithmetic reductions
+    inline constexpr U wide_target=U(1)<<30;    // expensive hierarchical analysis
+    inline constexpr U coordinate_target=U(1)<<36; // deepest coordinate discovery
+    inline constexpr U minimum_scale=65536;     // avoid low-payoff scale candidates
+    inline constexpr U triple_scan_limit=4097;  // bounded three-count enumeration
+    inline constexpr U count_scan_limit=8192;   // bounded multi-count enumeration
+    inline constexpr U quotient_span_limit=U(1)<<20; // quotient DP storage gate
+}
 inline constexpr std::string_view version="15.0.0";
 enum class Answer { no, yes, resource, invalid };
 struct Run { U lo,hi; };
@@ -70,6 +158,126 @@ struct Stats {
     U dag_calls=0,dag_nodes=0,dag_hits=0,dag_cuts=0,dag_certificates=0;
     LimitReason limit_reason=LimitReason::none;
     U fast_paths=0, speculative_steps=0, mitm_calls=0, block_steps=0, growths=0, backend_retries=0;
+    // Grouped reporting snapshots; no additional stored counters or layout changes.
+    struct ExecutionMetrics {
+        U live;
+        U peak;
+        U steps;
+        U switches;
+        U controller;
+        U conversion;
+        U fast_paths;
+        U speculative_steps;
+        U mitm_calls;
+        U block_steps;
+        U growths;
+        U backend_retries;
+    };
+    constexpr ExecutionMetrics execution_metrics() const noexcept {
+        return {
+            live, peak, steps, switches, controller, conversion, fast_paths, speculative_steps,
+            mitm_calls, block_steps, growths, backend_retries
+        };
+    }
+    struct ReductionMetrics {
+        U pre;
+        U absorbed;
+        U offsets;
+        U span;
+        U reduced;
+        U retries;
+        U count_certificates;
+        U congruence_peels;
+        U congruence_rejections;
+        U radix_compressions;
+        U radix_rejections;
+        U duplicate_items;
+        U forced_items;
+        U residue_rejections;
+        U sorted_mitm;
+        U affine_compressions;
+        U affine_rejections;
+        U modular_forced;
+        U modular_rejections;
+        U cardinality_certificates;
+        U recursive_passes;
+        U bounded_nodes;
+        U bounded_certificates;
+    };
+    constexpr ReductionMetrics reduction_metrics() const noexcept {
+        return {
+            pre, absorbed, offsets, span, reduced, retries, count_certificates,
+            congruence_peels, congruence_rejections, radix_compressions, radix_rejections,
+            duplicate_items, forced_items, residue_rejections, sorted_mitm, affine_compressions,
+            affine_rejections, modular_forced, modular_rejections, cardinality_certificates,
+            recursive_passes, bounded_nodes, bounded_certificates
+        };
+    }
+    struct PlanningMetrics {
+        U quarter_calls;
+        U quarter_pops;
+        U join_certificates;
+        U join_steps;
+        U digit_plans;
+        U digit_transforms;
+        U digit_certificates;
+        U digit_steps;
+        U digit_rejections;
+        U residue_bound_certificates;
+        U residue_bound_steps;
+        U gcd_choice_forced;
+        U gcd_choice_rejections;
+        U hierarchy_plans;
+        U hierarchy_transforms;
+        U hierarchy_certificates;
+        U hierarchy_rejections;
+        U hierarchy_steps;
+        U coordinate_plans;
+        U coordinate_transforms;
+        U coordinate_certificates;
+        U coordinate_rejections;
+        U coordinate_steps;
+    };
+    constexpr PlanningMetrics planning_metrics() const noexcept {
+        return {
+            quarter_calls, quarter_pops, join_certificates, join_steps, digit_plans,
+            digit_transforms, digit_certificates, digit_steps, digit_rejections,
+            residue_bound_certificates, residue_bound_steps, gcd_choice_forced,
+            gcd_choice_rejections, hierarchy_plans, hierarchy_transforms,
+            hierarchy_certificates, hierarchy_rejections, hierarchy_steps, coordinate_plans,
+            coordinate_transforms, coordinate_certificates, coordinate_rejections,
+            coordinate_steps
+        };
+    }
+    struct SearchMetrics {
+        U group_calls;
+        U group_nodes;
+        U group_memo_hits;
+        U group_band_hits;
+        U group_certificates;
+        U wide_residue_steps;
+        U wide_residue_certificates;
+        U portfolio_attempts;
+        U ntt_calls;
+        U ntt_merges;
+        U ntt_work;
+        U compiled_calls;
+        U compiled_certificates;
+        U compiled_factors;
+        U dag_calls;
+        U dag_nodes;
+        U dag_hits;
+        U dag_cuts;
+        U dag_certificates;
+    };
+    constexpr SearchMetrics search_metrics() const noexcept {
+        return {
+            group_calls, group_nodes, group_memo_hits, group_band_hits, group_certificates,
+            wide_residue_steps, wide_residue_certificates, portfolio_attempts, ntt_calls,
+            ntt_merges, ntt_work, compiled_calls, compiled_certificates, compiled_factors,
+            dag_calls, dag_nodes, dag_hits, dag_cuts, dag_certificates
+        };
+    }
 };
 struct Budget {
     U cap;
@@ -168,68 +376,77 @@ namespace detail {
     // Fixed-order Boolean kernel. Owners supply identical node/epoch semantics;
     // memory allocation, interning and lifetime policy remain owner-specific.
     struct SymbolicKernel {
-        template<class G> static typename G::Id apply(G& g,typename G::Id a,typename G::Id b,
+        template<class G> static typename G::Id apply(G& graph,typename G::Id lhs,
+            typename G::Id rhs,
             SetOp op) {
             using Id=typename G::Id;
-            g.spend();
+            graph.spend();
             if(op==SetOp::unite){
-                if(a==1||b==1)return 1;
-                if(!a||a==b)return b;
-                if(!b)return a;
+                if(lhs==1||rhs==1)return 1;
+                if(!lhs||lhs==rhs)return rhs;
+                if(!rhs)return lhs;
             }
             else if(op==SetOp::intersect){
-                if(!a||!b)return 0;
-                if(a==1||a==b)return b;
-                if(b==1)return a;
+                if(!lhs||!rhs)return 0;
+                if(lhs==1||lhs==rhs)return rhs;
+                if(rhs==1)return lhs;
             }
             else {
-                if(!a||b==1||a==b)return 0;
-                if(!b)return a;
+                if(!lhs||rhs==1||lhs==rhs)return 0;
+                if(!rhs)return lhs;
             }
-            if(op!=SetOp::difference&&a>b)std::swap(a,b);
-            U key=(U(a)<<32)|b,slot=g.hash(key)&(g.memo_.capacity-1);
-            if(g.memo_[slot].epoch==g.epoch_&&g.memo_[slot].key==key)return g.memo_[slot].value;
-            unsigned lev=std::min(g.level(a),g.level(b));
-            Id lo=apply(g,g.child(a,0,lev),g.child(b,0,lev),op),hi=apply(g,g.child(a,1,lev),
-                g.child(b,1,lev),op);
-            Id r=g.intern(lev,lo,hi);
-            g.memo_[slot]={key,r,g.epoch_};
-            return r;
+            if(op!=SetOp::difference&&lhs>rhs)std::swap(lhs,rhs);
+            U key=(U(lhs)<<32)|rhs,slot=graph.hash(key)&(graph.memo_.capacity-1);
+            if(graph.memo_[slot].epoch==graph.epoch_&&graph.memo_[slot].key
+                ==key)return graph.memo_[slot].value;
+            unsigned level=std::min(graph.level(lhs),graph.level(rhs));
+            Id low=apply(graph,graph.child(lhs,0,level),graph.child(rhs,0,level),op),
+                high=apply(graph,graph.child(lhs,1,level),
+                graph.child(rhs,1,level),op);
+            Id result=graph.intern(level,low,high);
+            graph.memo_[slot]={key,result,graph.epoch_};
+            return result;
         }
-        template<class G> static typename G::Id sum(G& g,typename G::Id a,typename G::Id b,
-            unsigned lev,unsigned carry) {
+        template<class G> static typename G::Id sum(G& graph,typename G::Id lhs,typename G::Id rhs,
+            unsigned level,unsigned carry) {
             using Id=typename G::Id;
-            g.spend();
-            if(!a||!b)return 0;
-            if(lev==64)return carry?0:1;
-            if(a>b)std::swap(a,b);
-            U key=(U(1)<<63)|pair_state_key(a,b,lev,carry);
-            U slot=g.hash(key)&(g.memo_.capacity-1);
-            if(g.memo_[slot].epoch==g.epoch_&&g.memo_[slot].key==key)return g.memo_[slot].value;
-            Id out[2]={0,0};
-            for(unsigned x=0;x<2;++x)for(unsigned y=0;y<2;++y){
-                unsigned v=x+y+carry;
-                Id r=sum(g,g.child(a,x,lev),g.child(b,y,lev),lev+1,v>>1);
-                out[v&1]=apply(g,out[v&1],r,SetOp::unite);
+            graph.spend();
+            if(!lhs||!rhs)return 0;
+            if(level==64)return carry?0:1;
+            if(lhs>rhs)std::swap(lhs,rhs);
+            U key=(U(1)<<63)|pair_state_key(lhs,rhs,level,carry);
+            U slot=graph.hash(key)&(graph.memo_.capacity-1);
+            if(graph.memo_[slot].epoch==graph.epoch_&&graph.memo_[slot].key
+                ==key)return graph.memo_[slot].value;
+            Id children[2]={0,0};
+            for(unsigned lhs_bit=0;lhs_bit<2;++lhs_bit)for(unsigned rhs_bit=0;rhs_bit<2;++rhs_bit){
+                unsigned sum_bits=lhs_bit+rhs_bit+carry;
+                Id result=sum(graph,graph.child(lhs,lhs_bit,level),graph.child(rhs,rhs_bit,level),
+                    level+1,sum_bits>>1);
+                children[sum_bits&1]=apply(graph,children[sum_bits&1],result,SetOp::unite);
             }
-            Id r=g.intern(lev,out[0],out[1]);
-            g.memo_[slot]={key,r,g.epoch_};
-            return r;
+            Id result=graph.intern(level,children[0],children[1]);
+            graph.memo_[slot]={key,result,graph.epoch_};
+            return result;
         }
-        template<class G> static typename G::Id shift(G& g,typename G::Id id,unsigned lev,
-            unsigned carry,U x) {
+        template<class G> static typename G::Id shift(G& graph,typename G::Id id,unsigned level,
+            unsigned carry,U weight) {
             using Id=typename G::Id;
-            g.spend();
+            graph.spend();
             if(!id)return 0;
-            if(lev==64)return carry?0:id;
-            U key=(U(id)<<7)|(U(lev)<<1)|carry,slot=g.hash(key)&(g.memo_.capacity-1);
-            if(g.memo_[slot].epoch==g.epoch_&&g.memo_[slot].key==key)return g.memo_[slot].value;
-            unsigned xb=unsigned((x>>lev)&1),a0=xb^carry,a1=a0^1;
-            Id lo=shift(g,g.child(id,a0,lev),lev+1,(a0+xb+carry)>>1,x);
-            Id hi=shift(g,g.child(id,a1,lev),lev+1,(a1+xb+carry)>>1,x);
-            Id r=g.intern(lev,lo,hi);
-            g.memo_[slot]={key,r,g.epoch_};
-            return r;
+            if(level==64)return carry?0:id;
+            U key=(U(id)<<7)|(U(level)<<1)|carry,slot=graph.hash(key)&(graph.memo_.capacity-1);
+            if(graph.memo_[slot].epoch==graph.epoch_&&graph.memo_[slot].key
+                ==key)return graph.memo_[slot].value;
+            unsigned weight_bit=unsigned((weight>>level)&1),input_zero=weight_bit^carry,
+                input_one=input_zero^1;
+            Id low=shift(graph,graph.child(id,input_zero,level),level+1,
+                (input_zero+weight_bit+carry)>>1,weight);
+            Id high=shift(graph,graph.child(id,input_one,level),level+1,
+                (input_one+weight_bit+carry)>>1,weight);
+            Id result=graph.intern(level,low,high);
+            graph.memo_[slot]={key,result,graph.epoch_};
+            return result;
         }
     };
 }
@@ -608,31 +825,33 @@ class DecisionIndex {
     // Solve a+b=target over two compiled sets without building their sum.
     // Direct-mapped negative memo is fixed stack storage; collisions only
     // forget certificates. Failure/exhaustion does not mutate either graph.
-    static Answer split_sum(const DecisionIndex& a,const DecisionIndex& b,U target,U& left,U& right,
+    static Answer split_sum(const DecisionIndex& lhs,const DecisionIndex& rhs,U target,U& left,
+        U& right,
         U fuel,LimitReason* reason){
         if(reason)*reason=LimitReason::none;
         left=right=0;
         if(&left==&right)return Answer::invalid;
-        if(!a.ready_||!b.ready_){
+        if(!lhs.ready_||!rhs.ready_){
             if(reason)*reason=LimitReason::unspecified;
             return Answer::resource;
         }
         std::array<U,1024> negative{};
-        auto walk=[&](auto&& self,Id x,Id y,unsigned lev,unsigned carry)->bool{
+        auto walk=[&](auto&& self,Id lhs_node,Id rhs_node,unsigned level,unsigned carry)->bool{
             if(!fuel)throw Limit{LimitReason::fuel};
             --fuel;
-            if(!x||!y)return false;
-            if(lev==64)return carry==0;
-            U key=detail::pair_state_key(x,y,lev,carry);
+            if(!lhs_node||!rhs_node)return false;
+            if(level==64)return carry==0;
+            U key=detail::pair_state_key(lhs_node,rhs_node,level,carry);
             ++key;
             U slot=hash(key)&(negative.size()-1);
             if(negative[slot]==key)return false;
-            unsigned want=unsigned((target>>lev)&1);
-            for(unsigned i=0;i<2;++i){
-                unsigned j=want^i^carry;
-                if(self(self,a.child(x,i,lev),b.child(y,j,lev),lev+1,(i+j+carry)>>1)){
-                    left|=U(i)<<lev;
-                    right|=U(j)<<lev;
+            unsigned target_bit=unsigned((target>>level)&1);
+            for(unsigned lhs_bit=0;lhs_bit<2;++lhs_bit){
+                unsigned rhs_bit=target_bit^lhs_bit^carry;
+                if(self(self,lhs.child(lhs_node,lhs_bit,level),rhs.child(rhs_node,rhs_bit,level),
+                    level+1,(lhs_bit+rhs_bit+carry)>>1)){
+                    left|=U(lhs_bit)<<level;
+                    right|=U(rhs_bit)<<level;
                     return true;
                 }
             }
@@ -640,7 +859,7 @@ class DecisionIndex {
             return false;
         };
         try{
-            return walk(walk,a.root_,b.root_,0,0)?Answer::yes:Answer::no;
+            return walk(walk,lhs.root_,rhs.root_,0,0)?Answer::yes:Answer::no;
         }catch(const Limit& e){
             if(reason)*reason=e.reason;
             left=right=0;
@@ -690,14 +909,14 @@ class DecisionIndex {
         }
         return false;
     }
-    Answer query(U t)const{
+    Answer query(U target)const{
         if(!ready_)return Answer::resource;
-        Id i=root_;
-        while(i>=2){
-            const auto& n=nodes_.p[i];
-            i=((t>>n.level)&1)?n.hi:n.lo;
+        Id node_id=root_;
+        while(node_id>=2){
+            const auto& node=nodes_.p[node_id];
+            node_id=((target>>node.level)&1)?node.hi:node.lo;
         }
-        return i?Answer::yes:Answer::no;
+        return node_id?Answer::yes:Answer::no;
     }
     SymbolicLimits symbolic_limits()const noexcept{
         return limits_;
@@ -917,6 +1136,185 @@ class DecisionIndex {
             st_.peak=peak;
         }
         return ok;
+    }
+};
+// A persistent execution tree: each node retains the exact reachability
+// function for a disjoint range of original weights. A witness query splits
+// its target at internal nodes and enumerates at most eight items at leaves.
+// Heap accounting includes owned child objects, child graphs and input copy.
+class WitnessIndex {
+    struct Part {
+        std::unique_ptr<DecisionIndex> graph;
+        std::size_t begin=0,end=0;
+    };
+    Stats st_{};
+    SymbolicLimits limits_;
+    Budget budget_;
+    Array<Part> tree_;
+    Array<U> weights_;
+    std::size_t n_=0;
+    U composed_=0,fallback_=0;
+    bool ready_=false;
+    void reset(){
+        ready_=false;
+        tree_.clear();
+        weights_.clear();
+        st_={};
+        n_=0;
+        composed_=fallback_=0;
+    }
+    bool compile(U part_id,std::size_t begin,std::size_t end,U fuel){
+        if(part_id>=tree_.capacity){st_.limit_reason=LimitReason::item_limit;return false;}
+        auto& part=tree_[part_id];
+        part.begin=begin;
+        part.end=end;
+        bool leaf=end-begin<=8;
+        if(!leaf){
+            auto middle=begin+(end-begin)/2;
+            if(!compile(part_id*2,begin,middle,fuel)||!compile(part_id*2+1,middle,end,
+                fuel))return false;
+        }
+        if(!budget_.fits(1,sizeof(DecisionIndex))){
+            st_.limit_reason=LimitReason::memory;return false;
+        }
+        auto graph=std::make_unique<DecisionIndex>(budget_.cap-st_.live-sizeof(DecisionIndex),
+            limits_);
+        auto peak=[&](){
+            st_.peak=std::max(st_.peak,st_.live+sizeof(DecisionIndex)+graph->peak_heap());
+        };
+        bool built=false;
+        if(!leaf){
+            built=graph->compose(*tree_[part_id*2].graph,*tree_[part_id*2+1].graph,SetOp::minkowski,
+                fuel);
+            peak();
+            if(built)++composed_;
+            else ++fallback_;
+        }
+        if(!built){
+            const U* weight_data=weights_.p.get();
+            if(begin)weight_data+=begin;
+            built=graph->build({
+                weight_data,end-begin
+            },fuel);
+            peak();
+        }
+        if(!built){st_.limit_reason=failure_reason(graph->limit_reason());return false;}
+        st_.live+=sizeof(DecisionIndex)+graph->live_heap();
+        part.graph=std::move(graph);
+        return true;
+    }
+    Answer descend(U part_id,U target,std::span<std::uint8_t> mask,U fuel,LimitReason* reason)const{
+        if(!target)return Answer::yes;
+        const auto& part=tree_.p[part_id];
+        std::size_t count=part.end-part.begin;
+        if(count<=8){
+            for(unsigned selection=1;selection<(1u<<count);++selection){
+                U sum=0;
+                bool fits_target=true;
+                for(unsigned index=0;index<count;++index)if((selection>>index)&1){
+                    U weight=weights_.p[part.begin+index];
+                    if(weight>target-sum){
+                        fits_target=false;
+                        break;
+                    }
+                    sum+=weight;
+                }
+                if(fits_target&&sum==target){
+                    for(unsigned index=0;index<count;++index)mask[part.begin+index]
+                        =std::uint8_t((selection>>index)&1);
+                    return Answer::yes;
+                }
+            }
+            if(reason)*reason=LimitReason::unspecified;
+            return Answer::resource;
+            // impossible for a valid compiled tree
+        }
+        U left_target,right_target;
+        auto answer=DecisionIndex::split_sum(*tree_.p[part_id*2].graph,*tree_.p[part_id*2+1].graph,
+            target,left_target,right_target,fuel,
+            reason);
+        if(answer!=Answer::yes){
+            if(reason)*reason=failure_reason(*reason);
+            return Answer::resource;
+        }
+        answer=descend(part_id*2,left_target,mask,fuel,reason);
+        if(answer!=Answer::yes)return answer;
+        return descend(part_id*2+1,right_target,mask,fuel,reason);
+    }
+    public:
+    explicit WitnessIndex(U cap=64ULL<<20,SymbolicLimits limits={}):limits_(limits),budget_{cap,st_}
+        ,tree_(budget_),weights_(budget_){
+    }
+    WitnessIndex(const WitnessIndex&)=delete;
+    WitnessIndex& operator=(const WitnessIndex&)=delete;
+    void clear(){
+        reset();
+    }
+    bool build(Input a,U fuel_per_node=12000000){
+        reset();
+        if(a.size()>limits_.max_items){st_.limit_reason=LimitReason::item_limit;return false;}
+        bool ok=false;
+        try{
+            n_=a.size();
+            tree_.reserve(2*std::bit_ceil(std::max<U>(1,(n_+7)/8)));
+            if(n_){
+                weights_.reserve(n_);
+                std::copy(a.begin(),a.end(),weights_.p.get());
+            }
+            ok=compile(1,0,n_,fuel_per_node);
+        }catch(const Limit& e){
+            st_.limit_reason=e.reason;
+        }catch(const std::bad_alloc&){
+            st_.limit_reason=LimitReason::memory;
+        }
+        if(!ok){
+            U peak=st_.peak;
+            auto reason=failure_reason(st_.limit_reason);
+            reset();
+            st_.peak=peak;
+            st_.limit_reason=reason;
+            return false;
+        }
+        ready_=true;
+        st_.limit_reason=LimitReason::none;
+        return true;
+    }
+    Answer query(U t)const{
+        return ready_?tree_.p[1].graph->query(t):Answer::resource;
+    }
+    Answer witness(U t,std::span<std::uint8_t> mask,U fuel_per_split,LimitReason* reason)const{
+        if(reason)*reason=LimitReason::none;
+        std::fill(mask.begin(),mask.end(),0);
+        if(!ready_){
+            if(reason)*reason=failure_reason(st_.limit_reason);
+            return Answer::resource;
+        }
+        if(mask.size()!=n_)return Answer::invalid;
+        auto q=query(t);
+        if(q!=Answer::yes)return q;
+        q=descend(1,t,mask,fuel_per_split,reason);
+        if(q!=Answer::yes)std::fill(mask.begin(),mask.end(),0);
+        return q;
+    }
+    Answer witness(U t,std::span<std::uint8_t> mask,U fuel_per_split=1000000)const{
+        return witness(t,mask,fuel_per_split,nullptr);
+    }
+    SymbolicLimits symbolic_limits()const noexcept{return limits_;}
+    LimitReason limit_reason()const noexcept{return st_.limit_reason;}
+    bool ready()const{
+        return ready_;
+    }
+    U live_heap()const{
+        return st_.live;
+    }
+    U peak_heap()const{
+        return st_.peak;
+    }
+    U composed_nodes()const{
+        return ready_?composed_:0;
+    }
+    U fallback_nodes()const{
+        return ready_?fallback_:0;
     }
 };
 // Query-only adaptive variable order. Arithmetic and persistence continue

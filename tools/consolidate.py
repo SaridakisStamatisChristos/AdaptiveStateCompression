@@ -4,7 +4,7 @@ from pathlib import Path
 import argparse, hashlib
 R=Path(__file__).resolve().parents[1]
 D=R/'include/asc/detail'
-NAMES=['budget','state_storage','exponential','execution','reductions','digit_planning','coordinates','factor_compilers','symbolic','hybrid','solver','witness','knowledge','ordering','digest','managed','batch','adaptive']
+NAMES=['budget','state_storage','exponential','execution','reductions','digit_planning','coordinates','factor_compilers','symbolic_kernel','decision_index','hybrid','solver','witness','witness_index','knowledge','ordering','digest','managed','batch','adaptive']
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--extract',action='store_true');p.add_argument('--check',action='store_true');args=p.parse_args()
  if args.extract:
@@ -18,7 +18,7 @@ if __name__=='__main__':
   assert f.read_text()==out,'standalone out of sync'
  else:f.write_text(out)
  print('Standalone SHA256',hashlib.sha256(out.encode()).hexdigest())
- mini=(D/'prelude.hpp').read_text()+'namespace asc {\n'+''.join(chunks[NAMES.index(n)] for n in ('budget','symbolic','ordering'))+'}\n'
+ mini=(D/'prelude.hpp').read_text()+'namespace asc {\n'+''.join(chunks[NAMES.index(n)] for n in ('budget','symbolic_kernel','decision_index','witness_index','ordering'))+'}\n'
  f=R/'asc-symbolic.hpp'
  if args.check:
   assert f.read_text()==mini,'symbolic standalone out of sync'

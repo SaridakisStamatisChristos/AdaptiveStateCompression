@@ -1,0 +1,10 @@
+Internal ctest changing into directory: /tmp/asc-maint-gcc
+Test project /tmp/asc-maint-gcc
+    Start 3: maintenance_symbolic
+1/2 Test #3: maintenance_symbolic .............   Passed    0.07 sec
+    Start 5: asc_maintenance_modes
+2/2 Test #5: asc_maintenance_modes ............   Passed    0.12 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.19 sec
