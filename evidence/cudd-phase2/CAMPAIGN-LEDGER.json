@@ -1,0 +1,217 @@
+{
+  "status": "VERIFIED_ALL_CAMPAIGNS_SCOPED",
+  "baseline": "796b42644cbaf2b1f9244cba498b259ab0521312",
+  "parent": "572ecfff2dd36b1b18d5c55ee25e5a7e79d17006",
+  "branch": "research/cudd-qualification-phase-ii",
+  "review_pr": 2,
+  "workflows": {
+    "smoke": {
+      "id": 48988793525,
+      "status": "VERIFIED",
+      "exact": 174,
+      "timeout": 2
+    },
+    "repeated": {
+      "id": 48989871728,
+      "status": "VERIFIED",
+      "completed_shards": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "normal": {
+        "trials": 16688,
+        "exact": 16624,
+        "resource": 60,
+        "timeout": 4
+      },
+      "large": {
+        "trials": 24,
+        "exact": 15,
+        "timeout": 9
+      }
+    },
+    "controls": {
+      "id": 48990047965,
+      "status": "VERIFIED",
+      "exact": 3180
+    },
+    "adversarial": {
+      "id": 48990714709,
+      "status": "VERIFIED",
+      "random_cases": 128,
+      "checks": 108851,
+      "reorders": 460,
+      "exact": 360
+    },
+    "closure": {
+      "id": 48995708196,
+      "status": "VERIFIED",
+      "smoke": 262,
+      "exact": 7860
+    },
+    "lifetime": {
+      "id": 48996260253,
+      "status": "VERIFIED",
+      "smoke": 56,
+      "exact": 1680
+    },
+    "terminal": {
+      "id": 48998746842,
+      "status": "VERIFIED",
+      "source": "b9e6b5ea1e869fdf4220d3df1aec446e61db53a1",
+      "previous_compile_failure": 48998641862,
+      "notes": "Diagnostic-only const-access compile fix; no protocol or production changes.",
+      "verified_q5": {
+        "shards": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "large_exact": 36,
+        "sweep_exact": 54,
+        "sweep_resource": 90,
+        "contract_assertions": 109
+      },
+      "completed_shards": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "counts": {
+        "observations": 4669,
+        "exact": 4579,
+        "resource": 90,
+        "timeout": 0,
+        "unexpected_failure": 0,
+        "order_paired": 4440,
+        "fingerprint_observations": 48
+      }
+    }
+  },
+  "campaigns": {
+    "Q1": {
+      "status": "VERIFIED",
+      "verified": [
+        "fixed, post-sift, automatic sifting/window, prescribed interleave, randomized permutations and resource screens",
+        "2220 matched diagnostic pairs, 4440 exact timing observations across 74 policy/workload cells",
+        "24 exact diagnostic/reference fingerprint pairs",
+        "exact defined ASC occupied-slot and fixed carry resident-table peaks; public CUDD dynamic counters",
+        "bounded ASC optimizer independent profile/holdout and ordered cardinality DP"
+      ],
+      "remaining": [],
+      "result": "evidence/cudd-phase2/Q1-TERMINAL-RESULTS.md"
+    },
+    "Q2": {
+      "status": "VERIFIED",
+      "verified": [
+        "carry, interleaved full relation, fused, partitioned, prebuilt fused/unfused, first/repeat/changed operations"
+      ],
+      "negative": [
+        "six grouped relation timeout screens"
+      ],
+      "remaining": []
+    },
+    "Q3": {
+      "status": "VERIFIED",
+      "verified": [
+        "default/enlarged pools, equivalent result and weight caches, related append, shared-manager reuse, cross-manager transfer, trusted and verified snapshots, 512-op cache/churn, explicit collection"
+      ],
+      "remaining": [
+        "CUDD automatic GC not triggered in bounded churn; no forced GC or allocator-equivalence claim"
+      ]
+    },
+    "Q4": {
+      "status": "VERIFIED",
+      "verified": [
+        "AdaptiveSet and batch solver, independent sparse/interval/lattice controls, six additional mixed families and eight instances, arithmetic/sparse/interval/symbolic observed"
+      ],
+      "remaining": [
+        "No general representation-portfolio superiority claim"
+      ]
+    },
+    "Q5": {
+      "status": "VERIFIED",
+      "verified": [
+        "six seeded ASC/CUDD native high-capacity paired builds, 1,239,648 local checks, finite mathematical checks, dynamic and substitution timeouts",
+        "36 exact high-capacity algebra/split runs, 1,200,000 split queries, 599,764 validated witnesses",
+        "144 resource-grid observations, 54 exact and 90 expected refusals",
+        "109 failure-reason, rollback and recovery assertions",
+        "instrumented large-graph occupied-slot and resident unique-table peak counts"
+      ],
+      "remaining": [],
+      "scope_amendment": {
+        "approval": "Owner explicitly removed original reviewer scripts, seeds and logs from qualification requirements.",
+        "protocol": "benchmarks/cudd/phase2_terminal/PROTOCOL.md",
+        "commit": "da67aca2da4a402d5025b5e7d28f445c27bc48a5",
+        "limitation": "Independent seeded experiments, not literal external replication."
+      },
+      "result": "evidence/cudd-phase2/Q5-TERMINAL-RESULTS.md"
+    },
+    "Q6": {
+      "status": "VERIFIED",
+      "verified": [
+        "all repeated shards, frozen paired 30-repeat principal cells, separate large-resource screen, raw outcomes, per-cell and hierarchical conditional uncertainty"
+      ],
+      "remaining": [
+        "cross-shard hardware variation documented; no population-wide inference"
+      ]
+    },
+    "Q7": {
+      "status": "VERIFIED",
+      "verified": [
+        "all raw workflow records, pinned source snapshots, integrity manifests, draft PR, final results report and audit package preparation"
+      ],
+      "remaining": [
+        "external human review is not performed; no claim of complete paper"
+      ]
+    }
+  },
+  "recovery": {
+    "next": "All Q1–Q7 verified within the amended experimental scope. Independent human review is external, not a qualification dependency. Do not merge without approval.",
+    "raw_dir": "evidence/cudd-phase2",
+    "summary": "evidence/cudd-phase2/FINAL-RESULTS.md",
+    "terminal_results": [
+      "evidence/cudd-phase2/Q1-TERMINAL-RESULTS.md",
+      "evidence/cudd-phase2/Q5-TERMINAL-RESULTS.md"
+    ],
+    "commands": [
+      "python3 benchmarks/cudd/phase2_terminal/verify_raw.py",
+      "python3 benchmarks/cudd/phase2_final/aggregate.py cudd-phase2-final-*.zip"
+    ],
+    "notes": "Finite tested scope; original external inputs not required; no literal external replication, global SOTA or novelty claim. All 16 terminal jobs complete; initial compile failure preserved."
+  },
+  "totals": {
+    "native_trials": 34955,
+    "exact": 34790,
+    "resource": 150,
+    "timeout": 15,
+    "unexpected_failure": 0
+  }
+}
