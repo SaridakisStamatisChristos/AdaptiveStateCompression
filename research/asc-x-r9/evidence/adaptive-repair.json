@@ -1,0 +1,1288 @@
+{
+  "run": 49036609658,
+  "jobs": [
+    {
+      "name": "native (cudd, 1)",
+      "id": 150832860003,
+      "conclusion": "success"
+    },
+    {
+      "name": "native (cudd, 5)",
+      "id": 150832860183,
+      "conclusion": "success"
+    },
+    {
+      "name": "native (cudd, 6)",
+      "id": 150832860237,
+      "conclusion": "success"
+    },
+    {
+      "name": "native (cudd, 0)",
+      "id": 150832860253,
+      "conclusion": "success"
+    },
+    {
+      "name": "native (cudd, 2)",
+      "id": 150832860265,
+      "conclusion": "success"
+    },
+    {
+      "name": "native (cudd, 4)",
+      "id": 150832860318,
+      "conclusion": "success"
+    },
+    {
+      "name": "native (cudd, 3)",
+      "id": 150832860328,
+      "conclusion": "success"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "r92-cudd-4",
+      "id": 16643725060,
+      "size_in_bytes": 6340,
+      "expired": false
+    },
+    {
+      "name": "r92-cudd-6",
+      "id": 16643635054,
+      "size_in_bytes": 6437,
+      "expired": false
+    },
+    {
+      "name": "r92-cudd-0",
+      "id": 16643337165,
+      "size_in_bytes": 6524,
+      "expired": false
+    },
+    {
+      "name": "r92-cudd-5",
+      "id": 16643058019,
+      "size_in_bytes": 6521,
+      "expired": false
+    },
+    {
+      "name": "r92-cudd-2",
+      "id": 16642968689,
+      "size_in_bytes": 6541,
+      "expired": false
+    },
+    {
+      "name": "r92-cudd-1",
+      "id": 16642904734,
+      "size_in_bytes": 6673,
+      "expired": false
+    },
+    {
+      "name": "r92-cudd-3",
+      "id": 16642204819,
+      "size_in_bytes": 6623,
+      "expired": false
+    }
+  ],
+  "shards": [
+    {
+      "name": "native (cudd, 1)",
+      "id": 150832860003,
+      "data": {
+        "status": {
+          "r8/exact": 60,
+          "carry/exact": 60,
+          "adaptive/exact": 60,
+          "r9/exact": 60
+        },
+        "comparisons": [
+          {
+            "family": 1,
+            "task": 0,
+            "baseline": "carry",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 98.2470213985025,
+            "ci95": [
+              97.04672035974717,
+              100.14119278563535
+            ],
+            "wins": 30
+          },
+          {
+            "family": 1,
+            "task": 0,
+            "baseline": "carry",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 42.30697790341321,
+            "ci95": [
+              35.33966808155606,
+              46.97738004168171
+            ],
+            "wins": 30
+          },
+          {
+            "family": 1,
+            "task": 0,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 1.0391939189063366,
+            "ci95": [
+              1.025283739752484,
+              1.0605596046705346
+            ],
+            "wins": 24
+          },
+          {
+            "family": 1,
+            "task": 0,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 1.0658200191022755,
+            "ci95": [
+              1.0485542747328174,
+              1.0959492614656177
+            ],
+            "wins": 26
+          },
+          {
+            "family": 1,
+            "task": 0,
+            "baseline": "r9",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 13.533292269055172,
+            "ci95": [
+              13.418949583829924,
+              13.711161926127852
+            ],
+            "wins": 30
+          },
+          {
+            "family": 1,
+            "task": 0,
+            "baseline": "r9",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 13.637667283567708,
+            "ci95": [
+              13.392853953196825,
+              13.831297345518115
+            ],
+            "wins": 30
+          },
+          {
+            "family": 1,
+            "task": 2,
+            "baseline": "carry",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 337.2440824173946,
+            "ci95": [
+              332.89582629869517,
+              344.14874777994794
+            ],
+            "wins": 30
+          },
+          {
+            "family": 1,
+            "task": 2,
+            "baseline": "carry",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 3.756167653371592,
+            "ci95": [
+              3.56082809532412,
+              4.039288720186107
+            ],
+            "wins": 30
+          },
+          {
+            "family": 1,
+            "task": 2,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 3.851151625985025,
+            "ci95": [
+              3.7673736315119255,
+              3.896454447615781
+            ],
+            "wins": 30
+          },
+          {
+            "family": 1,
+            "task": 2,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 15.995579274488641,
+            "ci95": [
+              15.393124730001459,
+              16.397013596650634
+            ],
+            "wins": 30
+          },
+          {
+            "family": 1,
+            "task": 2,
+            "baseline": "r9",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 0.9534812825750113,
+            "ci95": [
+              0.8921033883139231,
+              1.0220719445470277
+            ],
+            "wins": 13
+          },
+          {
+            "family": 1,
+            "task": 2,
+            "baseline": "r9",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 0.9102639854701137,
+            "ci95": [
+              0.868989534429123,
+              0.9320773859435977
+            ],
+            "wins": 11
+          }
+        ],
+        "warning": "Conditional paired estimates; three seed clusters; explicit refusals retained."
+      }
+    },
+    {
+      "name": "native (cudd, 5)",
+      "id": 150832860183,
+      "data": {
+        "status": {
+          "r8/exact": 60,
+          "carry/exact": 60,
+          "adaptive/exact": 60,
+          "r9/exact": 60
+        },
+        "comparisons": [
+          {
+            "family": 5,
+            "task": 0,
+            "baseline": "carry",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 173.7605715638879,
+            "ci95": [
+              166.58217798778588,
+              177.78492251668115
+            ],
+            "wins": 30
+          },
+          {
+            "family": 5,
+            "task": 0,
+            "baseline": "carry",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 70.4812683026,
+            "ci95": [
+              52.70964090839174,
+              86.99575406606594
+            ],
+            "wins": 30
+          },
+          {
+            "family": 5,
+            "task": 0,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 1.0026635146483631,
+            "ci95": [
+              0.920191173083063,
+              1.128379877142193
+            ],
+            "wins": 13
+          },
+          {
+            "family": 5,
+            "task": 0,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 1.228863492603878,
+            "ci95": [
+              1.13339179548733,
+              1.3274624774967434
+            ],
+            "wins": 28
+          },
+          {
+            "family": 5,
+            "task": 0,
+            "baseline": "r9",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 15.409132611591598,
+            "ci95": [
+              12.717768977288928,
+              17.080259988215552
+            ],
+            "wins": 30
+          },
+          {
+            "family": 5,
+            "task": 0,
+            "baseline": "r9",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 24.937423954818417,
+            "ci95": [
+              19.657097292881776,
+              28.88480429503084
+            ],
+            "wins": 30
+          },
+          {
+            "family": 5,
+            "task": 2,
+            "baseline": "carry",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 167.10096015443776,
+            "ci95": [
+              161.83601289670838,
+              173.68922344906858
+            ],
+            "wins": 30
+          },
+          {
+            "family": 5,
+            "task": 2,
+            "baseline": "carry",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 3.2883192297861834,
+            "ci95": [
+              3.091508687374531,
+              3.5192359329562244
+            ],
+            "wins": 30
+          },
+          {
+            "family": 5,
+            "task": 2,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 2.9711878790796002,
+            "ci95": [
+              2.7917016831037484,
+              3.349456394090889
+            ],
+            "wins": 30
+          },
+          {
+            "family": 5,
+            "task": 2,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 9.111908526169742,
+            "ci95": [
+              8.913142502570258,
+              9.39732927376761
+            ],
+            "wins": 30
+          },
+          {
+            "family": 5,
+            "task": 2,
+            "baseline": "r9",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 0.9056286958639668,
+            "ci95": [
+              0.8855382679088543,
+              0.9448293978379958
+            ],
+            "wins": 7
+          },
+          {
+            "family": 5,
+            "task": 2,
+            "baseline": "r9",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 0.8313574513886548,
+            "ci95": [
+              0.8207529344548447,
+              0.8426470696777144
+            ],
+            "wins": 4
+          }
+        ],
+        "warning": "Conditional paired estimates; three seed clusters; explicit refusals retained."
+      }
+    },
+    {
+      "name": "native (cudd, 6)",
+      "id": 150832860237,
+      "data": {
+        "status": {
+          "r8/resource": 30,
+          "carry/exact": 60,
+          "adaptive/exact": 60,
+          "r9/exact": 60,
+          "r8/exact": 30
+        },
+        "comparisons": [
+          {
+            "family": 6,
+            "task": 0,
+            "baseline": "carry",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 10.517586080857528,
+            "ci95": [
+              10.019205069471091,
+              10.838381124736005
+            ],
+            "wins": 30
+          },
+          {
+            "family": 6,
+            "task": 0,
+            "baseline": "carry",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 1.192369152297086,
+            "ci95": [
+              1.1781012753668374,
+              1.2174650592137493
+            ],
+            "wins": 27
+          },
+          {
+            "family": 6,
+            "task": 0,
+            "baseline": "r9",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 0.9709805353089821,
+            "ci95": [
+              0.9375168724603811,
+              1.0095163295027905
+            ],
+            "wins": 10
+          },
+          {
+            "family": 6,
+            "task": 0,
+            "baseline": "r9",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 0.9993656389582549,
+            "ci95": [
+              0.9494769790267189,
+              1.0299452853433573
+            ],
+            "wins": 16
+          },
+          {
+            "family": 6,
+            "task": 2,
+            "baseline": "carry",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 147.98935551572876,
+            "ci95": [
+              140.35375736734997,
+              152.8112408392679
+            ],
+            "wins": 30
+          },
+          {
+            "family": 6,
+            "task": 2,
+            "baseline": "carry",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 4.381879080991733,
+            "ci95": [
+              3.8477196270033165,
+              4.728087450726988
+            ],
+            "wins": 29
+          },
+          {
+            "family": 6,
+            "task": 2,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 0.9450853486206016,
+            "ci95": [
+              0.8846861678900804,
+              0.986084939868215
+            ],
+            "wins": 11
+          },
+          {
+            "family": 6,
+            "task": 2,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 1.0041000710738268,
+            "ci95": [
+              0.8794022883052884,
+              1.0939473639961144
+            ],
+            "wins": 21
+          },
+          {
+            "family": 6,
+            "task": 2,
+            "baseline": "r9",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 210.89628998655627,
+            "ci95": [
+              182.86147504438213,
+              230.6852357870967
+            ],
+            "wins": 30
+          },
+          {
+            "family": 6,
+            "task": 2,
+            "baseline": "r9",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 3.5245231229796934,
+            "ci95": [
+              2.7946427645031084,
+              3.973981927676364
+            ],
+            "wins": 29
+          }
+        ],
+        "warning": "Conditional paired estimates; three seed clusters; explicit refusals retained."
+      }
+    },
+    {
+      "name": "native (cudd, 0)",
+      "id": 150832860253,
+      "data": {
+        "status": {
+          "r8/exact": 60,
+          "carry/exact": 60,
+          "adaptive/exact": 60,
+          "r9/exact": 60
+        },
+        "comparisons": [
+          {
+            "family": 0,
+            "task": 0,
+            "baseline": "carry",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 138.6611647277214,
+            "ci95": [
+              124.56861968730647,
+              161.0227258872621
+            ],
+            "wins": 30
+          },
+          {
+            "family": 0,
+            "task": 0,
+            "baseline": "carry",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 54.97762407081129,
+            "ci95": [
+              47.5133890536884,
+              67.68901800848678
+            ],
+            "wins": 30
+          },
+          {
+            "family": 0,
+            "task": 0,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 1.1719314469298479,
+            "ci95": [
+              1.1510312642267426,
+              1.1929581316600049
+            ],
+            "wins": 25
+          },
+          {
+            "family": 0,
+            "task": 0,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 1.5466297454346827,
+            "ci95": [
+              1.4473876579298186,
+              1.7115614619051336
+            ],
+            "wins": 28
+          },
+          {
+            "family": 0,
+            "task": 0,
+            "baseline": "r9",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 28.12579705660535,
+            "ci95": [
+              26.479625130095883,
+              29.235762254309563
+            ],
+            "wins": 30
+          },
+          {
+            "family": 0,
+            "task": 0,
+            "baseline": "r9",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 37.25522023802905,
+            "ci95": [
+              32.48231248849262,
+              42.75889822219894
+            ],
+            "wins": 30
+          },
+          {
+            "family": 0,
+            "task": 2,
+            "baseline": "carry",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 220.58130405944644,
+            "ci95": [
+              188.93806502608805,
+              240.77008861070266
+            ],
+            "wins": 30
+          },
+          {
+            "family": 0,
+            "task": 2,
+            "baseline": "carry",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 3.8726435086281525,
+            "ci95": [
+              3.3524624120085393,
+              4.58219629528271
+            ],
+            "wins": 30
+          },
+          {
+            "family": 0,
+            "task": 2,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 1.6594112603824953,
+            "ci95": [
+              1.4242024807091944,
+              1.9096405187377685
+            ],
+            "wins": 29
+          },
+          {
+            "family": 0,
+            "task": 2,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 4.737674417863511,
+            "ci95": [
+              4.2983250545745895,
+              5.4760039684591595
+            ],
+            "wins": 30
+          },
+          {
+            "family": 0,
+            "task": 2,
+            "baseline": "r9",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 0.9855845969316323,
+            "ci95": [
+              0.8164420446280807,
+              1.1082993866485114
+            ],
+            "wins": 14
+          },
+          {
+            "family": 0,
+            "task": 2,
+            "baseline": "r9",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 0.9098615356843981,
+            "ci95": [
+              0.8126460043027909,
+              0.9730865110120086
+            ],
+            "wins": 8
+          }
+        ],
+        "warning": "Conditional paired estimates; three seed clusters; explicit refusals retained."
+      }
+    },
+    {
+      "name": "native (cudd, 2)",
+      "id": 150832860265,
+      "data": {
+        "status": {
+          "r8/exact": 60,
+          "carry/exact": 60,
+          "adaptive/exact": 60,
+          "r9/exact": 60
+        },
+        "comparisons": [
+          {
+            "family": 2,
+            "task": 0,
+            "baseline": "carry",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 275.23999583524466,
+            "ci95": [
+              249.2766522763223,
+              296.428667022137
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "task": 0,
+            "baseline": "carry",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 56.14091387886869,
+            "ci95": [
+              52.42788699771716,
+              59.19340912155852
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "task": 0,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 0.9765302619880196,
+            "ci95": [
+              0.87463945222165,
+              1.0452867074436036
+            ],
+            "wins": 13
+          },
+          {
+            "family": 2,
+            "task": 0,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 1.3593485444989184,
+            "ci95": [
+              1.2416758129286452,
+              1.5606341813463265
+            ],
+            "wins": 29
+          },
+          {
+            "family": 2,
+            "task": 0,
+            "baseline": "r9",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 7.239086549915951,
+            "ci95": [
+              6.788340697195598,
+              7.665506649174737
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "task": 0,
+            "baseline": "r9",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 7.776230291806527,
+            "ci95": [
+              6.808217644329336,
+              8.725977597325363
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "task": 2,
+            "baseline": "carry",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 274.8985340958307,
+            "ci95": [
+              255.01290681713633,
+              286.29049802409327
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "task": 2,
+            "baseline": "carry",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 4.982017330570433,
+            "ci95": [
+              4.59894642560773,
+              5.322930656252788
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "task": 2,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 5.337371462090745,
+            "ci95": [
+              4.951585564879947,
+              5.666840994552061
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "task": 2,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 16.08374631288012,
+            "ci95": [
+              14.967329601596603,
+              16.879352839404213
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "task": 2,
+            "baseline": "r9",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 0.9887095584430982,
+            "ci95": [
+              0.9873613438199552,
+              0.9897259067322473
+            ],
+            "wins": 12
+          },
+          {
+            "family": 2,
+            "task": 2,
+            "baseline": "r9",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 0.8934258930821327,
+            "ci95": [
+              0.8500448327692681,
+              0.9597539495283929
+            ],
+            "wins": 6
+          }
+        ],
+        "warning": "Conditional paired estimates; three seed clusters; explicit refusals retained."
+      }
+    },
+    {
+      "name": "native (cudd, 4)",
+      "id": 150832860318,
+      "data": {
+        "status": {
+          "r8/exact": 60,
+          "carry/exact": 60,
+          "adaptive/exact": 60,
+          "r9/exact": 60
+        },
+        "comparisons": [
+          {
+            "family": 4,
+            "task": 0,
+            "baseline": "carry",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 131.34153700916752,
+            "ci95": [
+              127.4669380682307,
+              134.17687912212455
+            ],
+            "wins": 30
+          },
+          {
+            "family": 4,
+            "task": 0,
+            "baseline": "carry",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 5.523656964820737,
+            "ci95": [
+              5.292319592716662,
+              5.765664220962993
+            ],
+            "wins": 30
+          },
+          {
+            "family": 4,
+            "task": 0,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 1.3854457838670238,
+            "ci95": [
+              1.375319484124521,
+              1.3943001022946264
+            ],
+            "wins": 30
+          },
+          {
+            "family": 4,
+            "task": 0,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 1.639016162574566,
+            "ci95": [
+              1.606762919028313,
+              1.667953434128479
+            ],
+            "wins": 30
+          },
+          {
+            "family": 4,
+            "task": 0,
+            "baseline": "r9",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 2.824416651557394,
+            "ci95": [
+              2.6112765021393707,
+              3.1417343673784246
+            ],
+            "wins": 30
+          },
+          {
+            "family": 4,
+            "task": 0,
+            "baseline": "r9",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 2.172405590896502,
+            "ci95": [
+              2.007590684830659,
+              2.4011064151951165
+            ],
+            "wins": 30
+          },
+          {
+            "family": 4,
+            "task": 2,
+            "baseline": "carry",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 271.6158786928949,
+            "ci95": [
+              260.7123770022541,
+              281.7272349334197
+            ],
+            "wins": 30
+          },
+          {
+            "family": 4,
+            "task": 2,
+            "baseline": "carry",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 4.762483242167907,
+            "ci95": [
+              4.141187598591711,
+              5.7498618589452155
+            ],
+            "wins": 30
+          },
+          {
+            "family": 4,
+            "task": 2,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 2.2706137160717446,
+            "ci95": [
+              2.0368859770998187,
+              2.6312486095374616
+            ],
+            "wins": 29
+          },
+          {
+            "family": 4,
+            "task": 2,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 5.917170805267782,
+            "ci95": [
+              5.485796440633678,
+              6.165783811574254
+            ],
+            "wins": 30
+          },
+          {
+            "family": 4,
+            "task": 2,
+            "baseline": "r9",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 0.9551413272861531,
+            "ci95": [
+              0.93608087580689,
+              0.9920522926795527
+            ],
+            "wins": 14
+          },
+          {
+            "family": 4,
+            "task": 2,
+            "baseline": "r9",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 0.8858580363264215,
+            "ci95": [
+              0.8432886686098319,
+              0.9541053495199965
+            ],
+            "wins": 9
+          }
+        ],
+        "warning": "Conditional paired estimates; three seed clusters; explicit refusals retained."
+      }
+    },
+    {
+      "name": "native (cudd, 3)",
+      "id": 150832860328,
+      "data": {
+        "status": {
+          "r8/exact": 60,
+          "carry/exact": 60,
+          "adaptive/exact": 60,
+          "r9/exact": 60
+        },
+        "comparisons": [
+          {
+            "family": 3,
+            "task": 0,
+            "baseline": "carry",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 77.82551211180296,
+            "ci95": [
+              73.97759129985005,
+              85.89824477993449
+            ],
+            "wins": 30
+          },
+          {
+            "family": 3,
+            "task": 0,
+            "baseline": "carry",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 126.83498796141308,
+            "ci95": [
+              119.92457614811426,
+              131.47707907042727
+            ],
+            "wins": 30
+          },
+          {
+            "family": 3,
+            "task": 0,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 3.798382164171575,
+            "ci95": [
+              3.598628048643431,
+              4.0523965750705715
+            ],
+            "wins": 30
+          },
+          {
+            "family": 3,
+            "task": 0,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 8.429803593340562,
+            "ci95": [
+              8.352479438902902,
+              8.5163709166984
+            ],
+            "wins": 30
+          },
+          {
+            "family": 3,
+            "task": 0,
+            "baseline": "r9",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 14.638128988230466,
+            "ci95": [
+              13.358411994031018,
+              15.569829491556067
+            ],
+            "wins": 30
+          },
+          {
+            "family": 3,
+            "task": 0,
+            "baseline": "r9",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 36.74907821951446,
+            "ci95": [
+              35.32802574041994,
+              37.54953829248507
+            ],
+            "wins": 30
+          },
+          {
+            "family": 3,
+            "task": 2,
+            "baseline": "carry",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 22.393208082119084,
+            "ci95": [
+              15.382888411476625,
+              35.88874406724035
+            ],
+            "wins": 30
+          },
+          {
+            "family": 3,
+            "task": 2,
+            "baseline": "carry",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 3.614341841377657,
+            "ci95": [
+              3.1956555595708194,
+              4.354358443794172
+            ],
+            "wins": 30
+          },
+          {
+            "family": 3,
+            "task": 2,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 5.05829604408068,
+            "ci95": [
+              3.67579766892477,
+              6.563207688949138
+            ],
+            "wins": 30
+          },
+          {
+            "family": 3,
+            "task": 2,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 160.33145753083883,
+            "ci95": [
+              61.86516483336687,
+              346.84612376187494
+            ],
+            "wins": 30
+          },
+          {
+            "family": 3,
+            "task": 2,
+            "baseline": "r9",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 1.000820174285532,
+            "ci95": [
+              0.9923216979116881,
+              1.0075626864098826
+            ],
+            "wins": 17
+          },
+          {
+            "family": 3,
+            "task": 2,
+            "baseline": "r9",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 0.9175633295101943,
+            "ci95": [
+              0.854202462766537,
+              0.9970355023558263
+            ],
+            "wins": 8
+          }
+        ],
+        "warning": "Conditional paired estimates; three seed clusters; explicit refusals retained."
+      }
+    }
+  ],
+  "counts": {
+    "exact": 1650,
+    "resource": 30
+  },
+  "by": {
+    "0/cold": {
+      "wins": 7,
+      "cells": 7,
+      "min": 10.517586080857528,
+      "max": 275.23999583524466
+    },
+    "0/op": {
+      "wins": 7,
+      "cells": 7,
+      "min": 1.192369152297086,
+      "max": 126.83498796141308
+    },
+    "2/cold": {
+      "wins": 7,
+      "cells": 7,
+      "min": 22.393208082119084,
+      "max": 337.2440824173946
+    },
+    "2/op": {
+      "wins": 7,
+      "cells": 7,
+      "min": 3.2883192297861834,
+      "max": 4.982017330570433
+    }
+  }
+}
