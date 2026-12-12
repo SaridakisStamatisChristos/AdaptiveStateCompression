@@ -1,0 +1,320 @@
+{
+  "run": 49040861473,
+  "source_commit": "9ce20a60321598addf1c136bb33f9ac84739dc84",
+  "counts": {
+    "exact": 12900
+  },
+  "totals": {
+    "sylvan_direct/exact": 720,
+    "sylvan_packed/exact": 720,
+    "sylvan_cache/exact": 720,
+    "sylvan1/exact": 720,
+    "sylvan4/exact": 720,
+    "r101/exact": 1320,
+    "cache/exact": 1320,
+    "graph/exact": 1320,
+    "view/exact": 1320,
+    "r10/exact": 1320,
+    "fused/exact": 150,
+    "unfused/exact": 150,
+    "carry_packed/exact": 600,
+    "carry/exact": 600,
+    "carry_cache/exact": 600,
+    "carry_direct/exact": 600
+  },
+  "by": {
+    "sylvan/strongest/cold": {
+      "wins": 24,
+      "cells": 24,
+      "min": 50.640751335558875,
+      "max": 8078.052672382307
+    },
+    "sylvan/matched/cold": {
+      "wins": 24,
+      "cells": 24,
+      "min": 50.640751335558875,
+      "max": 8116.648216608789
+    },
+    "sylvan/strongest/first": {
+      "wins": 21,
+      "cells": 24,
+      "min": 0.244363685167958,
+      "max": 2659.6207517368334
+    },
+    "sylvan/matched/first": {
+      "wins": 21,
+      "cells": 24,
+      "min": 0.2713555167050511,
+      "max": 2697.038009426047
+    },
+    "sylvan/strongest/repeat": {
+      "wins": 17,
+      "cells": 24,
+      "min": 0.6284817671782625,
+      "max": 1.739666910487262
+    },
+    "sylvan/matched/repeat": {
+      "wins": 21,
+      "cells": 24,
+      "min": 0.8395919904467871,
+      "max": 2.295513055449768
+    },
+    "sylvan/strongest/changed": {
+      "wins": 21,
+      "cells": 24,
+      "min": 0.18287346852580005,
+      "max": 2746.725564162145
+    },
+    "sylvan/matched/changed": {
+      "wins": 21,
+      "cells": 24,
+      "min": 0.42079740648276703,
+      "max": 2946.6006006190632
+    },
+    "sylvan/strongest/membership": {
+      "wins": 22,
+      "cells": 24,
+      "min": 0.21234281157046872,
+      "max": 58.62329045055547
+    },
+    "sylvan/matched/membership": {
+      "wins": 22,
+      "cells": 24,
+      "min": 0.21307268170160915,
+      "max": 60.50338916894712
+    },
+    "cudd/strongest/cold": {
+      "wins": 20,
+      "cells": 20,
+      "min": 103.15409959956368,
+      "max": 551.6706103341035
+    },
+    "cudd/matched/cold": {
+      "wins": 20,
+      "cells": 20,
+      "min": 104.43191983533582,
+      "max": 551.6706103341035
+    },
+    "cudd/strongest/first": {
+      "wins": 17,
+      "cells": 20,
+      "min": 0.1074356247245093,
+      "max": 800.5361480943046
+    },
+    "cudd/matched/first": {
+      "wins": 17,
+      "cells": 20,
+      "min": 0.10828506277475305,
+      "max": 800.5361480943046
+    },
+    "cudd/strongest/repeat": {
+      "wins": 0,
+      "cells": 20,
+      "min": 0.25774943878811024,
+      "max": 0.4158778854466881
+    },
+    "cudd/matched/repeat": {
+      "wins": 0,
+      "cells": 20,
+      "min": 0.25774943878811024,
+      "max": 0.4158778854466881
+    },
+    "cudd/strongest/changed": {
+      "wins": 17,
+      "cells": 20,
+      "min": 0.124108589608343,
+      "max": 1652.8059163901391
+    },
+    "cudd/matched/changed": {
+      "wins": 17,
+      "cells": 20,
+      "min": 0.1322148615186205,
+      "max": 1652.8059163901391
+    },
+    "cudd/strongest/membership": {
+      "wins": 18,
+      "cells": 20,
+      "min": 0.2625807401671284,
+      "max": 41.154918337415815
+    },
+    "cudd/matched/membership": {
+      "wins": 18,
+      "cells": 20,
+      "min": 0.28484548953328886,
+      "max": 41.395794345100406
+    }
+  },
+  "jobs": [
+    {
+      "name": "portable (windows-2022, default, OFF)",
+      "id": 150846668068,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "portable (ubuntu-24.04, g++, OFF)",
+      "id": 150846668298,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "native (sylvan, 1)",
+      "id": 150846668311,
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "name": "portable (ubuntu-24.04, clang++, ON)",
+      "id": 150846668321,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "native (cudd, 3)",
+      "id": 150846668382,
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "name": "native (sylvan, 2)",
+      "id": 150846668383,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "native (cudd, 6)",
+      "id": 150846668401,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "native (cudd, 5)",
+      "id": 150846668404,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "native (cudd, 0)",
+      "id": 150846668415,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "native (sylvan, 0)",
+      "id": 150846668422,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "native (cudd, 1)",
+      "id": 150846668423,
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "name": "native (sylvan, 4)",
+      "id": 150846668436,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "native (cudd, 4)",
+      "id": 150846668455,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "native (sylvan, 5)",
+      "id": 150846668504,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "native (sylvan, 6)",
+      "id": 150846668536,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "native (cudd, 2)",
+      "id": 150846668538,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "native (sylvan, 3)",
+      "id": 150846668560,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "r101-cudd-2",
+      "id": 16645780052,
+      "size_in_bytes": 38395,
+      "expired": false
+    },
+    {
+      "name": "r101-sylvan-3",
+      "id": 16645685508,
+      "size_in_bytes": 44712,
+      "expired": false
+    },
+    {
+      "name": "r101-sylvan-2",
+      "id": 16645660105,
+      "size_in_bytes": 41974,
+      "expired": false
+    },
+    {
+      "name": "r101-sylvan-4",
+      "id": 16645461125,
+      "size_in_bytes": 40521,
+      "expired": false
+    },
+    {
+      "name": "r101-cudd-4",
+      "id": 16645366585,
+      "size_in_bytes": 38376,
+      "expired": false
+    },
+    {
+      "name": "r101-sylvan-6",
+      "id": 16645142371,
+      "size_in_bytes": 41406,
+      "expired": false
+    },
+    {
+      "name": "r101-sylvan-5",
+      "id": 16645096930,
+      "size_in_bytes": 42846,
+      "expired": false
+    },
+    {
+      "name": "r101-cudd-5",
+      "id": 16645096836,
+      "size_in_bytes": 37980,
+      "expired": false
+    },
+    {
+      "name": "r101-sylvan-0",
+      "id": 16645092183,
+      "size_in_bytes": 42451,
+      "expired": false
+    },
+    {
+      "name": "r101-cudd-0",
+      "id": 16645042279,
+      "size_in_bytes": 38373,
+      "expired": false
+    },
+    {
+      "name": "r101-cudd-6",
+      "id": 16645032528,
+      "size_in_bytes": 38244,
+      "expired": false
+    }
+  ],
+  "warning": "Per-cell minimum across completed native policies is post-hoc strongest comparator. Only completed exact paired rows included in ratios. Repeated batch 128 calls, setup and first included in cold. Original R10.1 source preserved."
+}
