@@ -1,6 +1,7 @@
 #pragma once
 #include "fast.hpp"
 #include <cstring>
+#include <iterator>
 namespace ascx::r102 {
 using P=r8::Portfolio;
 // In-place backward merge. Before a write k >= i+j, so while both

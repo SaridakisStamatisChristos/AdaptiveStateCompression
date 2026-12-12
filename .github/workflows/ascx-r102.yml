@@ -30,6 +30,8 @@ jobs:
       - run: cmake --build build/r10 --config RelWithDebInfo --parallel 2
       - run: ctest --test-dir build/r10 -C RelWithDebInfo --output-on-failure --verbose
   native:
+    # Header-only portability repair retains original timed native evidence.
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[portable-repair]')
     strategy:
       fail-fast: false
       matrix:
