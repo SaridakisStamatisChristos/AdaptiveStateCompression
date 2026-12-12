@@ -59,3 +59,5 @@ jobs:
           name: cudd-phase2-terminal-${{ matrix.shard }}
           path: phase2-evidence/
           if-no-files-found: warn
+
+# Retry after diagnostic-only const-access compile repair.
