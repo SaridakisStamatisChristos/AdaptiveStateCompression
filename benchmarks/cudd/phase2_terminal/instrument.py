@@ -39,7 +39,7 @@ t=replace_once(t,"    U nodes()const{",'''    U probe_peak_slots()const{return p
     }
     U nodes()const{''')
 s=s[:i]+t+s[j:]
-Path(dst).write_text(s)
+Path(dst).write_text("#include <vector>\n"+s)
 p=Path(cudd)/"cudd/cuddTable.c";s=p.read_text()
 needle="unique->keys++;"
 assert s.count(needle)==2
