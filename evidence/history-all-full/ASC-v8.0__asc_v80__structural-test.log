@@ -1,0 +1,6 @@
+SOURCE history/ASC-v8.0/asc_v80/structural-test.cpp
+SHA256 416569f311187fd300535053c61b8b3e1645f6f24967f28f1c06912b870ab558
+COMMAND ['g++', '-std=c++20', '-O2', '-pthread', '-I', '/mnt/data/ASC-consolidated-rc1', '-I', '/mnt/data/ASC-consolidated-rc1/history/ASC-v8.0/asc_v80', '/mnt/data/ASC-consolidated-rc1/history/ASC-v8.0/asc_v80/structural-test.cpp', '-o', '/tmp/tmpg0l9zosg/test']
+RUN ['/tmp/tmpg0l9zosg/test']
+checks=199000 radix_compressions=8766 radix_rejections=6794 congruence_peels=14842 mismatches=0
+RESULT PASS 0

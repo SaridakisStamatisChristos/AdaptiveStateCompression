@@ -1,0 +1,9 @@
+SAN test
+evaluations=464352 yes=121719 no=338812 resource=3821 direct_backend=4212 mismatches=0
+SAN v9-test
+checks=22792 builds=217 resource_builds=323 snapshots=23 diagram_selections=5 max_peak=589824 mismatches=0
+SAN v10-test
+membership_equivalence_checks=10822 cardinality_checks=714 committed_appends=557 rolled_back_appends=43 collections=268 restored_snapshots=31 transitions=2403 mismatches=0
+SAN hybrid-test
+checks=12275 builds=140 resource_builds=200 symbolic_factors=40 hybrid_selections=40 mismatches=0
+FINAL_SAN_PASS

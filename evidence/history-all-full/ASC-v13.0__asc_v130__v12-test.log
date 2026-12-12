@@ -1,0 +1,7 @@
+SOURCE history/ASC-v13.0/asc_v130/v12-test.cpp
+SHA256 8046a6bc184f777d78c5899ea17cf05dd7c06209204a0ae6800269c91fe78a7a
+COMMAND ['g++', '-std=c++20', '-O2', '-pthread', '-I', '/mnt/data/ASC-consolidated-rc1', '-I', '/mnt/data/ASC-consolidated-rc1/history/ASC-v13.0/asc_v130', '/mnt/data/ASC-consolidated-rc1/history/ASC-v13.0/asc_v130/v12-test.cpp', '-o', '/tmp/tmpgnud3zlj/test']
+RUN ['/tmp/tmpgnud3zlj/test']
+extension_hits=2000 successful_plans=1200
+checks=1218739 compositions=2395 restores=344 resource=5 rollback_checks=242 cache_hits=3293 intern_hits=478762 discarded_nodes=69656
+RESULT PASS 0

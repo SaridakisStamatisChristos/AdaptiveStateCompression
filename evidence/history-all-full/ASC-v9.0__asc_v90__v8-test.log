@@ -1,0 +1,6 @@
+SOURCE history/ASC-v9.0/asc_v90/v8-test.cpp
+SHA256 680c4f8986ee701d4b1b5e9cedeb69646a25441f8fc38e91a70fe9ad1f2507c3
+COMMAND ['g++', '-std=c++20', '-O2', '-pthread', '-I', '/mnt/data/ASC-consolidated-rc1', '-I', '/mnt/data/ASC-consolidated-rc1/history/ASC-v9.0/asc_v90', '/mnt/data/ASC-consolidated-rc1/history/ASC-v9.0/asc_v90/v8-test.cpp', '-o', '/tmp/tmpukfoqyon/test']
+RUN ['/tmp/tmpukfoqyon/test']
+checks=116690 builds=4413 resource_builds=2787 retained_intervals=30326 multifactor_builds=1399 coordinate_selections=1 mismatches=0
+RESULT PASS 0

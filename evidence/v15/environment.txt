@@ -1,0 +1,14 @@
+g++ (Debian 14.2.0-19) 14.2.0
+clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)
+Architecture:                            x86_64
+CPU(s):                                  5
+Model name:                              AMD EPYC 9V74 80-Core Processor
+NUMA node0 CPU(s):                       0-4
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+348d7bfef9ad6e3d38127e5785360fc34dfa8245482f4688cd0411e0e8a2316b  asc.hpp
+0bad49a7dd0c0d8ea57388c9a19820b4dcedd47ce4e4c96c0fdd633ad5f37e86  asc-symbolic.hpp
+417131e1665820c40c3cead5241f9fb97d5a511e5662c2b291407335a5395e1c  asc-rc2-frozen.hpp
+04ea23031e78faed90cfcfadfe93fe077aa69958e0c9aed28a270108201a39f9  archives/ASC-v14.0-consolidated-rc2.zip

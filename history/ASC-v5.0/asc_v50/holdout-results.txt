@@ -1,0 +1,1 @@
+holdout_checks=1800 yes=985 no=605 resource=210 zero_heap_decisions=415 digit_plans=1110 transforms=644 multi_decisions=66 digit_rejections=196 mismatches=0

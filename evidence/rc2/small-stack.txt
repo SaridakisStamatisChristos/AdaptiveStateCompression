@@ -1,0 +1,1 @@
+stack_bytes=65536 items=4200 store_and_adaptive_build=PASS

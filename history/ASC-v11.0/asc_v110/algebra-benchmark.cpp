@@ -1,0 +1,24 @@
+#include "asc-v11.0.hpp"
+#define asc asc10
+#include "asc-v10.0.hpp"
+#undef asc
+#include <iostream>
+#include <vector>
+#include <random>
+#include <algorithm>
+#include <chrono>
+#include <iomanip>
+#include <stdexcept>
+using U=asc::U;using V=std::vector<U>;
+volatile U sink=0;
+void req(bool v){if(!v)throw std::runtime_error("benchmark mismatch");}
+template<class F> double timed(F f,int reps){auto s=std::chrono::steady_clock::now();for(int i=0;i<reps;++i)sink=f();return std::chrono::duration<double,std::micro>(std::chrono::steady_clock::now()-s).count()/reps;}
+template<class F,class G> std::pair<double,double> paired(F f,G g,int reps){sink=f();sink=g();std::vector<double>x,y;for(int i=0;i<7;++i){if(i&1){y.push_back(timed(g,reps));x.push_back(timed(f,reps));}else{x.push_back(timed(f,reps));y.push_back(timed(g,reps));}}std::sort(x.begin(),x.end());std::sort(y.begin(),y.end());return {x[3],y[3]};}
+constexpr U cap=64ULL<<20;
+// Baseline witness self-reduction using the actual v10 public exact decision API.
+// This is an external adapter, not a built-in v10 witness method.
+asc10::Answer baseline_witness(const V&a,U target,std::vector<std::uint8_t>&mask){std::fill(mask.begin(),mask.end(),0);U rem=target;for(std::size_t i=0;i<a.size()&&rem;++i){auto rest=asc10::Input(a).subspan(i+1);auto q=asc10::decide(rest,rem,cap);if(q==asc10::Answer::yes)continue;if(a[i]<=rem&&asc10::decide(rest,rem-a[i],cap)==asc10::Answer::yes){mask[i]=1;rem-=a[i];continue;}std::fill(mask.begin(),mask.end(),0);return asc10::Answer::resource;}return rem?asc10::Answer::resource:asc10::Answer::yes;}
+void checkmask(const V&a,U t,const std::vector<std::uint8_t>&m){U s=0;for(U i=0;i<a.size();++i)if(m[i]){req(a[i]<=~U(0)-s);s+=a[i];}req(s==t);}
+int main(){std::cout<<std::setprecision(9)<<"kind,workload,baseline_us,new_us,speedup,baseline_peak_heap,new_peak_heap,new_retained_heap\n";std::mt19937_64 rng(110421);for(int mode=0;mode<3;++mode){V a,b;if(mode==0){for(U i=0;i<1000;++i)a.push_back(1+i%17);for(U i=0;i<1000;++i)b.push_back(1+i%23);}if(mode==1){for(U i=0;i<16;++i)a.push_back(U(1)<<(2*i));for(U i=16;i<30;++i)b.push_back(U(1)<<(2*i));b.push_back((U(1)<<59)+1);}if(mode==2){for(U i=0;i<96;++i)a.push_back(3+2*(i%9));for(U i=0;i<96;++i)b.push_back(2+3*(i%13));}V all=a;all.insert(all.end(),b.begin(),b.end());asc::DecisionIndex x(cap),y(cap),z(cap);asc10::DecisionIndex base(cap);req(x.build(a)&&y.build(b)&&z.compose(x,y,asc::SetOp::minkowski)&&base.build(all));V q;for(int j=0;j<256;++j){U t=0;for(U v:all)if((rng()&1)&&v<=~U(0)-t)t+=v;if(j%2)++t;q.push_back(t);req(int(base.query(t))==int(z.query(t)));}U oldpeak=base.peak_heap(),newpeak=z.peak_heap(),retained=z.live_heap();auto f=[&](){asc10::DecisionIndex d(cap);req(d.build(all));U r=0;for(U t:q)r+=unsigned(d.query(t));return r;};auto g=[&](){asc::DecisionIndex d(cap);req(d.compose(x,y,asc::SetOp::minkowski));U r=0;for(U t:q)r+=unsigned(d.query(t));return r;};auto h=[&](){asc::DecisionIndex p(cap),r(cap),d(cap);req(p.build(a)&&r.build(b)&&d.compose(p,r,asc::SetOp::minkowski));U s=0;for(U t:q)s+=unsigned(d.query(t));return s;};auto [t1,t2]=paired(f,g,20);auto [t3,t4]=paired(f,h,20);const char* name=mode==0?"repeated_2000":mode==1?"bridge_31":"dense_192";std::cout<<"compose_reuse,"<<name<<','<<t1<<','<<t2<<','<<t1/t2<<','<<oldpeak<<','<<newpeak<<','<<retained<<'\n';std::cout<<"compose_cold,"<<name<<','<<t3<<','<<t4<<','<<t3/t4<<','<<oldpeak<<','<<std::max({x.peak_heap(),x.live_heap()+y.peak_heap(),x.live_heap()+y.live_heap()+newpeak})<<','<<retained<<'\n';}
+for(int mode=0;mode<3;++mode){V a;if(mode==0){for(U i=0;i<64;++i)a.push_back(1+rng()%80);}if(mode==1){for(U i=0;i<25;++i)a.push_back(U(1)<<(2*i));a.push_back((U(1)<<49)+1);}if(mode==2){for(U i=0;i<128;++i)a.push_back(3+2*(i%9));}V targets;for(int j=0;j<64;++j){U t=0;for(U v:a)if((rng()&1)&&v<=~U(0)-t)t+=v;targets.push_back(t);}asc::WitnessIndex tree(cap);req(tree.build(a));std::vector<std::uint8_t> mask(a.size());for(U t:targets){req(baseline_witness(a,t,mask)==asc10::Answer::yes);checkmask(a,t,mask);req(tree.witness(t,mask)==asc::Answer::yes);checkmask(a,t,mask);}auto f=[&](){U r=0;for(U t:targets){req(baseline_witness(a,t,mask)==asc10::Answer::yes);r+=std::accumulate(mask.begin(),mask.end(),U(0));}return r;};auto g=[&](){U r=0;for(U t:targets){req(tree.witness(t,mask)==asc::Answer::yes);r+=std::accumulate(mask.begin(),mask.end(),U(0));}return r;};auto h=[&](){asc::WitnessIndex d(cap);req(d.build(a));U r=0;for(U t:targets){req(d.witness(t,mask)==asc::Answer::yes);r+=std::accumulate(mask.begin(),mask.end(),U(0));}return r;};auto [t1,t2]=paired(f,g,3);auto [t3,t4]=paired(f,h,3);const char*name=mode==0?"dense_64":mode==1?"bridge_26":"repeated_128";std::cout<<"witness_reuse,"<<name<<','<<t1<<','<<t2<<','<<t1/t2<<",NA,"<<tree.peak_heap()<<','<<tree.live_heap()<<'\n';std::cout<<"witness_cold,"<<name<<','<<t3<<','<<t4<<','<<t3/t4<<",NA,"<<tree.peak_heap()<<','<<tree.live_heap()<<'\n';}
+}

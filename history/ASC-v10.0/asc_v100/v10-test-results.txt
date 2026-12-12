@@ -1,0 +1,1 @@
+membership_equivalence_checks=108202 cardinality_checks=7104 committed_appends=5577 rolled_back_appends=423 collections=2610 restored_snapshots=301 transitions=23753 mismatches=0

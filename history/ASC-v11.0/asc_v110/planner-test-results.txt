@@ -1,0 +1,1 @@
+digit_checks=62281 active=12031 multi=1851 plan_rejections=3293 residue_checks=80000 residue_decisions=69343 propagation_checks=16000 forced=7232 public_checks=3000 mismatches=0

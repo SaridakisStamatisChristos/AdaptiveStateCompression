@@ -1,0 +1,6 @@
+SOURCE history/ASC-v6.0/asc_v60/planner-test.cpp
+SHA256 d789f09420e53094bb7849fc7ad11da62c742b119886783048de2adc8c2f3410
+COMMAND ['g++', '-std=c++20', '-O2', '-pthread', '-I', '/mnt/data/ASC-consolidated-rc1', '-I', '/mnt/data/ASC-consolidated-rc1/history/ASC-v6.0/asc_v60', '/mnt/data/ASC-consolidated-rc1/history/ASC-v6.0/asc_v60/planner-test.cpp', '-o', '/tmp/tmpl3_nzol0/test']
+RUN ['/tmp/tmpl3_nzol0/test']
+digit_checks=62281 active=12031 multi=1851 plan_rejections=3293 residue_checks=80000 residue_decisions=69343 propagation_checks=16000 forced=7232 public_checks=3000 mismatches=0
+RESULT PASS 0

@@ -1,0 +1,6 @@
+SOURCE history/ASC-v12.0/asc_v120/inherited-test.cpp
+SHA256 0414b4a9fdc9ba124ba64c9a5f979344cdca3f6815629a8048fc750b298125a6
+COMMAND ['g++', '-std=c++20', '-O2', '-pthread', '-I', '/mnt/data/ASC-consolidated-rc1', '-I', '/mnt/data/ASC-consolidated-rc1/history/ASC-v12.0/asc_v120', '/mnt/data/ASC-consolidated-rc1/history/ASC-v12.0/asc_v120/inherited-test.cpp', '-o', '/tmp/tmpd94v7eum/test']
+RUN ['/tmp/tmpd94v7eum/test']
+evaluations=5236536 yes=2206804 no=2938194 resource=91538 direct_backend=21012 mismatches=0
+RESULT PASS 0

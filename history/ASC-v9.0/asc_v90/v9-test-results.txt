@@ -1,0 +1,1 @@
+checks=113036 builds=2099 resource_builds=3301 snapshots=225 diagram_selections=5 max_peak=589824 mismatches=0

@@ -1,0 +1,6 @@
+SOURCE history/ASC-v8.0/asc_v80/index-test.cpp
+SHA256 6c0b972580c6bae093b243a020f3cf1e0927017467f8dcb6f50412befa50da3f
+COMMAND ['g++', '-std=c++20', '-O2', '-pthread', '-I', '/mnt/data/ASC-consolidated-rc1', '-I', '/mnt/data/ASC-consolidated-rc1/history/ASC-v8.0/asc_v80', '/mnt/data/ASC-consolidated-rc1/history/ASC-v8.0/asc_v80/index-test.cpp', '-o', '/tmp/tmplzjqc0jf/test']
+RUN ['/tmp/tmplzjqc0jf/test']
+index_builds=1500 index_checks=49508 index_resources=0 max_dimensions=16 max_dimension_span=65535 multi_goals=3 mismatches=0
+RESULT PASS 0

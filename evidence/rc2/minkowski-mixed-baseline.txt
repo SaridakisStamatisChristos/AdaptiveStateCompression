@@ -1,0 +1,1 @@
+nodes=16384 distribution=mixed_1_to_10 trials=300 input_failures=0 failures=80 scratch_retries=0 oracle_checks=1058688

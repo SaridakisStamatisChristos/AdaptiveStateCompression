@@ -1,0 +1,1 @@
+checks=12275 builds=140 resource_builds=200 symbolic_factors=40 hybrid_selections=40 mismatches=0

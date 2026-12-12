@@ -1,0 +1,16 @@
+=== ASAN/UBSAN v14-test ===
+checks=206499 builds=200 conversions=200 operations=1000 resource=0 mismatches=0
+=== ASAN/UBSAN v13-test ===
+paired_original_nodes=813 paired_reordered_nodes=93
+order_checks=68714 order_trials=1856 order_accepted=552
+checks=157012 builds=360 resource=0 collections=61 reclaimed_nodes=18504 pressure_retries=7 checkpoint_restores=40 malformed_rejected=240 mismatches=0
+=== ASAN/UBSAN v12-test ===
+extension_hits=200 successful_plans=120
+checks=134951 compositions=320 restores=48 resource=0 rollback_checks=242 cache_hits=435 intern_hits=60055 discarded_nodes=8767
+=== ASAN/UBSAN v11-test ===
+chain_splits=12000
+tree_checks=1180 tree_builds=59 tree_composed=76 tree_fallback=0
+membership_cardinality=54131 builds=400 splits=13764 witnesses=100 restores=40 resource=1 mismatches=0
+=== PORTABLE ASAN/UBSAN v14 ===
+checks=206499 builds=200 conversions=200 operations=1000 resource=0 mismatches=0
+EXIT=0

@@ -1,0 +1,6 @@
+SOURCE history/ASC-v10.0/asc_v100/v6-test.cpp
+SHA256 8961aa5b9baded6b4db3bb9948baa1c0b1cac9a70f09fabff20389b7ccf8a1a8
+COMMAND ['g++', '-std=c++20', '-O2', '-pthread', '-I', '/mnt/data/ASC-consolidated-rc1', '-I', '/mnt/data/ASC-consolidated-rc1/history/ASC-v10.0/asc_v100', '/mnt/data/ASC-consolidated-rc1/history/ASC-v10.0/asc_v100/v6-test.cpp', '-o', '/tmp/tmp2gkkrpqd/test']
+RUN ['/tmp/tmp2gkkrpqd/test']
+group_checks=20500 group_decisions=16160 memo_hits=444 band_hits=224 wide_residue_checks=45000 wide_residue_decisions=21111 ntt_checks=4800 ntt_merges=1417 ntt_limits=2601 hierarchy_checks=15095 active=3273 hierarchy_decisions=4453 multi=60 public_checks=600 mismatches=0
+RESULT PASS 0

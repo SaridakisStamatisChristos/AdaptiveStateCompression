@@ -1,0 +1,6 @@
+(set-logic QF_BV)
+(declare-const a (_ BitVec 64))
+(declare-const b (_ BitVec 64))
+(define-fun s () (_ BitVec 65) (bvadd ((_ zero_extend 1) a) ((_ zero_extend 1) b)))
+(assert (not (= (bvule a (bvsub #xffffffffffffffff b)) (= ((_ extract 64 64) s) #b0))))
+(check-sat)

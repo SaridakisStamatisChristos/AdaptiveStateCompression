@@ -1,0 +1,6 @@
+SOURCE history/ASC-v3.0/ASC-v3.0/structural-test.cpp
+SHA256 bcee1872e1bacda6ac5cb456ea599e73fa1aaed1a90fe8bfe04a390ff9c16337
+COMMAND ['g++', '-std=c++20', '-O2', '-pthread', '-I', '/mnt/data/ASC-consolidated-rc1', '-I', '/mnt/data/ASC-consolidated-rc1/history/ASC-v3.0/ASC-v3.0', '/mnt/data/ASC-consolidated-rc1/history/ASC-v3.0/ASC-v3.0/structural-test.cpp', '-o', '/tmp/tmpfe9j8_e8/test']
+RUN ['/tmp/tmpfe9j8_e8/test']
+checks=199000 radix_compressions=8766 radix_rejections=6794 congruence_peels=14842 mismatches=0
+RESULT PASS 0

@@ -1,0 +1,2 @@
+extension_hits=200 successful_plans=120
+checks=134951 compositions=320 restores=48 resource=0 rollback_checks=242 cache_hits=435 intern_hits=60055 discarded_nodes=8767

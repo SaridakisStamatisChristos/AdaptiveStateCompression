@@ -1,0 +1,4 @@
+rc2_contract_checks=25 mismatches=0
+nodes=16384 distribution=fixed_10 trials=30 input_failures=0 failures=0 scratch_retries=30 oracle_checks=301743
+nodes=16384 distribution=mixed_1_to_10 trials=30 input_failures=0 failures=0 scratch_retries=9 oracle_checks=169000
+nonterminal_nodes=376572 membership_checks=20000 split_checks=50 peak_heap=8713192 mismatches=0

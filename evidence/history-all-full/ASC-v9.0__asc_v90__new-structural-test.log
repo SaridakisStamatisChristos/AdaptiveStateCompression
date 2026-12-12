@@ -1,0 +1,6 @@
+SOURCE history/ASC-v9.0/asc_v90/new-structural-test.cpp
+SHA256 07a0375eb7da396a0089ffcf5e357069ef26bea4ab7061571db5df163cbe2f26
+COMMAND ['g++', '-std=c++20', '-O2', '-pthread', '-I', '/mnt/data/ASC-consolidated-rc1', '-I', '/mnt/data/ASC-consolidated-rc1/history/ASC-v9.0/asc_v90', '/mnt/data/ASC-consolidated-rc1/history/ASC-v9.0/asc_v90/new-structural-test.cpp', '-o', '/tmp/tmpcdnc1obz/test']
+RUN ['/tmp/tmpcdnc1obz/test']
+checks=192002 affine_compressions=5693 modular_forced=4407 modular_rejections=3927 cardinality_certificates=10804 extended_counts=12000 recursive_passes=13976 mismatches=0
+RESULT PASS 0

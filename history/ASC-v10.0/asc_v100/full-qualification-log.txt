@@ -1,0 +1,29 @@
+START test
+evaluations=5236536 yes=2206804 no=2938194 resource=91538 direct_backend=21012 mismatches=0
+START structural-test
+checks=199000 radix_compressions=8766 radix_rejections=6794 congruence_peels=14842 mismatches=0
+START new-structural-test
+checks=192002 affine_compressions=5693 modular_forced=4407 modular_rejections=3927 cardinality_certificates=10804 extended_counts=12000 recursive_passes=13976 mismatches=0
+START decomposition-test
+quarter_checks=21000 limited=12042 quarter_pops=193105 residue_join_checks=15000 join_decisions=10526 wide_reference=1 mismatches=0
+START planner-test
+digit_checks=62281 active=12031 multi=1851 plan_rejections=3293 residue_checks=80000 residue_decisions=69343 propagation_checks=16000 forced=7232 public_checks=3000 mismatches=0
+START v6-test
+group_checks=20500 group_decisions=16160 memo_hits=444 band_hits=224 wide_residue_checks=45000 wide_residue_decisions=21111 ntt_checks=4800 ntt_merges=1417 ntt_limits=2601 hierarchy_checks=15095 active=3273 hierarchy_decisions=4453 multi=60 public_checks=600 mismatches=0
+START v7-test
+discovery 0 plans=2 transforms=1 rejections=0
+discovery 1 plans=1 transforms=0 rejections=1
+plan_checks=27758 active=2586 multi=642 rejects=3377 execution_decisions=4596 dag_checks=16000 dag_decisions=9663 dag_cuts=23266 dag_hits=536 public=11303 structured_certificates=152 mismatches=0
+START index-test
+index_builds=1500 index_checks=49508 index_resources=0 max_dimensions=16 max_dimension_span=65535 multi_goals=3 mismatches=0
+START v8-test
+checks=116690 builds=4413 resource_builds=2787 retained_intervals=30326 multifactor_builds=1399 coordinate_selections=1 mismatches=0
+START v9-test
+checks=114236 builds=2159 resource_builds=3241 snapshots=225 diagram_selections=5 max_peak=589824 mismatches=0
+START v10-test
+membership_equivalence_checks=108202 cardinality_checks=7104 committed_appends=5577 rolled_back_appends=423 collections=2610 restored_snapshots=301 transitions=23753 mismatches=0
+START hybrid-test
+checks=120395 builds=1403 resource_builds=1997 symbolic_factors=400 hybrid_selections=400 mismatches=0
+holdout_checks=1800 yes=1041 no=663 resource=96 zero_heap_decisions=525 digit_plans=1110 transforms=644 multi_decisions=66 digit_rejections=196 mismatches=0
+checks=720 yes=359 no=323 resource=38 zero_heap_decisions=202 hierarchy_transforms=232 hierarchy_rejections=216 grouped_certificates=10 mismatches=0
+FINAL_PASS

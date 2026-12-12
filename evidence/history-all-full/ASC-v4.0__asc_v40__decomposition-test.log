@@ -1,0 +1,6 @@
+SOURCE history/ASC-v4.0/asc_v40/decomposition-test.cpp
+SHA256 59648313b73f702b4bcee9f33af48eb86a6d6aa0834c9ccbc26833927b64f4e6
+COMMAND ['g++', '-std=c++20', '-O2', '-pthread', '-I', '/mnt/data/ASC-consolidated-rc1', '-I', '/mnt/data/ASC-consolidated-rc1/history/ASC-v4.0/asc_v40', '/mnt/data/ASC-consolidated-rc1/history/ASC-v4.0/asc_v40/decomposition-test.cpp', '-o', '/tmp/tmp00v9m8l1/test']
+RUN ['/tmp/tmp00v9m8l1/test']
+quarter_checks=21000 limited=12042 quarter_pops=193105 residue_join_checks=15000 join_decisions=10526 wide_reference=1 mismatches=0
+RESULT PASS 0

@@ -1,0 +1,10 @@
+-- Install configuration: "Release"
+-- Installing: /tmp/asc15-installed/include/asc/diagram.hpp
+-- Installing: /tmp/asc15-installed/include/asc/detail/prelude.hpp
+-- Installing: /tmp/asc15-installed/include/asc/detail/budget.hpp
+-- Installing: /tmp/asc15-installed/include/asc/detail/symbolic.hpp
+-- Installing: /tmp/asc15-installed/include/asc/detail/ordering.hpp
+-- Installing: /tmp/asc15-installed/include/asc-single/asc-symbolic.hpp
+-- Installing: /tmp/asc15-installed/lib/cmake/ASC/ASCTargets.cmake
+-- Installing: /tmp/asc15-installed/lib/cmake/ASC/ASCConfig.cmake
+-- Installing: /tmp/asc15-installed/lib/cmake/ASC/ASCConfigVersion.cmake

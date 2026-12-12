@@ -1,0 +1,5 @@
+(set-logic QF_BV)
+(declare-const a Bool)(declare-const b Bool)
+(declare-const f00 Bool)(declare-const f01 Bool)(declare-const f10 Bool)(declare-const f11 Bool)
+(assert (not (= (ite a (ite b f11 f10) (ite b f01 f00)) (ite b (ite a f11 f01) (ite a f10 f00)))))
+(check-sat)

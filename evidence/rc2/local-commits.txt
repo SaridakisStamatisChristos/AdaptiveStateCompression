@@ -1,0 +1,4 @@
+8658af91bf17363d0f77254cb26ffc90e06a948c Baseline: frozen ASC v14.0 Consolidated RC1
+93d1c92845e32ea03b459170bb970a94f965a46a RC2: repair shared-pool composition, witness invariants, configuration and APIs
+b9a600bd666275c1a9eb47bdb39ff8d855940b77 Formatting only: 100-column whitespace reflow, token-equivalent native and portable
+Local temporary Git history; not pushed to any remote. The two exported patches represent source/test repair and formatting separately. Supplementary benchmark, small-stack test, documentation and evidence are included in the release archive.

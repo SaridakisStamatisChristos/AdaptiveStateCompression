@@ -1,0 +1,14 @@
+workload,baseline_us,candidate_us,speedup,baseline_result_heap,candidate_result_heap
+same_lattice_sum,16.75434,0.53662,31.221982,1164,16
+same_lattice_sum_cold,53.94885,11.1466,4.83993774,1164,16
+cross_lattice_sum,24.49862,0.53182,46.0656237,1200,16
+cross_lattice_sum_cold,60.49245,11.078,5.46059307,1200,16
+cross_lattice_intersection,4.45884,0.5222,8.5385676,1092,32
+cross_lattice_intersection_cold,40.86075,11.1386,3.6683919,1092,32
+sparse_union,185.541,4.1946,44.2333,44952,8192
+sparse_union_cold,547.751333,9.982,54.8739064,44952,8192
+dense_cold_vs_superindex,15.79775,10.85215,1.45572536,0,16
+wide_sparse_cold_vs_superindex,7.27215,7.0989,1.02440519,16384,16384
+bridge_cold_vs_superindex,26.6905,26.3034,1.01471673,1020,1020
+parallel_queries_1_vs_4_workers,18929.799,5057.669,3.74279119,1020,1020
+parallel_composition_1_vs_4_workers,164.906667,287.094667,0.574398224,13344,13344

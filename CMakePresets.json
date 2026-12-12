@@ -1,0 +1,12 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {"name":"linux-gcc","generator":"Ninja","binaryDir":"${sourceDir}/build/gcc","cacheVariables":{"CMAKE_CXX_COMPILER":"g++","CMAKE_BUILD_TYPE":"Release"}},
+    {"name":"linux-clang","generator":"Ninja","binaryDir":"${sourceDir}/build/clang","cacheVariables":{"CMAKE_CXX_COMPILER":"clang++","CMAKE_BUILD_TYPE":"Release"}},
+    {"name":"linux-portable","inherits":"linux-clang","binaryDir":"${sourceDir}/build/portable","cacheVariables":{"ASC_PORTABLE_ARITHMETIC":"ON"}},
+    {"name":"linux-asan-ubsan","inherits":"linux-clang","binaryDir":"${sourceDir}/build/asan","cacheVariables":{"CMAKE_BUILD_TYPE":"RelWithDebInfo","ASC_SANITIZER":"address,undefined"}},
+    {"name":"windows-msvc","generator":"Visual Studio 17 2022","architecture":"x64","binaryDir":"${sourceDir}/build/msvc","cacheVariables":{"ASC_PORTABLE_ARITHMETIC":"ON"}}
+  ],
+  "buildPresets":[{"name":"linux-gcc","configurePreset":"linux-gcc"},{"name":"linux-clang","configurePreset":"linux-clang"},{"name":"linux-portable","configurePreset":"linux-portable"},{"name":"linux-asan-ubsan","configurePreset":"linux-asan-ubsan"},{"name":"windows-msvc","configurePreset":"windows-msvc","configuration":"Release"}],
+  "testPresets":[{"name":"linux-gcc","configurePreset":"linux-gcc","output":{"outputOnFailure":true}},{"name":"linux-clang","configurePreset":"linux-clang","output":{"outputOnFailure":true}},{"name":"linux-portable","configurePreset":"linux-portable","output":{"outputOnFailure":true}},{"name":"linux-asan-ubsan","configurePreset":"linux-asan-ubsan","output":{"outputOnFailure":true}},{"name":"windows-msvc","configurePreset":"windows-msvc","configuration":"Release","output":{"outputOnFailure":true}}]
+}

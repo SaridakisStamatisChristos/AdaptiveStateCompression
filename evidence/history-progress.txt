@@ -1,0 +1,14 @@
+ASC-v2.1__test PASS 3.292
+ASC-v3.0__ASC-v3.0__structural-test PASS 4.904
+ASC-v3.1__asc_v31__new-structural-test PASS 3.648
+ASC-v4.0__asc_v40__decomposition-test PASS 3.407
+ASC-v5.0__asc_v50__planner-test PASS 3.556
+ASC-v6.0__asc_v60__v6-test PASS 4.102
+ASC-v7.0__asc_v70__v7-test PASS 4.765
+ASC-v8.0__asc_v80__v8-test PASS 4.46
+ASC-v9.0__asc_v90__v9-test PASS 4.971
+ASC-v10.0__asc_v100__v10-test PASS 3.042
+ASC-v11.0__asc_v110__v11-test PASS 6.571
+ASC-v12.0__asc_v120__v12-test PASS 3.72
+ASC-v13.0__asc_v130__v13-test PASS 4.197
+ASC-v14.0__asc_v140__v14-test PASS 3.809

@@ -1,0 +1,1 @@
+checks=199000 radix_compressions=8766 radix_rejections=6794 congruence_peels=14842 mismatches=0

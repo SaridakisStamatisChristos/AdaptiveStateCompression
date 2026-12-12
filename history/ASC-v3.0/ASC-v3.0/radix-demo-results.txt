@@ -1,0 +1,1 @@
+original_target=8070450532247928833 compressed_target=260 target_span_ratio=31040194354799726 exact_answer=yes

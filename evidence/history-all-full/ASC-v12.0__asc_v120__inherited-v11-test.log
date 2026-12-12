@@ -1,0 +1,8 @@
+SOURCE history/ASC-v12.0/asc_v120/inherited-v11-test.cpp
+SHA256 79913138f433890c876b771c241708631fe922c75012fe1ded6d32bf853cdb7c
+COMMAND ['g++', '-std=c++20', '-O2', '-pthread', '-I', '/mnt/data/ASC-consolidated-rc1', '-I', '/mnt/data/ASC-consolidated-rc1/history/ASC-v12.0/asc_v120', '/mnt/data/ASC-consolidated-rc1/history/ASC-v12.0/asc_v120/inherited-v11-test.cpp', '-o', '/tmp/tmpt_op7tsz/test']
+RUN ['/tmp/tmpt_op7tsz/test']
+chain_splits=120000
+tree_checks=9920 tree_builds=496 tree_composed=526 tree_fallback=0
+membership_cardinality=651014 builds=6000 splits=182758 witnesses=1500 restores=600 resource=4 mismatches=0
+RESULT PASS 0

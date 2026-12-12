@@ -1,0 +1,2 @@
+n,queries,span,baseline_batch_us,index_build_us,index_batch_us,query_speedup,amortized_speedup,baseline_peak,index_heap
+24,256,3619524,2833.47,295.757,44.708,63.3773,8.32236,98496,452448

@@ -1,0 +1,1 @@
+checks=720 yes=338 no=270 resource=112 zero_heap_decisions=128 hierarchy_transforms=232 hierarchy_rejections=216 grouped_certificates=10 mismatches=0

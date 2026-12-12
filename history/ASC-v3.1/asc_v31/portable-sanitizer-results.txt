@@ -1,0 +1,1 @@
+checks=16002 affine_compressions=476 modular_forced=367 modular_rejections=322 cardinality_certificates=887 extended_counts=1000 recursive_passes=1160 mismatches=0

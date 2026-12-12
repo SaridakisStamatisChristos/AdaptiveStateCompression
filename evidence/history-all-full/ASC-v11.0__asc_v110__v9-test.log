@@ -1,0 +1,6 @@
+SOURCE history/ASC-v11.0/asc_v110/v9-test.cpp
+SHA256 5a77d233a7d503ec01f12b64ae2b072bb4cee9739395ab26540658bbf072c975
+COMMAND ['g++', '-std=c++20', '-O2', '-pthread', '-I', '/mnt/data/ASC-consolidated-rc1', '-I', '/mnt/data/ASC-consolidated-rc1/history/ASC-v11.0/asc_v110', '/mnt/data/ASC-consolidated-rc1/history/ASC-v11.0/asc_v110/v9-test.cpp', '-o', '/tmp/tmpf78anmp6/test']
+RUN ['/tmp/tmpf78anmp6/test']
+checks=114236 builds=2159 resource_builds=3241 snapshots=225 diagram_selections=5 max_peak=589824 mismatches=0
+RESULT PASS 0

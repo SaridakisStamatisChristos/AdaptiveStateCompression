@@ -1,0 +1,4 @@
+[1/4] Building CXX object CMakeFiles/v15_diagram.dir/tests/v15_diagram.cpp.o
+[2/4] Linking CXX executable v15_diagram
+[3/4] Building CXX object CMakeFiles/v15_large_graph.dir/tests/v15_large_graph.cpp.o
+[4/4] Linking CXX executable v15_large_graph

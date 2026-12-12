@@ -1,0 +1,8 @@
+SOURCE history/ASC-v11.0/asc_v110/v11-test.cpp
+SHA256 c0c1776dfdf251f2107de8ac59f88f524fff1f60127549b273f8d8c756076255
+COMMAND ['g++', '-std=c++20', '-O2', '-pthread', '-I', '/mnt/data/ASC-consolidated-rc1', '-I', '/mnt/data/ASC-consolidated-rc1/history/ASC-v11.0/asc_v110', '/mnt/data/ASC-consolidated-rc1/history/ASC-v11.0/asc_v110/v11-test.cpp', '-o', '/tmp/tmpk6jlc359/test']
+RUN ['/tmp/tmpk6jlc359/test', 'quick']
+chain_splits=12000
+tree_checks=1180 tree_builds=59 tree_composed=76 tree_fallback=0
+membership_cardinality=54131 builds=400 splits=13764 witnesses=100 restores=40 resource=1 mismatches=0
+RESULT PASS 0

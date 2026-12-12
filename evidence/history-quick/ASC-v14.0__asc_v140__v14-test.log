@@ -1,0 +1,6 @@
+SOURCE history/ASC-v14.0/asc_v140/v14-test.cpp
+SHA256 e85fbae7f445b3f13a2885904822af89d44a2be0c5b4e11d5c570d2c34650380
+COMMAND ['g++', '-std=c++20', '-O2', '-pthread', '-I', '/mnt/data/ASC-consolidated-rc1', '-I', '/mnt/data/ASC-consolidated-rc1/history/ASC-v14.0/asc_v140', '/mnt/data/ASC-consolidated-rc1/history/ASC-v14.0/asc_v140/v14-test.cpp', '-o', '/tmp/tmp3bwwv0ps/test']
+RUN ['/tmp/tmp3bwwv0ps/test', 'quick']
+checks=206499 builds=200 conversions=200 operations=1000 resource=0 mismatches=0
+RESULT PASS 0

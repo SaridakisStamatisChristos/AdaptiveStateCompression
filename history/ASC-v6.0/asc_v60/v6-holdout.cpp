@@ -1,0 +1,8 @@
+#include "asc-v6.0.hpp"
+#include <vector>
+#include <random>
+#include <iostream>
+using namespace asc;using V=std::vector<U>;
+// Independent oracle: materialize original half sums, not packed digits.
+bool oracle(const V&a,U t){V l{0},r{0};for(U i=0;i<a.size();++i){auto& v=i<a.size()/2?l:r;U n=v.size();for(U j=0;j<n;++j)if(a[i]<=t-v[j])v.push_back(v[j]+a[i]);}std::sort(r.begin(),r.end());for(U x:l)if(std::binary_search(r.begin(),r.end(),t-x))return true;return false;}
+int main(int argc,char**){std::mt19937_64 rng(60341791);U checks=0,yes=0,no=0,resource=0,transforms=0,rejections=0,groups=0,zero=0;for(int i=0;i<(argc>1?24:240);++i){V a;U B=1000000000039ULL+2*(rng()%1000),C=B/7+1+rng()%1000,D=1000003+2*(rng()%1000);for(int j=0;j<8;++j)a.push_back((10+j)*B);for(int j=0;j<8;++j)a.push_back((30+j)*B+(1+rng()%5)*C);for(int j=0;j<8+i%7;++j)a.push_back((50+j)*B+(1+rng()%5)*C+(1+rng()%5)*D);U t=0;for(U x:a)if(rng()%4==0)t+=x;if(i%2)t+=1+rng()%3;std::shuffle(a.begin(),a.end(),rng);bool expected=oracle(a,t);for(U cap:{U(0),U(2048),U(1<<20)}){Stats z;auto got=evaluate(a,t,cap,"auto",z);++checks;yes+=got==Answer::yes;no+=got==Answer::no;resource+=got==Answer::resource;zero+=cap==0&&got!=Answer::resource;transforms+=z.hierarchy_transforms;rejections+=z.hierarchy_rejections;groups+=z.group_certificates;if((got!=Answer::resource&&bool(got==Answer::yes)!=expected)||z.live||z.peak>cap){std::cerr<<"holdout mismatch\n";return 1;}}}std::cout<<"checks="<<checks<<" yes="<<yes<<" no="<<no<<" resource="<<resource<<" zero_heap_decisions="<<zero<<" hierarchy_transforms="<<transforms<<" hierarchy_rejections="<<rejections<<" grouped_certificates="<<groups<<" mismatches=0\n";}

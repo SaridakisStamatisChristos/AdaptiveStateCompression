@@ -1,0 +1,64 @@
+Internal ctest changing into directory: /tmp/asc15-gcc
+Test project /tmp/asc15-gcc
+      Start  1: v15_diagram
+      Start  2: v15_large_graph
+      Start  3: asc_contract
+ 1/29 Test  #1: v15_diagram ......................   Passed    0.01 sec
+      Start  4: asc_v15_diagnostics
+ 2/29 Test  #4: asc_v15_diagnostics ..............   Passed    0.00 sec
+      Start  5: asc_rc2_contract
+ 3/29 Test  #5: asc_rc2_contract .................   Passed    0.04 sec
+      Start  6: asc_rc2_minkowski
+ 4/29 Test  #3: asc_contract .....................   Passed    0.20 sec
+      Start  7: asc_rc2_large_graph
+ 5/29 Test  #7: asc_rc2_large_graph ..............   Passed    0.18 sec
+      Start  8: asc_rc2_minkowski_mixed
+ 6/29 Test  #2: v15_large_graph ..................   Passed    0.68 sec
+      Start  9: asc_fault_injection
+ 7/29 Test  #9: asc_fault_injection ..............   Passed    0.01 sec
+      Start 10: asc_original_contract
+ 8/29 Test #10: asc_original_contract ............   Passed    0.85 sec
+      Start 11: asc_port_compiler_modes_test
+ 9/29 Test #11: asc_port_compiler_modes_test .....   Passed    0.01 sec
+      Start 12: asc_port_decomposition_test
+10/29 Test  #8: asc_rc2_minkowski_mixed ..........   Passed    1.24 sec
+      Start 13: asc_port_holdout_test
+11/29 Test #13: asc_port_holdout_test ............   Passed    0.99 sec
+      Start 14: asc_port_hybrid_test
+12/29 Test #12: asc_port_decomposition_test ......   Passed    1.07 sec
+      Start 15: asc_port_index_test
+13/29 Test #14: asc_port_hybrid_test .............   Passed    0.12 sec
+      Start 16: asc_port_new_structural_test
+14/29 Test #15: asc_port_index_test ..............   Passed    0.14 sec
+      Start 17: asc_port_planner_test
+15/29 Test #16: asc_port_new_structural_test .....   Passed    0.35 sec
+      Start 18: asc_port_structural_test
+16/29 Test #17: asc_port_planner_test ............   Passed    0.86 sec
+      Start 19: asc_port_test
+17/29 Test #18: asc_port_structural_test .........   Passed    1.73 sec
+      Start 20: asc_port_v10_test
+18/29 Test #20: asc_port_v10_test ................   Passed    1.02 sec
+      Start 21: asc_port_v11_test
+19/29 Test #19: asc_port_test ....................   Passed    2.85 sec
+      Start 22: asc_port_v12_test
+20/29 Test #21: asc_port_v11_test ................   Passed    1.91 sec
+      Start 23: asc_port_v13_test
+21/29 Test #22: asc_port_v12_test ................   Passed    1.38 sec
+      Start 24: asc_port_v14_test
+22/29 Test #23: asc_port_v13_test ................   Passed    0.43 sec
+      Start 25: asc_port_v6_holdout
+23/29 Test #25: asc_port_v6_holdout ..............   Passed    0.23 sec
+      Start 26: asc_port_v6_test
+24/29 Test #24: asc_port_v14_test ................   Passed    0.65 sec
+      Start 27: asc_port_v7_test
+25/29 Test #27: asc_port_v7_test .................   Passed    0.20 sec
+      Start 28: asc_port_v8_test
+26/29 Test #28: asc_port_v8_test .................   Passed    0.08 sec
+      Start 29: asc_port_v9_test
+27/29 Test #29: asc_port_v9_test .................   Passed    0.29 sec
+28/29 Test #26: asc_port_v6_test .................   Passed    1.47 sec
+29/29 Test  #6: asc_rc2_minkowski ................   Passed   13.10 sec
+
+100% tests passed, 0 tests failed out of 29
+
+Total Test time (real) =  13.15 sec

@@ -1,0 +1,6 @@
+(set-logic QF_LIA)
+(declare-const x Int)(declare-const y Int)(declare-const m Int)
+(assert (and (> m 0) (<= m 18446744073709551615) (<= 0 x) (< x m) (<= 0 y) (< y m)))
+(define-fun r () Int (ite (>= x (- m y)) (- x (- m y)) (+ x y)))
+(assert (or (< r 0) (>= r m) (not (= r (ite (>= (+ x y) m) (- (+ x y) m) (+ x y))))))
+(check-sat)

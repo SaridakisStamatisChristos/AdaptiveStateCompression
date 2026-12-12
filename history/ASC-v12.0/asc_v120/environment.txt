@@ -1,0 +1,7 @@
+g++ (Debian 14.2.0-19) 14.2.0
+clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)
+Architecture:                            x86_64
+CPU(s):                                  5
+Model name:                              AMD EPYC 9V74 80-Core Processor
+f14fb48026d6eb382e02e8f83a59df91de8901cd7861ca2eb9ba5e661987d7d5  asc-v11.0.hpp
+6a9fef1affe3ec4b32a9f6b49991047393148bddf0e4b1178727f8850727411d  asc-v12.0.hpp

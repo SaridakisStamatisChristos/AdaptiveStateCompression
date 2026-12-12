@@ -1,0 +1,531 @@
+In file included from /tmp/asc-rc2-build/tokens-rc1.cpp:1:
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In member function 'bool asc::Policy::select(asc::Mode, asc::List<asc::Run>&, asc::Input, asc::U, asc::U)':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:306:25: warning: conversion from 'asc::U' {aka 'long unsigned int'} to 'double' may change value [-Wconversion]
+  306 |         double cost=2.0*w+3.0*r, gain=0;
+      |                         ^
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:306:31: warning: conversion from 'asc::U' {aka 'long unsigned int'} to 'double' may change value [-Wconversion]
+  306 |         double cost=2.0*w+3.0*r, gain=0;
+      |                               ^
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:309:23: warning: conversion from 'asc::U' {aka 'long unsigned int'} to 'double' may change value [-Wconversion]
+  309 |             gain+=6.0*r-(1+std::min(h,t-x)/64);
+      |                       ^
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:309:27: warning: conversion from 'long unsigned int' to 'double' may change value [-Wconversion]
+  309 |             gain+=6.0*r-(1+std::min(h,t-x)/64);
+      |                         ~~^~~~~~~~~~~~~~~~~~~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In function 'bool asc::polynomial_ntt(Input, U, Budget&, U)':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:355:5: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  355 |     if(!t)return true;if(t>262143 || a.size()>16384)throw Limit{};++b.s.ntt_calls;using C=std::uint32_t;
+      |     ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:355:23: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  355 |     if(!t)return true;if(t>262143 || a.size()>16384)throw Limit{};++b.s.ntt_calls;using C=std::uint32_t;
+      |                       ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In lambda function:
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:359:13: warning: this 'for' clause does not guard... [-Wmisleading-indentation]
+  359 |             for(U x:in)if(x && x<=t){U end=std::min(reach,t-x);if(end+1>fuel)throw Limit{};fuel-=end+1;b.s.ntt_work+=end+1;for(U j=end+1;j--;)out[j+x]|=out[j];reach+=std::min(x,t-reach);}return hi+1;}
+      |             ^~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:359:188: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'for'
+  359 |             for(U x:in)if(x && x<=t){U end=std::min(reach,t-x);if(end+1>fuel)throw Limit{};fuel-=end+1;b.s.ntt_work+=end+1;for(U j=end+1;j--;)out[j+x]|=out[j];reach+=std::min(x,t-reach);}return hi+1;}
+      |                                                                                                                                                                                            ^~~~~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:367:9: warning: this 'for' clause does not guard... [-Wmisleading-indentation]
+  367 |         for(U i=0;i<n;++i)x[i]=C(U(x[i])*y[i]%ntt_prime);y.clear();ntt_transform(x.p.get(),n,true,fuel,b.s);++b.s.ntt_merges;
+      |         ^~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:367:58: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'for'
+  367 |         for(U i=0;i<n;++i)x[i]=C(U(x[i])*y[i]%ntt_prime);y.clear();ntt_transform(x.p.get(),n,true,fuel,b.s);++b.s.ntt_merges;
+      |                                                          ^
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In function 'asc::Mode asc::backend(Input, U, Budget&)':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:545:43: warning: conversion from 'asc::U' {aka 'long unsigned int'} to 'double' may change value [-Wconversion]
+  545 |        (!b.fits(words,8) || double(words)*n>16.0*double(U(1)<<((n+1)/2))))return "mitm";
+      |                                           ^
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In lambda function:
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:620:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  620 |         if(!rem)return 1;if(!i || rem>sum[i] || rem%g[i])return 0;
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:620:26: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  620 |         if(!rem)return 1;if(!i || rem>sum[i] || rem%g[i])return 0;
+      |                          ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:623:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  623 |         if(!limit)return -1;--limit;++b.s.group_nodes;
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:623:29: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  623 |         if(!limit)return -1;--limit;++b.s.group_nodes;
+      |                             ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In function 'int asc::hierarchy_plan(Input, U, U, U, HierarchyPlan&)':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1032:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1032 |         if(step>maxs-s)break;s+=step;}
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1032:30: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1032 |         if(step>maxs-s)break;s+=step;}
+      |                              ^
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In function 'int asc::hierarchy_execute(Input, U, const HierarchyPlan&, Budget&)':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1038:5: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1038 |     if(!p.count)return -1;U words=p.span/64+1;if(!b.fits(words,8) || a.size()>4000000/words)return -1;
+      |     ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1038:27: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1038 |     if(!p.count)return -1;U words=p.span/64+1;if(!b.fits(words,8) || a.size()>4000000/words)return -1;
+      |                           ^
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In function 'int asc::discover_hierarchy(U*, U&, U&, Budget&)':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1053:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1053 |         if(nr<4)continue;std::array<U,12> cs{};U nc=0;
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1053:26: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1053 |         if(nr<4)continue;std::array<U,12> cs{};U nc=0;
+      |                          ^~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1059:5: warning: this 'for' clause does not guard... [-Wmisleading-indentation]
+ 1059 |     for(U i=0;i<n;++i)a[i]=best.encode(a[i]);std::sort(a,a+n);t=best.span;++b.s.hierarchy_transforms;return -1;
+      |     ^~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1059:46: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'for'
+ 1059 |     for(U i=0;i<n;++i)a[i]=best.encode(a[i]);std::sort(a,a+n);t=best.span;++b.s.hierarchy_transforms;return -1;
+      |                                              ^~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In function 'bool asc::coordinate_basis(Input, U, Input, CoordinatePlan&, U&)':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1078:5: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1078 |     if(!d)return false;p.base[p.dim-1]=d;
+      |     ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1078:24: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1078 |     if(!d)return false;p.base[p.dim-1]=d;
+      |                        ^
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In lambda function:
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1094:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1094 |         if(!fuel)return false;--fuel;
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1094:31: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1094 |         if(!fuel)return false;--fuel;
+      |                               ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In function 'int asc::coordinate_execute(Input, U, const CoordinatePlan&, Budget&)':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1115:5: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1115 |     if(!p.count)return -1;U words=p.span/64+1;if(!b.fits(words,8)||a.size()>4000000/words)return -1;
+      |     ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1115:27: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1115 |     if(!p.count)return -1;U words=p.span/64+1;if(!b.fits(words,8)||a.size()>4000000/words)return -1;
+      |                           ^
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In member function 'asc::Answer asc::CoordinateIndex::query(asc::U, asc::U) const':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1140:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1140 |         if(!ready_)return Answer::resource;if(!t)return Answer::yes;
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1140:44: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1140 |         if(!ready_)return Answer::resource;if(!t)return Answer::yes;
+      |                                            ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In lambda function:
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1214:21: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1214 |                     if(cert_.count==64)return false;U base=0;for(U j=start;j<=i;++j)base=std::gcd(base,work[j]);
+      |                     ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1214:53: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1214 |                     if(cert_.count==64)return false;U base=0;for(U j=start;j<=i;++j)base=std::gcd(base,work[j]);
+      |                                                     ^
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In function 'asc::U asc::discover_index_basis(Input, U, std::array<long unsigned int, 15>&)':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1248:13: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1248 |             if(ns==s.size())break;U g=0,count=0;for(U x:a){for(U j=0;j<ns;++j)x%=s[j];if(x){g=std::gcd(g,x);if(++count==4)break;}}
+      |             ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1248:35: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1248 |             if(ns==s.size())break;U g=0,count=0;for(U x:a){for(U j=0;j<ns;++j)x%=s[j];if(x){g=std::gcd(g,x);if(++count==4)break;}}
+      |                                   ^
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1249:13: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1249 |             if(count<4 || g<2 || g>=s[ns-1])break;s[ns++]=g;
+      |             ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1249:51: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1249 |             if(count<4 || g<2 || g>=s[ns-1])break;s[ns++]=g;
+      |                                                   ^
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In static member function 'static typename G::Id asc::detail::SymbolicKernel::sum(G&, typename G::Id, typename G::Id, unsigned int, unsigned int)':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1302:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1302 |         if(a>b)std::swap(a,b);U key=(U(1)<<63)|(U(a)<<27)|(U(b)<<8)|(U(lev)<<1)|carry;
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1302:31: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1302 |         if(a>b)std::swap(a,b);U key=(U(1)<<63)|(U(a)<<27)|(U(b)<<8)|(U(lev)<<1)|carry;
+      |                               ^
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In member function 'asc::DecisionIndex::Id asc::DecisionIndex::intern(unsigned int, Id, Id)':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1338:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1338 |         if(used_==nodes_.capacity)throw Limit{};Id id=used_++;nodes_[id]={lo,hi,lev};unique_[j]=id;return id;
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1338:49: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1338 |         if(used_==nodes_.capacity)throw Limit{};Id id=used_++;nodes_[id]={lo,hi,lev};unique_[j]=id;return id;
+      |                                                 ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In lambda function:
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1456:13: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1456 |             if(!fuel)throw Limit{};--fuel;if(!x||!y)return false;if(lev==64)return carry==0;
+      |             ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1456:36: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1456 |             if(!fuel)throw Limit{};--fuel;if(!x||!y)return false;if(lev==64)return carry==0;
+      |                                    ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In lambda function:
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1476:17: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1476 |                 if(!id)return 0;if(id==1)return U(1)<<(64-start); // start >= 1
+      |                 ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1476:33: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1476 |                 if(!id)return 0;if(id==1)return U(1)<<(64-start); // start >= 1
+      |                                 ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In member function 'bool asc::DecisionIndex::copy_graph(const asc::DecisionIndex&, asc::U)':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1519:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1519 |         if(this==&src)return false;clear();if(!src.ready_)return false;if(src.used_>fuel)return false;
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1519:36: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1519 |         if(this==&src)return false;clear();if(!src.ready_)return false;if(src.used_>fuel)return false;
+      |                                    ^~~~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In member function 'bool asc::DecisionIndex::restore_trusted_snapshot(std::span<const std::byte>, asc::U)':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1527:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1527 |         if(in.size()<24)return false;U tag=get(in,0);if(tag!=0x31444442435341ULL&&tag!=0x32444442435341ULL)return false;
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1527:38: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1527 |         if(in.size()<24)return false;U tag=get(in,0);if(tag!=0x31444442435341ULL&&tag!=0x32444442435341ULL)return false;
+      |                                      ^
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In lambda function:
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1574:13: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1574 |             if(!ok)return false;st_.live+=sizeof(FactorIndex)+p->live_heap();g.factor=std::move(p);g.kind=2;return true;
+      |             ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1574:33: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1574 |             if(!ok)return false;st_.live+=sizeof(FactorIndex)+p->live_heap();g.factor=std::move(p);g.kind=2;return true;
+      |                                 ^~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In lambda function:
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1580:13: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1580 |             if(!ok)return false;st_.live+=sizeof(DecisionIndex)+p->live_heap();g.diagram=std::move(p);g.kind=3;return true;
+      |             ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1580:33: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1580 |             if(!ok)return false;st_.live+=sizeof(DecisionIndex)+p->live_heap();g.diagram=std::move(p);g.kind=3;return true;
+      |                                 ^~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In member function 'bool asc::HybridIndex::local(asc::Input, Group&)':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1582:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1582 |         if(diagram_hint(a))return diagram()||factor();return factor()||diagram();
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1582:55: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1582 |         if(diagram_hint(a))return diagram()||factor();return factor()||diagram();
+      |                                                       ^~~~~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In lambda function:
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1607:13: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1607 |             if(n<2)return false;work.reserve(n);U k=0;for(U x:a)if(x)work[k++]=x;std::sort(work.p.get(),work.p.get()+n);
+      |             ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1607:33: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1607 |             if(n<2)return false;work.reserve(n);U k=0;for(U x:a)if(x)work[k++]=x;std::sort(work.p.get(),work.p.get()+n);
+      |                                 ^~~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1612:21: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1612 |                     if(count_==64)return false;U base=0;for(U j=start;j<=i;++j)base=std::gcd(base,work[j]);
+      |                     ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1612:48: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1612 |                     if(count_==64)return false;U base=0;for(U j=start;j<=i;++j)base=std::gcd(base,work[j]);
+      |                                                ^
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1615:13: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1615 |             if(count_<2)return false;suffix.clear();start=0;
+      |             ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1615:38: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1615 |             if(count_<2)return false;suffix.clear();start=0;
+      |                                      ^~~~~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1617:17: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1617 |                 if(!local({work.p.get()+start,static_cast<std::size_t>(end-start)},g))return false;start=end;}
+      |                 ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1617:100: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1617 |                 if(!local({work.p.get()+start,static_cast<std::size_t>(end-start)},g))return false;start=end;}
+      |                                                                                                    ^~~~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In function 'int asc::discover_coordinates(U*, U&, U&, Budget&)':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1662:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1662 |         if(count<4 || g<16 || g>=scales[ns-1])break;scales[ns++]=g;
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1662:53: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1662 |         if(count<4 || g<16 || g>=scales[ns-1])break;scales[ns++]=g;
+      |                                                     ^~~~~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1666:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1666 |         if(!p.count)continue;U words=p.span/64+1;if(p.count>1 && (!b.fits(words,8)||n>4000000/words))continue;
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1666:30: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1666 |         if(!p.count)continue;U words=p.span/64+1;if(p.count>1 && (!b.fits(words,8)||n>4000000/words))continue;
+      |                              ^
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1671:5: warning: this 'for' clause does not guard... [-Wmisleading-indentation]
+ 1671 |     for(U i=0;i<n;++i)a[i]=best.encode(a[i]);std::sort(a,a+n);t=best.span;++b.s.coordinate_transforms;return -1;
+      |     ^~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1671:46: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'for'
+ 1671 |     for(U i=0;i<n;++i)a[i]=best.encode(a[i]);std::sort(a,a+n);t=best.span;++b.s.coordinate_transforms;return -1;
+      |                                              ^~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In function 'int asc::residue_dag(Input, U, Stats&, U)':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1676:5: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1676 |     if(!t)return 1;if(a.size()>128)return -1;
+      |     ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1676:20: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1676 |     if(!t)return 1;if(a.size()>128)return -1;
+      |                    ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In lambda function:
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1683:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1683 |         if(!rem)return 1;if(!i || rem>sum[i] || rem%g[i])return 0;
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1683:26: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1683 |         if(!rem)return 1;if(!i || rem>sum[i] || rem%g[i])return 0;
+      |                          ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1685:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1685 |         if(!fuel)return -1;--fuel;++z.dag_nodes;
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1685:28: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1685 |         if(!fuel)return -1;--fuel;++z.dag_nodes;
+      |                            ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In lambda function:
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1868:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1868 |         if(!t)return Answer::yes;if(a.empty())return Answer::no;
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1868:34: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1868 |         if(!t)return Answer::yes;if(a.empty())return Answer::no;
+      |                                  ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1869:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1869 |         if(!fuel)return Answer::resource;--fuel;
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1869:42: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1869 |         if(!fuel)return Answer::resource;--fuel;
+      |                                          ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1888:13: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1888 |             if(!fuel)return Answer::resource;--fuel;Stats z;++st.solver_calls;
+      |             ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1888:46: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1888 |             if(!fuel)return Answer::resource;--fuel;Stats z;++st.solver_calls;
+      |                                              ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1892:13: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1892 |             if(!fuel)return Answer::resource;--fuel;++st.solver_calls;
+      |             ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1892:46: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1892 |             if(!fuel)return Answer::resource;--fuel;++st.solver_calls;
+      |                                              ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In function 'asc::Answer asc::recover_witness(Input, U, std::span<unsigned char>, U, WitnessStats*, U)':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1899:5: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1899 |     if(report)*report=st;return result;
+      |     ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1899:26: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1899 |     if(report)*report=st;return result;
+      |                          ^~~~~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In member function 'bool asc::WitnessIndex::compile(asc::U, std::size_t, std::size_t, asc::U)':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1911:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1911 |         if(id>=tree_.capacity)return false;auto& part=tree_[id];part.begin=begin;part.end=end;
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1911:44: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1911 |         if(id>=tree_.capacity)return false;auto& part=tree_[id];part.begin=begin;part.end=end;
+      |                                            ^~~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1920:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1920 |         if(!ok)return false;st_.live+=sizeof(DecisionIndex)+p->live_heap();part.graph=std::move(p);return true;
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1920:29: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1920 |         if(!ok)return false;st_.live+=sizeof(DecisionIndex)+p->live_heap();part.graph=std::move(p);return true;
+      |                             ^~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In member function 'asc::Answer asc::WitnessIndex::descend(asc::U, asc::U, std::span<unsigned char>, asc::U) const':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1923:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1923 |         if(!t)return Answer::yes;const auto& p=tree_.p[id];std::size_t n=p.end-p.begin;
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1923:34: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1923 |         if(!t)return Answer::yes;const auto& p=tree_.p[id];std::size_t n=p.end-p.begin;
+      |                                  ^~~~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In member function 'asc::KnowledgeStore::Id asc::KnowledgeStore::intern(unsigned int, Id, Id)':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1985:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1985 |         if(lo==hi)return lo;U j=slot_for(lev,lo,hi);
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1985:29: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1985 |         if(lo==hi)return lo;U j=slot_for(lev,lo,hi);
+      |                             ^
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1987:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1987 |         if(used_==nodes_.capacity)throw Limit{};Id id=used_++;nodes_[id]={lo,hi,lev};unique_[j]=id;slots_[id]=Id(j);return id;
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:1987:49: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1987 |         if(used_==nodes_.capacity)throw Limit{};Id id=used_++;nodes_[id]={lo,hi,lev};unique_[j]=id;slots_[id]=Id(j);return id;
+      |                                                 ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In member function 'void asc::KnowledgeStore::remember_verified(asc::Input, Handle)':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2024:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 2024 |         if(!valid(result)||a.size()>4096)return;std::array<U,4096> sorted;U n=0,h=0x9e3779b97f4a7c15ULL;
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2024:49: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 2024 |         if(!valid(result)||a.size()>4096)return;std::array<U,4096> sorted;U n=0,h=0x9e3779b97f4a7c15ULL;
+      |                                                 ^~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2025:9: warning: this 'for' clause does not guard... [-Wmisleading-indentation]
+ 2025 |         for(U x:a)if(x)sorted[n++]=x;std::sort(sorted.begin(),sorted.begin()+n);for(U i=0;i<n;++i)h=hash(h^sorted[i]);
+      |         ^~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2025:38: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'for'
+ 2025 |         for(U x:a)if(x)sorted[n++]=x;std::sort(sorted.begin(),sorted.begin()+n);for(U i=0;i<n;++i)h=hash(h^sorted[i]);
+      |                                      ^~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2028:21: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 2028 |                     if(n)std::copy_n(sorted.begin(),n,keys_.p.get()+key_used_);e={h,key_used_,n,result.id_,true};key_used_+=n;}return;}
+      |                     ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2028:80: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 2028 |                     if(n)std::copy_n(sorted.begin(),n,keys_.p.get()+key_used_);e={h,key_used_,n,result.id_,true};key_used_+=n;}return;}
+      |                                                                                ^
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In member function 'asc::KnowledgeStore::Handle asc::KnowledgeStore::import_graph(const asc::DecisionIndex&, asc::U)':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2050:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 2050 |         if(!ready_||!src.ready_||src.used_>nodes_.capacity)return {};Id start=used_;fuel_=fuel;
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2050:70: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 2050 |         if(!ready_||!src.ready_||src.used_>nodes_.capacity)return {};Id start=used_;fuel_=fuel;
+      |                                                                      ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In member function 'asc::KnowledgeStore::Handle asc::KnowledgeStore::compile(asc::Input, asc::U)':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2057:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 2057 |         if(!ready_||a.size()>4096)return {};std::array<U,4096> sorted;U n=0,h=0x9e3779b97f4a7c15ULL;
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2057:45: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 2057 |         if(!ready_||a.size()>4096)return {};std::array<U,4096> sorted;U n=0,h=0x9e3779b97f4a7c15ULL;
+      |                                             ^~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2058:9: warning: this 'for' clause does not guard... [-Wmisleading-indentation]
+ 2058 |         for(U x:a)if(x)sorted[n++]=x;std::sort(sorted.begin(),sorted.begin()+n);for(U i=0;i<n;++i)h=hash(h^sorted[i]);
+      |         ^~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2058:38: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'for'
+ 2058 |         for(U x:a)if(x)sorted[n++]=x;std::sort(sorted.begin(),sorted.begin()+n);for(U i=0;i<n;++i)h=hash(h^sorted[i]);
+      |                                      ^~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2074:13: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 2074 |             if(n)std::copy_n(sorted.begin(),n,keys_.p.get()+key_used_);entries_[free]={h,key_used_,n,result.id_,true};key_used_+=n;}
+      |             ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2074:72: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 2074 |             if(n)std::copy_n(sorted.begin(),n,keys_.p.get()+key_used_);entries_[free]={h,key_used_,n,result.id_,true};key_used_+=n;}
+      |                                                                        ^~~~~~~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In member function 'asc::KnowledgeStore::Handle asc::KnowledgeStore::compose(Handle, Handle, asc::SetOp, asc::U)':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2080:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 2080 |         if(!valid(a)||!valid(b)||!valid_op(op))return {};Id x=a.id_,y=b.id_;if(op!=SetOp::difference&&x>y)std::swap(x,y);
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2080:58: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 2080 |         if(!valid(a)||!valid(b)||!valid_op(op))return {};Id x=a.id_,y=b.id_;if(op!=SetOp::difference&&x>y)std::swap(x,y);
+      |                                                          ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In member function 'asc::KnowledgeStore::Handle asc::KnowledgeStore::restore_trusted(std::span<const std::byte>, asc::U)':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2115:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 2115 |         if(!ready_)return {};DecisionIndex d(budget_.cap-st_.live);bool ok=d.restore_trusted_snapshot(bytes,fuel);observe(d);return ok?import_graph(d,fuel):Handle{};
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2115:30: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 2115 |         if(!ready_)return {};DecisionIndex d(budget_.cap-st_.live);bool ok=d.restore_trusted_snapshot(bytes,fuel);observe(d);return ok?import_graph(d,fuel):Handle{};
+      |                              ^~~~~~~~~~~~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In member function 'asc::KnowledgeStore::Handle asc::KnowledgeStore::restore_verified(asc::Input, std::span<const std::byte>, asc::U)':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2118:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 2118 |         if(!ready_)return {};DecisionIndex d(budget_.cap-st_.live);bool ok=d.verify_snapshot(weights,bytes,fuel);observe(d);if(!ok)return {};
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2118:30: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 2118 |         if(!ready_)return {};DecisionIndex d(budget_.cap-st_.live);bool ok=d.verify_snapshot(weights,bytes,fuel);observe(d);if(!ok)return {};
+      |                              ^~~~~~~~~~~~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In member function 'bool asc::OrderedDecisionIndex::build(const asc::DecisionIndex&, asc::Input, unsigned int)':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2140:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 2140 |         if(max_trials)optimize(profile,max_trials);return true;}
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2140:52: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 2140 |         if(max_trials)optimize(profile,max_trials);return true;}
+      |                                                    ^~~~~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In member function 'bool asc::OrderedDecisionIndex::reorder_pair(unsigned int, unsigned int, asc::Input, bool)':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2149:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 2149 |         if(!ready_||a>=b||b>=64||used_<=2)return false;profile=profile.first(std::min<std::size_t>(profile.size(),4096));
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2149:56: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 2149 |         if(!ready_||a>=b||b>=64||used_<=2)return false;profile=profile.first(std::min<std::size_t>(profile.size(),4096));
+      |                                                        ^~~~~~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In member function 'asc::ManagedKnowledgeStore::Id asc::ManagedKnowledgeStore::checkpoint_map(std::span<const Handle>, std::span<std::byte>)':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2262:9: warning: this 'for' clause does not guard... [-Wmisleading-indentation]
+ 2262 |         for(auto h:roots)visit(visit,leases_[h.slot_].root);return next;
+      |         ^~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2262:61: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'for'
+ 2262 |         for(auto h:roots)visit(visit,leases_[h.slot_].root);return next;
+      |                                                             ^~~~~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In member function 'asc::ManagedKnowledgeStore::Handle asc::ManagedKnowledgeStore::compose_many(std::span<const Handle>, asc::SetOp, asc::U)':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2288:9: warning: this 'for' clause does not guard... [-Wmisleading-indentation]
+ 2288 |         for(auto h:operands)if(!valid(h))return {};return attempt(slot,fuel,[&]{std::array<KnowledgeStore::Handle,64> work;for(U i=0;i<operands.size();++i)work[i]=raw(operands[i]);return store_.compose_many({work.data(),operands.size()},op,fuel);});}
+      |         ^~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2288:52: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'for'
+ 2288 |         for(auto h:operands)if(!valid(h))return {};return attempt(slot,fuel,[&]{std::array<KnowledgeStore::Handle,64> work;for(U i=0;i<operands.size();++i)work[i]=raw(operands[i]);return store_.compose_many({work.data(),operands.size()},op,fuel);});}
+      |                                                    ^~~~~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In member function 'bool asc::ManagedKnowledgeStore::restore_checkpoint_trusted(std::span<const std::byte>, std::span<Handle>, asc::U)':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2299:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 2299 |         if(!s.ready_||in.size()<60||get(in,0,8)!=magic)return false;U n=get(in,8,8),nr=get(in,16,8);
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2299:69: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 2299 |         if(!s.ready_||in.size()<60||get(in,0,8)!=magic)return false;U n=get(in,8,8),nr=get(in,16,8);
+      |                                                                     ^
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2309:9: warning: this 'for' clause does not guard... [-Wmisleading-indentation]
+ 2309 |         for(U i=0;i<nr;++i)if(!check(check,roots[i]))return false;if(next!=n)return false;
+      |         ^~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2309:67: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'for'
+ 2309 |         for(U i=0;i<nr;++i)if(!check(check,roots[i]))return false;if(next!=n)return false;
+      |                                                                   ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2316:9: warning: this 'for' clause does not guard... [-Wmisleading-indentation]
+ 2316 |         for(U i=0;i<nr;++i)out[i]=publish(free[i],roots[i]);++metrics_.checkpoint_restores;return true;
+      |         ^~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2316:61: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'for'
+ 2316 |         for(U i=0;i<nr;++i)out[i]=publish(free[i],roots[i]);++metrics_.checkpoint_restores;return true;
+      |                                                             ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In member function 'bool asc::AdaptiveSet::build_runs(asc::Input, const Policy&)':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2351:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 2351 |         if(!p.max_runs)return false;U g=0;for(U x:a)g=std::gcd(g,x);if(!g)g=1;
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2351:37: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 2351 |         if(!p.max_runs)return false;U g=0;for(U x:a)g=std::gcd(g,x);if(!g)g=1;
+      |                                     ^
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In lambda function:
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2356:13: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 2356 |             if(n>p.max_runs||n>fuel/2)throw Limit{};fuel-=2*n;tmp.reserve(2*n);U i=0,j=0,m=0;
+      |             ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2356:53: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 2356 |             if(n>p.max_runs||n>fuel/2)throw Limit{};fuel-=2*n;tmp.reserve(2*n);U i=0,j=0,m=0;
+      |                                                     ^~~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In member function 'bool asc::AdaptiveSet::cross_lattice(const asc::AdaptiveSet&, const asc::AdaptiveSet&, asc::SetOp, const Policy&)':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2375:13: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 2375 |             if(n>p.max_runs)return false;finish(n,lcm);return true;
+      |             ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2375:42: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 2375 |             if(n>p.max_runs)return false;finish(n,lcm);return true;
+      |                                          ^~~~~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2377:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 2377 |         if(op!=SetOp::minkowski)return false;if(!a.n_||!b.n_){finish(0,1);return true;}if(a.n_!=1||b.n_!=1||!p.max_runs||!p.fuel)return false;
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2377:46: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 2377 |         if(op!=SetOp::minkowski)return false;if(!a.n_||!b.n_){finish(0,1);return true;}if(a.n_!=1||b.n_!=1||!p.max_runs||!p.fuel)return false;
+      |                                              ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2380:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 2380 |         if(y.lo!=y.hi&&x.hi-x.lo<ratio-1)return false;U low=y.lo*ratio,high=y.hi*ratio;
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2380:55: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 2380 |         if(y.lo!=y.hi&&x.hi-x.lo<ratio-1)return false;U low=y.lo*ratio,high=y.hi*ratio;
+      |                                                       ^
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In member function 'bool asc::AdaptiveSet::algebra_runs(const asc::AdaptiveSet&, const asc::AdaptiveSet&, asc::SetOp, const Policy&)':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2388:13: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 2388 |             if(n)std::sort(runs_.p.get(),runs_.p.get()+n,[](Run l,Run r){return l.lo<r.lo;});U m=0;for(U i=0;i<n;++i){Run r=runs_[i];emit(runs_,m,r);}n=m;
+      |             ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2388:94: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 2388 |             if(n)std::sort(runs_.p.get(),runs_.p.get()+n,[](Run l,Run r){return l.lo<r.lo;});U m=0;for(U i=0;i<n;++i){Run r=runs_[i];emit(runs_,m,r);}n=m;
+      |                                                                                              ^
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2390:13: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 2390 |             if(an+bn>p.fuel)return false;if(an+bn)runs_.reserve(an+bn);U i=0,j=0;
+      |             ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2390:42: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 2390 |             if(an+bn>p.fuel)return false;if(an+bn)runs_.reserve(an+bn);U i=0,j=0;
+      |                                          ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In member function 'bool asc::AdaptiveSet::build(asc::Input, const Policy&)':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2406:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 2406 |         if(p.symbolic_fallback&&symbolic_build(a,p))return true;invalidate();return false;
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2406:65: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 2406 |         if(p.symbolic_fallback&&symbolic_build(a,p))return true;invalidate();return false;
+      |                                                                 ^~~~~~~~~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In member function 'bool asc::AdaptiveSet::to_intervals(asc::AdaptiveSet&, asc::U, asc::U) const':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2422:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 2422 |         if(this==&dst)return false;dst.clear();if(!ready())return false;if(kind_!=Kind::symbolic)return dst.from_ranges({runs_.p.get(),static_cast<std::size_t>(n_)},stride_);
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2422:36: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 2422 |         if(this==&dst)return false;dst.clear();if(!ready())return false;if(kind_!=Kind::symbolic)return dst.from_ranges({runs_.p.get(),static_cast<std::size_t>(n_)},stride_);
+      |                                    ^~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In lambda function:
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2431:25: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 2431 |                         if(!id)return {};if(id==1){if(start==64)return {1,0,0,0};return {U(1)<<(64-start),0,mask(start,64),U(1)<<start};}
+      |                         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2431:42: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 2431 |                         if(!id)return {};if(id==1){if(start==64)return {1,0,0,0};return {U(1)<<(64-start),0,mask(start,64),U(1)<<start};}
+      |                                          ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In member function 'bool asc::AdaptiveSet::compose(const asc::AdaptiveSet&, const asc::AdaptiveSet&, asc::SetOp, const Policy&)':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2448:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 2448 |         if(this==&a||this==&b)return false;clear();if(!a.ready()||!b.ready()||!detail::valid_set_op(op))return false;
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2448:44: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 2448 |         if(this==&a||this==&b)return false;clear();if(!a.ready()||!b.ready()||!detail::valid_set_op(op))return false;
+      |                                            ^~~~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2450:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 2450 |         if(!p.symbolic_fallback)return false;++metrics_.symbolic_attempts;
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2450:46: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 2450 |         if(!p.symbolic_fallback)return false;++metrics_.symbolic_attempts;
+      |                                              ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In static member function 'static bool asc::AdaptiveSet::compose_batch(std::span<const ComposeJob>, std::span<unsigned char>, asc::U, unsigned int)':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2461:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 2461 |         if(jobs.size()!=success.size()||jobs.size()>256)return false;U total=0;
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2461:70: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 2461 |         if(jobs.size()!=success.size()||jobs.size()>256)return false;U total=0;
+      |                                                                      ^
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2464:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 2464 |         if(jobs.empty())return true;workers=std::min<unsigned>({8,std::max(1U,workers),static_cast<unsigned>(jobs.size())});std::array<std::jthread,7> threads;
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2464:37: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 2464 |         if(jobs.empty())return true;workers=std::min<unsigned>({8,std::max(1U,workers),static_cast<unsigned>(jobs.size())});std::array<std::jthread,7> threads;
+      |                                     ^~~~~~~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp: In member function 'bool asc::AdaptiveSet::query_batch(asc::Input, std::span<asc::Answer>, unsigned int) const':
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2471:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 2471 |         if(targets.size()!=out.size()||!ready())return false;workers=std::min<unsigned>(8,std::max(1U,workers));if(targets.size()<1024)workers=1;
+      |         ^~
+/tmp/asc-rc2-build/asc-rc1-frozen.hpp:2471:62: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 2471 |         if(targets.size()!=out.size()||!ready())return false;workers=std::min<unsigned>(8,std::max(1U,workers));if(targets.size()<1024)workers=1;
+      |                                                              ^~~~~~~

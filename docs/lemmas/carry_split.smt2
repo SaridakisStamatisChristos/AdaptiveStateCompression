@@ -1,0 +1,8 @@
+(set-logic QF_BV)
+(declare-const a (_ BitVec 1))
+(declare-const y (_ BitVec 1))
+(declare-const c (_ BitVec 1))
+(define-fun b () (_ BitVec 1) (bvxor (bvxor y a) c))
+(define-fun s () (_ BitVec 2) (bvadd (bvadd ((_ zero_extend 1) a) ((_ zero_extend 1) b)) ((_ zero_extend 1) c)))
+(assert (not (= ((_ extract 0 0) s) y)))
+(check-sat)

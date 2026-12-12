@@ -1,0 +1,4 @@
+case,weights,nodes,wire_bytes,verify_us,trusted_restore_us,ratio,verify_peak,restore_peak
+repeated,64,1769,42480,101.976,22.437,4.545,147456,37636
+repeated,512,12263,294336,1436.74,183.13,7.84546,589824,278252
+repeated,4096,85494,2051880,15227.2,2323.18,6.55448,9437184,2074528

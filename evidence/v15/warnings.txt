@@ -1,0 +1,8 @@
+PASS g++  asc/asc.hpp
+PASS g++  asc/diagram.hpp
+PASS g++ -U__SIZEOF_INT128__ asc/asc.hpp
+PASS g++ -U__SIZEOF_INT128__ asc/diagram.hpp
+PASS clang++  asc/asc.hpp
+PASS clang++  asc/diagram.hpp
+PASS clang++ -U__SIZEOF_INT128__ asc/asc.hpp
+PASS clang++ -U__SIZEOF_INT128__ asc/diagram.hpp

@@ -1,0 +1,303 @@
+[0/2] Re-checking globbed directories...
+[1/57] Building CXX object CMakeFiles/v15_diagram.dir/tests/v15_diagram.cpp.o
+FAILED: CMakeFiles/v15_diagram.dir/tests/v15_diagram.cpp.o 
+/usr/local/swift/usr/bin/clang++  -I/mnt/data/ASC-v15.0/include -O3 -DNDEBUG -std=gnu++20 -U__SIZEOF_INT128__ -MD -MT CMakeFiles/v15_diagram.dir/tests/v15_diagram.cpp.o -MF CMakeFiles/v15_diagram.dir/tests/v15_diagram.cpp.o.d -o CMakeFiles/v15_diagram.dir/tests/v15_diagram.cpp.o -c /mnt/data/ASC-v15.0/tests/v15_diagram.cpp
+In file included from /mnt/data/ASC-v15.0/tests/v15_diagram.cpp:1:
+In file included from /mnt/data/ASC-v15.0/include/asc/diagram.hpp:3:
+In file included from /mnt/data/ASC-v15.0/include/asc/detail/prelude.hpp:2:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/numeric:61:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/bits/stl_iterator_base_types.h:67:
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/type_traits:1859:60: error: no member named '__size' in 'std::__make_unsigned_selector_base::_List<>'
+ 1859 |     template<size_t _Sz, typename _Tp, bool = (_Sz <= _Tp::__size)>
+      |                                                       ~~~~~^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/type_traits:1868:9: note: in instantiation of default argument for '__select<16UL, _List<>>' required here
+ 1868 |       : __select<_Sz, _List<_UInts...>>
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/type_traits:1868:9: note: in instantiation of template class 'std::__make_unsigned_selector_base::__select<16, std::__make_unsigned_selector_base::_List<unsigned long long>>' requested here
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/type_traits:1868:9: note: in instantiation of template class 'std::__make_unsigned_selector_base::__select<16, std::__make_unsigned_selector_base::_List<unsigned long, unsigned long long>>' requested here
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:101:29: note: in instantiation of template class 'std::__make_unsigned_selector_base::__select<16, std::__make_unsigned_selector_base::_List<unsigned int, unsigned long, unsigned long long>>' requested here
+  101 |       using type = typename __select<sizeof(_Tp), _UInts>::__type;
+      |                             ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:105:5: note: in instantiation of template class 'std::__detail::__to_chars_unsigned_type<__int128>' requested here
+  105 |     using __unsigned_least_t = typename __to_chars_unsigned_type<_Tp>::type;
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:323:29: note: in instantiation of template type alias '__unsigned_least_t' requested here
+  323 |       using _Up = __detail::__unsigned_least_t<_Tp>;
+      |                             ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:372:1: note: in instantiation of function template specialization 'std::__to_chars_i<__int128>' requested here
+  372 | _GLIBCXX_TO_CHARS(signed __GLIBCXX_TYPE_INT_N_0)
+      | ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:359:17: note: expanded from macro '_GLIBCXX_TO_CHARS'
+  359 |   { return std::__to_chars_i<T>(__first, __last, __value, __base); }
+      |                 ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:163:21: error: static assertion failed due to requirement '__integer_to_chars_is_unsigned<int>': implementation bug
+  163 |       static_assert(__integer_to_chars_is_unsigned<_Tp>, "implementation bug");
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:344:19: note: in instantiation of function template specialization 'std::__detail::__to_chars_16<int>' requested here
+  344 |         return __detail::__to_chars_16(__first, __last, __unsigned_val);
+      |                          ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:372:1: note: in instantiation of function template specialization 'std::__to_chars_i<__int128>' requested here
+  372 | _GLIBCXX_TO_CHARS(signed __GLIBCXX_TYPE_INT_N_0)
+      | ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:359:17: note: expanded from macro '_GLIBCXX_TO_CHARS'
+  359 |   { return std::__to_chars_i<T>(__first, __last, __value, __base); }
+      |                 ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:209:21: error: static assertion failed due to requirement '__integer_to_chars_is_unsigned<int>': implementation bug
+  209 |       static_assert(__integer_to_chars_is_unsigned<_Tp>, "implementation bug");
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:346:19: note: in instantiation of function template specialization 'std::__detail::__to_chars_10<int>' requested here
+  346 |         return __detail::__to_chars_10(__first, __last, __unsigned_val);
+      |                          ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:372:1: note: in instantiation of function template specialization 'std::__to_chars_i<__int128>' requested here
+  372 | _GLIBCXX_TO_CHARS(signed __GLIBCXX_TYPE_INT_N_0)
+      | ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:359:17: note: expanded from macro '_GLIBCXX_TO_CHARS'
+  359 |   { return std::__to_chars_i<T>(__first, __last, __value, __base); }
+      |                 ^
+In file included from /mnt/data/ASC-v15.0/tests/v15_diagram.cpp:1:
+In file included from /mnt/data/ASC-v15.0/include/asc/diagram.hpp:3:
+In file included from /mnt/data/ASC-v15.0/include/asc/detail/prelude.hpp:12:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/memory:78:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/bits/unique_ptr.h:43:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/ostream:40:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/ios:44:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/bits/ios_base.h:41:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/bits/locale_classes.h:40:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/string:54:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/bits/basic_string.h:4155:
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/bits/charconv.h:58:21: error: static assertion failed due to requirement '__integer_to_chars_is_unsigned<int>': implementation bug
+   58 |       static_assert(__integer_to_chars_is_unsigned<_Tp>, "implementation bug");
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:213:30: note: in instantiation of function template specialization 'std::__detail::__to_chars_len<int>' requested here
+  213 |       const unsigned __len = __to_chars_len(__val, 10);
+      |                              ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:346:19: note: in instantiation of function template specialization 'std::__detail::__to_chars_10<int>' requested here
+  346 |         return __detail::__to_chars_10(__first, __last, __unsigned_val);
+      |                          ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:372:1: note: in instantiation of function template specialization 'std::__to_chars_i<__int128>' requested here
+  372 | _GLIBCXX_TO_CHARS(signed __GLIBCXX_TYPE_INT_N_0)
+      | ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:359:17: note: expanded from macro '_GLIBCXX_TO_CHARS'
+  359 |   { return std::__to_chars_i<T>(__first, __last, __value, __base); }
+      |                 ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:232:21: error: static assertion failed due to requirement '__integer_to_chars_is_unsigned<int>': implementation bug
+  232 |       static_assert(__integer_to_chars_is_unsigned<_Tp>, "implementation bug");
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:348:19: note: in instantiation of function template specialization 'std::__detail::__to_chars_8<int>' requested here
+  348 |         return __detail::__to_chars_8(__first, __last, __unsigned_val);
+      |                          ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:372:1: note: in instantiation of function template specialization 'std::__to_chars_i<__int128>' requested here
+  372 | _GLIBCXX_TO_CHARS(signed __GLIBCXX_TYPE_INT_N_0)
+      | ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:359:17: note: expanded from macro '_GLIBCXX_TO_CHARS'
+  359 |   { return std::__to_chars_i<T>(__first, __last, __value, __base); }
+      |                 ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:285:21: error: static assertion failed due to requirement '__integer_to_chars_is_unsigned<int>': implementation bug
+  285 |       static_assert(__integer_to_chars_is_unsigned<_Tp>, "implementation bug");
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:350:19: note: in instantiation of function template specialization 'std::__detail::__to_chars_2<int>' requested here
+  350 |         return __detail::__to_chars_2(__first, __last, __unsigned_val);
+      |                          ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:372:1: note: in instantiation of function template specialization 'std::__to_chars_i<__int128>' requested here
+  372 | _GLIBCXX_TO_CHARS(signed __GLIBCXX_TYPE_INT_N_0)
+      | ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:359:17: note: expanded from macro '_GLIBCXX_TO_CHARS'
+  359 |   { return std::__to_chars_i<T>(__first, __last, __value, __base); }
+      |                 ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:123:21: error: static assertion failed due to requirement '__integer_to_chars_is_unsigned<int>': implementation bug
+  123 |       static_assert(__integer_to_chars_is_unsigned<_Tp>, "implementation bug");
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:352:19: note: in instantiation of function template specialization 'std::__detail::__to_chars<int>' requested here
+  352 |         return __detail::__to_chars(__first, __last, __unsigned_val, __base);
+      |                          ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:372:1: note: in instantiation of function template specialization 'std::__to_chars_i<__int128>' requested here
+  372 | _GLIBCXX_TO_CHARS(signed __GLIBCXX_TYPE_INT_N_0)
+      | ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:359:17: note: expanded from macro '_GLIBCXX_TO_CHARS'
+  359 |   { return std::__to_chars_i<T>(__first, __last, __value, __base); }
+      |                 ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:101:60: error: no type named '__type' in 'std::__make_unsigned_selector_base::__select<16, std::__make_unsigned_selector_base::_List<unsigned int, unsigned long, unsigned long long>>'
+  101 |       using type = typename __select<sizeof(_Tp), _UInts>::__type;
+      |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:105:5: note: in instantiation of template class 'std::__detail::__to_chars_unsigned_type<unsigned __int128>' requested here
+  105 |     using __unsigned_least_t = typename __to_chars_unsigned_type<_Tp>::type;
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:323:29: note: in instantiation of template type alias '__unsigned_least_t' requested here
+  323 |       using _Up = __detail::__unsigned_least_t<_Tp>;
+      |                             ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:373:1: note: in instantiation of function template specialization 'std::__to_chars_i<unsigned __int128>' requested here
+  373 | _GLIBCXX_TO_CHARS(unsigned __GLIBCXX_TYPE_INT_N_0)
+      | ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:359:17: note: expanded from macro '_GLIBCXX_TO_CHARS'
+  359 |   { return std::__to_chars_i<T>(__first, __last, __value, __base); }
+      |                 ^
+In file included from /mnt/data/ASC-v15.0/tests/v15_diagram.cpp:1:
+In file included from /mnt/data/ASC-v15.0/include/asc/diagram.hpp:3:
+In file included from /mnt/data/ASC-v15.0/include/asc/detail/prelude.hpp:12:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/memory:78:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/bits/unique_ptr.h:43:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/ostream:40:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/ios:44:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/bits/ios_base.h:41:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/bits/locale_classes.h:40:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/string:54:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/bits/basic_string.h:4155:
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/bits/charconv.h:84:21: error: static assertion failed due to requirement '__integer_to_chars_is_unsigned<int>': implementation bug
+   84 |       static_assert(__integer_to_chars_is_unsigned<_Tp>, "implementation bug");
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:222:17: note: in instantiation of function template specialization 'std::__detail::__to_chars_10_impl<int>' requested here
+  222 |       __detail::__to_chars_10_impl(__first, __len, __val);
+      |                 ^
+9 errors generated.
+[2/57] Building CXX object CMakeFiles/v15_large_graph.dir/tests/v15_large_graph.cpp.o
+FAILED: CMakeFiles/v15_large_graph.dir/tests/v15_large_graph.cpp.o 
+/usr/local/swift/usr/bin/clang++  -I/mnt/data/ASC-v15.0/include -O3 -DNDEBUG -std=gnu++20 -U__SIZEOF_INT128__ -MD -MT CMakeFiles/v15_large_graph.dir/tests/v15_large_graph.cpp.o -MF CMakeFiles/v15_large_graph.dir/tests/v15_large_graph.cpp.o.d -o CMakeFiles/v15_large_graph.dir/tests/v15_large_graph.cpp.o -c /mnt/data/ASC-v15.0/tests/v15_large_graph.cpp
+In file included from /mnt/data/ASC-v15.0/tests/v15_large_graph.cpp:1:
+In file included from /mnt/data/ASC-v15.0/include/asc/diagram.hpp:3:
+In file included from /mnt/data/ASC-v15.0/include/asc/detail/prelude.hpp:2:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/numeric:61:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/bits/stl_iterator_base_types.h:67:
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/type_traits:1859:60: error: no member named '__size' in 'std::__make_unsigned_selector_base::_List<>'
+ 1859 |     template<size_t _Sz, typename _Tp, bool = (_Sz <= _Tp::__size)>
+      |                                                       ~~~~~^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/type_traits:1868:9: note: in instantiation of default argument for '__select<16UL, _List<>>' required here
+ 1868 |       : __select<_Sz, _List<_UInts...>>
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/type_traits:1868:9: note: in instantiation of template class 'std::__make_unsigned_selector_base::__select<16, std::__make_unsigned_selector_base::_List<unsigned long long>>' requested here
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/type_traits:1868:9: note: in instantiation of template class 'std::__make_unsigned_selector_base::__select<16, std::__make_unsigned_selector_base::_List<unsigned long, unsigned long long>>' requested here
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:101:29: note: in instantiation of template class 'std::__make_unsigned_selector_base::__select<16, std::__make_unsigned_selector_base::_List<unsigned int, unsigned long, unsigned long long>>' requested here
+  101 |       using type = typename __select<sizeof(_Tp), _UInts>::__type;
+      |                             ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:105:5: note: in instantiation of template class 'std::__detail::__to_chars_unsigned_type<__int128>' requested here
+  105 |     using __unsigned_least_t = typename __to_chars_unsigned_type<_Tp>::type;
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:323:29: note: in instantiation of template type alias '__unsigned_least_t' requested here
+  323 |       using _Up = __detail::__unsigned_least_t<_Tp>;
+      |                             ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:372:1: note: in instantiation of function template specialization 'std::__to_chars_i<__int128>' requested here
+  372 | _GLIBCXX_TO_CHARS(signed __GLIBCXX_TYPE_INT_N_0)
+      | ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:359:17: note: expanded from macro '_GLIBCXX_TO_CHARS'
+  359 |   { return std::__to_chars_i<T>(__first, __last, __value, __base); }
+      |                 ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:163:21: error: static assertion failed due to requirement '__integer_to_chars_is_unsigned<int>': implementation bug
+  163 |       static_assert(__integer_to_chars_is_unsigned<_Tp>, "implementation bug");
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:344:19: note: in instantiation of function template specialization 'std::__detail::__to_chars_16<int>' requested here
+  344 |         return __detail::__to_chars_16(__first, __last, __unsigned_val);
+      |                          ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:372:1: note: in instantiation of function template specialization 'std::__to_chars_i<__int128>' requested here
+  372 | _GLIBCXX_TO_CHARS(signed __GLIBCXX_TYPE_INT_N_0)
+      | ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:359:17: note: expanded from macro '_GLIBCXX_TO_CHARS'
+  359 |   { return std::__to_chars_i<T>(__first, __last, __value, __base); }
+      |                 ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:209:21: error: static assertion failed due to requirement '__integer_to_chars_is_unsigned<int>': implementation bug
+  209 |       static_assert(__integer_to_chars_is_unsigned<_Tp>, "implementation bug");
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:346:19: note: in instantiation of function template specialization 'std::__detail::__to_chars_10<int>' requested here
+  346 |         return __detail::__to_chars_10(__first, __last, __unsigned_val);
+      |                          ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:372:1: note: in instantiation of function template specialization 'std::__to_chars_i<__int128>' requested here
+  372 | _GLIBCXX_TO_CHARS(signed __GLIBCXX_TYPE_INT_N_0)
+      | ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:359:17: note: expanded from macro '_GLIBCXX_TO_CHARS'
+  359 |   { return std::__to_chars_i<T>(__first, __last, __value, __base); }
+      |                 ^
+In file included from /mnt/data/ASC-v15.0/tests/v15_large_graph.cpp:1:
+In file included from /mnt/data/ASC-v15.0/include/asc/diagram.hpp:3:
+In file included from /mnt/data/ASC-v15.0/include/asc/detail/prelude.hpp:12:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/memory:78:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/bits/unique_ptr.h:43:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/ostream:40:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/ios:44:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/bits/ios_base.h:41:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/bits/locale_classes.h:40:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/string:54:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/bits/basic_string.h:4155:
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/bits/charconv.h:58:21: error: static assertion failed due to requirement '__integer_to_chars_is_unsigned<int>': implementation bug
+   58 |       static_assert(__integer_to_chars_is_unsigned<_Tp>, "implementation bug");
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:213:30: note: in instantiation of function template specialization 'std::__detail::__to_chars_len<int>' requested here
+  213 |       const unsigned __len = __to_chars_len(__val, 10);
+      |                              ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:346:19: note: in instantiation of function template specialization 'std::__detail::__to_chars_10<int>' requested here
+  346 |         return __detail::__to_chars_10(__first, __last, __unsigned_val);
+      |                          ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:372:1: note: in instantiation of function template specialization 'std::__to_chars_i<__int128>' requested here
+  372 | _GLIBCXX_TO_CHARS(signed __GLIBCXX_TYPE_INT_N_0)
+      | ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:359:17: note: expanded from macro '_GLIBCXX_TO_CHARS'
+  359 |   { return std::__to_chars_i<T>(__first, __last, __value, __base); }
+      |                 ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:232:21: error: static assertion failed due to requirement '__integer_to_chars_is_unsigned<int>': implementation bug
+  232 |       static_assert(__integer_to_chars_is_unsigned<_Tp>, "implementation bug");
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:348:19: note: in instantiation of function template specialization 'std::__detail::__to_chars_8<int>' requested here
+  348 |         return __detail::__to_chars_8(__first, __last, __unsigned_val);
+      |                          ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:372:1: note: in instantiation of function template specialization 'std::__to_chars_i<__int128>' requested here
+  372 | _GLIBCXX_TO_CHARS(signed __GLIBCXX_TYPE_INT_N_0)
+      | ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:359:17: note: expanded from macro '_GLIBCXX_TO_CHARS'
+  359 |   { return std::__to_chars_i<T>(__first, __last, __value, __base); }
+      |                 ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:285:21: error: static assertion failed due to requirement '__integer_to_chars_is_unsigned<int>': implementation bug
+  285 |       static_assert(__integer_to_chars_is_unsigned<_Tp>, "implementation bug");
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:350:19: note: in instantiation of function template specialization 'std::__detail::__to_chars_2<int>' requested here
+  350 |         return __detail::__to_chars_2(__first, __last, __unsigned_val);
+      |                          ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:372:1: note: in instantiation of function template specialization 'std::__to_chars_i<__int128>' requested here
+  372 | _GLIBCXX_TO_CHARS(signed __GLIBCXX_TYPE_INT_N_0)
+      | ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:359:17: note: expanded from macro '_GLIBCXX_TO_CHARS'
+  359 |   { return std::__to_chars_i<T>(__first, __last, __value, __base); }
+      |                 ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:123:21: error: static assertion failed due to requirement '__integer_to_chars_is_unsigned<int>': implementation bug
+  123 |       static_assert(__integer_to_chars_is_unsigned<_Tp>, "implementation bug");
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:352:19: note: in instantiation of function template specialization 'std::__detail::__to_chars<int>' requested here
+  352 |         return __detail::__to_chars(__first, __last, __unsigned_val, __base);
+      |                          ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:372:1: note: in instantiation of function template specialization 'std::__to_chars_i<__int128>' requested here
+  372 | _GLIBCXX_TO_CHARS(signed __GLIBCXX_TYPE_INT_N_0)
+      | ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:359:17: note: expanded from macro '_GLIBCXX_TO_CHARS'
+  359 |   { return std::__to_chars_i<T>(__first, __last, __value, __base); }
+      |                 ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:101:60: error: no type named '__type' in 'std::__make_unsigned_selector_base::__select<16, std::__make_unsigned_selector_base::_List<unsigned int, unsigned long, unsigned long long>>'
+  101 |       using type = typename __select<sizeof(_Tp), _UInts>::__type;
+      |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:105:5: note: in instantiation of template class 'std::__detail::__to_chars_unsigned_type<unsigned __int128>' requested here
+  105 |     using __unsigned_least_t = typename __to_chars_unsigned_type<_Tp>::type;
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:323:29: note: in instantiation of template type alias '__unsigned_least_t' requested here
+  323 |       using _Up = __detail::__unsigned_least_t<_Tp>;
+      |                             ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:373:1: note: in instantiation of function template specialization 'std::__to_chars_i<unsigned __int128>' requested here
+  373 | _GLIBCXX_TO_CHARS(unsigned __GLIBCXX_TYPE_INT_N_0)
+      | ^
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:359:17: note: expanded from macro '_GLIBCXX_TO_CHARS'
+  359 |   { return std::__to_chars_i<T>(__first, __last, __value, __base); }
+      |                 ^
+In file included from /mnt/data/ASC-v15.0/tests/v15_large_graph.cpp:1:
+In file included from /mnt/data/ASC-v15.0/include/asc/diagram.hpp:3:
+In file included from /mnt/data/ASC-v15.0/include/asc/detail/prelude.hpp:12:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/memory:78:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/bits/unique_ptr.h:43:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/ostream:40:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/ios:44:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/bits/ios_base.h:41:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/bits/locale_classes.h:40:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/string:54:
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/bits/basic_string.h:4155:
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/bits/charconv.h:84:21: error: static assertion failed due to requirement '__integer_to_chars_is_unsigned<int>': implementation bug
+   84 |       static_assert(__integer_to_chars_is_unsigned<_Tp>, "implementation bug");
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/lib/gcc/x86_64-linux-gnu/14/../../../../include/c++/14/charconv:222:17: note: in instantiation of function template specialization 'std::__detail::__to_chars_10_impl<int>' requested here
+  222 |       __detail::__to_chars_10_impl(__first, __len, __val);
+      |                 ^
+9 errors generated.
+[3/57] Building CXX object CMakeFiles/asc_contract.dir/tests/contract.cpp.o
+ninja: build stopped: subcommand failed.

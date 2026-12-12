@@ -1,0 +1,6 @@
+SOURCE history/ASC-v4.0/asc_v40/test.cpp
+SHA256 19385b2d48a18b8f3683b41b2ac2511b09316963c58e82bcbe7100e8cbabe2c5
+COMMAND ['g++', '-std=c++20', '-O2', '-pthread', '-I', '/mnt/data/ASC-consolidated-rc1', '-I', '/mnt/data/ASC-consolidated-rc1/history/ASC-v4.0/asc_v40', '/mnt/data/ASC-consolidated-rc1/history/ASC-v4.0/asc_v40/test.cpp', '-o', '/tmp/tmpdrdhasvo/test']
+RUN ['/tmp/tmpdrdhasvo/test']
+evaluations=4800158 yes=2023347 no=2694114 resource=82697 direct_backend=21012 mismatches=0
+RESULT PASS 0

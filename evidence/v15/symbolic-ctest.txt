@@ -1,0 +1,10 @@
+Internal ctest changing into directory: /tmp/asc15-minimal
+Test project /tmp/asc15-minimal
+    Start 1: v15_diagram
+1/2 Test #1: v15_diagram ......................   Passed    0.01 sec
+    Start 2: v15_large_graph
+2/2 Test #2: v15_large_graph ..................   Passed    0.52 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.54 sec

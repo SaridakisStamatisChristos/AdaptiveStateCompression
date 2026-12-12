@@ -1,0 +1,1 @@
+exact_values=999999999994 graph_heap=2652 recovered_heap=16 recovery_peak=7072 stride=6 intervals=1 enumeration_limit=0

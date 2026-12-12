@@ -1,0 +1,6 @@
+SOURCE history/ASC-v11.0/asc_v110/v10-test.cpp
+SHA256 5d7dd0b24230714e69f6e37ed2beb194a1c57147655890a82bbde561ccdefe3b
+COMMAND ['g++', '-std=c++20', '-O2', '-pthread', '-I', '/mnt/data/ASC-consolidated-rc1', '-I', '/mnt/data/ASC-consolidated-rc1/history/ASC-v11.0/asc_v110', '/tmp/tmpplrybf2k/v10-test.cpp', '-o', '/tmp/tmpplrybf2k/test']
+RUN ['/tmp/tmpplrybf2k/test']
+membership_equivalence_checks=108202 cardinality_checks=7104 committed_appends=5577 rolled_back_appends=423 collections=2610 restored_snapshots=301 transitions=23753 mismatches=0
+RESULT PASS 0

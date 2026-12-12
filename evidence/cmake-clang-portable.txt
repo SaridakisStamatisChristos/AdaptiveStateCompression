@@ -1,0 +1,108 @@
+-- The CXX compiler identification is Clang 17.0.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/local/swift/usr/bin/clang++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done (0.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/asc-cmake-clang
+[0/2] Re-checking globbed directories...
+[1/45] Building CXX object CMakeFiles/asc_fault_injection.dir/tests/fault_injection.cpp.o
+[2/45] Building CXX object CMakeFiles/asc_original_contract.dir/tests/original_contract.cpp.o
+[3/45] Building CXX object CMakeFiles/asc_contract.dir/tests/contract.cpp.o
+[4/45] Building CXX object CMakeFiles/asc_port_compiler_modes_test.dir/tests/ported/compiler-modes-test.cpp.o
+[5/45] Building CXX object CMakeFiles/asc_port_decomposition_test.dir/tests/ported/decomposition-test.cpp.o
+[6/45] Building CXX object CMakeFiles/asc_port_hybrid_test.dir/tests/ported/hybrid-test.cpp.o
+[7/45] Building CXX object CMakeFiles/asc_port_holdout_test.dir/tests/ported/holdout-test.cpp.o
+[8/45] Building CXX object CMakeFiles/asc_port_index_test.dir/tests/ported/index-test.cpp.o
+[9/45] Building CXX object CMakeFiles/asc_port_new_structural_test.dir/tests/ported/new-structural-test.cpp.o
+[10/45] Building CXX object CMakeFiles/asc_port_planner_test.dir/tests/ported/planner-test.cpp.o
+[11/45] Building CXX object CMakeFiles/asc_port_structural_test.dir/tests/ported/structural-test.cpp.o
+[12/45] Building CXX object CMakeFiles/asc_port_test.dir/tests/ported/test.cpp.o
+[13/45] Building CXX object CMakeFiles/asc_port_v10_test.dir/tests/ported/v10-test.cpp.o
+[14/45] Building CXX object CMakeFiles/asc_port_v12_test.dir/tests/ported/v12-test.cpp.o
+[15/45] Building CXX object CMakeFiles/asc_port_v11_test.dir/tests/ported/v11-test.cpp.o
+[16/45] Building CXX object CMakeFiles/asc_port_v13_test.dir/tests/ported/v13-test.cpp.o
+[17/45] Building CXX object CMakeFiles/asc_port_v14_test.dir/tests/ported/v14-test.cpp.o
+[18/45] Building CXX object CMakeFiles/asc_port_v6_holdout.dir/tests/ported/v6-holdout.cpp.o
+[19/45] Building CXX object CMakeFiles/asc_port_v6_test.dir/tests/ported/v6-test.cpp.o
+[20/45] Building CXX object CMakeFiles/asc_port_v7_test.dir/tests/ported/v7-test.cpp.o
+[21/45] Building CXX object CMakeFiles/asc_port_v8_test.dir/tests/ported/v8-test.cpp.o
+[22/45] Linking CXX executable asc_contract
+[23/45] Linking CXX executable asc_fault_injection
+[24/45] Linking CXX executable asc_original_contract
+[25/45] Linking CXX executable asc_port_compiler_modes_test
+[26/45] Linking CXX executable asc_port_decomposition_test
+[27/45] Linking CXX executable asc_port_holdout_test
+[28/45] Linking CXX executable asc_port_hybrid_test
+[29/45] Linking CXX executable asc_port_index_test
+[30/45] Linking CXX executable asc_port_new_structural_test
+[31/45] Linking CXX executable asc_port_planner_test
+[32/45] Linking CXX executable asc_port_structural_test
+[33/45] Linking CXX executable asc_port_test
+[34/45] Linking CXX executable asc_port_v10_test
+[35/45] Linking CXX executable asc_port_v11_test
+[36/45] Linking CXX executable asc_port_v12_test
+[37/45] Linking CXX executable asc_port_v13_test
+[38/45] Linking CXX executable asc_port_v14_test
+[39/45] Linking CXX executable asc_port_v6_holdout
+[40/45] Linking CXX executable asc_port_v6_test
+[41/45] Linking CXX executable asc_port_v7_test
+[42/45] Linking CXX executable asc_port_v8_test
+[43/45] Building CXX object CMakeFiles/asc_port_v9_test.dir/tests/ported/v9-test.cpp.o
+[44/45] Linking CXX executable asc_port_v9_test
+Internal ctest changing into directory: /tmp/asc-cmake-clang
+Test project /tmp/asc-cmake-clang
+      Start  1: asc_contract
+      Start  2: asc_fault_injection
+ 1/22 Test  #2: asc_fault_injection ..............   Passed    0.01 sec
+      Start  3: asc_original_contract
+ 2/22 Test  #1: asc_contract .....................   Passed    0.18 sec
+      Start  4: asc_port_compiler_modes_test
+ 3/22 Test  #4: asc_port_compiler_modes_test .....   Passed    0.02 sec
+      Start  5: asc_port_decomposition_test
+ 4/22 Test  #3: asc_original_contract ............   Passed    1.02 sec
+      Start  6: asc_port_holdout_test
+ 5/22 Test  #5: asc_port_decomposition_test ......   Passed    1.07 sec
+      Start  7: asc_port_hybrid_test
+ 6/22 Test  #7: asc_port_hybrid_test .............   Passed    0.10 sec
+      Start  8: asc_port_index_test
+ 7/22 Test  #8: asc_port_index_test ..............   Passed    0.13 sec
+      Start  9: asc_port_new_structural_test
+ 8/22 Test  #6: asc_port_holdout_test ............   Passed    0.60 sec
+      Start 10: asc_port_planner_test
+ 9/22 Test  #9: asc_port_new_structural_test .....   Passed    0.32 sec
+      Start 11: asc_port_structural_test
+10/22 Test #10: asc_port_planner_test ............   Passed    0.77 sec
+      Start 12: asc_port_test
+11/22 Test #11: asc_port_structural_test .........   Passed    1.69 sec
+      Start 13: asc_port_v10_test
+12/22 Test #13: asc_port_v10_test ................   Passed    0.95 sec
+      Start 14: asc_port_v11_test
+13/22 Test #12: asc_port_test ....................   Passed    2.43 sec
+      Start 15: asc_port_v12_test
+14/22 Test #15: asc_port_v12_test ................   Passed    1.34 sec
+      Start 16: asc_port_v13_test
+15/22 Test #14: asc_port_v11_test ................   Passed    1.83 sec
+      Start 17: asc_port_v14_test
+16/22 Test #16: asc_port_v13_test ................   Passed    0.46 sec
+      Start 18: asc_port_v6_holdout
+17/22 Test #18: asc_port_v6_holdout ..............   Passed    0.23 sec
+      Start 19: asc_port_v6_test
+18/22 Test #17: asc_port_v14_test ................   Passed    0.71 sec
+      Start 20: asc_port_v7_test
+19/22 Test #20: asc_port_v7_test .................   Passed    0.22 sec
+      Start 21: asc_port_v8_test
+20/22 Test #21: asc_port_v8_test .................   Passed    0.08 sec
+      Start 22: asc_port_v9_test
+21/22 Test #22: asc_port_v9_test .................   Passed    0.25 sec
+22/22 Test #19: asc_port_v6_test .................   Passed    1.24 sec
+
+100% tests passed, 0 tests failed out of 22
+
+Total Test time (real) =   8.11 sec
+EXIT=0

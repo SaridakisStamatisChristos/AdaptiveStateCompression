@@ -1,0 +1,6 @@
+SOURCE history/ASC-v12.0/asc_v120/inherited-compiler-modes-test.cpp
+SHA256 b3a67d8603cab1ef8b2a9a1ed20b5cec54789b3cb2796fb13c44e36190f1a34c
+COMMAND ['g++', '-std=c++20', '-O2', '-pthread', '-I', '/mnt/data/ASC-consolidated-rc1', '-I', '/mnt/data/ASC-consolidated-rc1/history/ASC-v12.0/asc_v120', '/mnt/data/ASC-consolidated-rc1/history/ASC-v12.0/asc_v120/inherited-compiler-modes-test.cpp', '-o', '/tmp/tmpxoyrafwv/test']
+RUN ['/tmp/tmpxoyrafwv/test']
+compiler_mode_checks=1800 resource=599 mismatches=0
+RESULT PASS 0

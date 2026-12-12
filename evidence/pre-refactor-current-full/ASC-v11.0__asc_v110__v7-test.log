@@ -1,0 +1,8 @@
+SOURCE history/ASC-v11.0/asc_v110/v7-test.cpp
+SHA256 d2441c2f2baebaa884543c3ec0a9183a617bbc16997bd38c3412c5923f7288fe
+COMMAND ['g++', '-std=c++20', '-O2', '-pthread', '-I', '/mnt/data/ASC-consolidated-rc1', '-I', '/mnt/data/ASC-consolidated-rc1/history/ASC-v11.0/asc_v110', '/tmp/tmpwf682yle/v7-test.cpp', '-o', '/tmp/tmpwf682yle/test']
+RUN ['/tmp/tmpwf682yle/test']
+discovery 0 plans=2 transforms=1 rejections=0
+discovery 1 plans=1 transforms=0 rejections=1
+plan_checks=27758 active=2586 multi=642 rejects=3377 execution_decisions=4596 dag_checks=16000 dag_decisions=9663 dag_cuts=23266 dag_hits=536 public=11303 structured_certificates=152 mismatches=0
+RESULT PASS 0

@@ -1,0 +1,3 @@
+chain_splits=12000
+tree_checks=1180 tree_builds=59 tree_composed=76 tree_fallback=0
+membership_cardinality=54131 builds=400 splits=13764 witnesses=100 restores=40 resource=1 mismatches=0

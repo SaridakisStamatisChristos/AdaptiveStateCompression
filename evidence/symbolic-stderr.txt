@@ -1,0 +1,2 @@
+canonical_equivalence_checks=1542 mismatches=0
+fixed_object_bytes DecisionIndex=752 AdaptiveSet=1480 KnowledgeStore=936 ManagedKnowledgeStore=5152

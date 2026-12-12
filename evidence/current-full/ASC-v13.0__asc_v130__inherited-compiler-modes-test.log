@@ -1,0 +1,7 @@
+CURRENT_HEADER_SHA256 b724e48914d2939d5597a7e1e7da87b306912118622d9512b44399ec72a3bf11
+SOURCE history/ASC-v13.0/asc_v130/inherited-compiler-modes-test.cpp
+SHA256 e9cf4e688923ae018baf441a5106a0fafde35200640f0949469db5687f42694e
+COMMAND ['g++', '-std=c++20', '-O2', '-pthread', '-I', '/mnt/data/ASC-consolidated-rc1', '-I', '/mnt/data/ASC-consolidated-rc1/history/ASC-v13.0/asc_v130', '/tmp/tmpk_erlzwr/inherited-compiler-modes-test.cpp', '-o', '/tmp/tmpk_erlzwr/test']
+RUN ['/tmp/tmpk_erlzwr/test']
+compiler_mode_checks=1800 resource=599 mismatches=0
+RESULT PASS 0

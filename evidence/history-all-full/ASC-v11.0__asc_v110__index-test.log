@@ -1,0 +1,6 @@
+SOURCE history/ASC-v11.0/asc_v110/index-test.cpp
+SHA256 d4738108ccff4f887859efbbd9492172a39d2d7da6e6902cb55c23218df8af7a
+COMMAND ['g++', '-std=c++20', '-O2', '-pthread', '-I', '/mnt/data/ASC-consolidated-rc1', '-I', '/mnt/data/ASC-consolidated-rc1/history/ASC-v11.0/asc_v110', '/mnt/data/ASC-consolidated-rc1/history/ASC-v11.0/asc_v110/index-test.cpp', '-o', '/tmp/tmps206h3ip/test']
+RUN ['/tmp/tmps206h3ip/test']
+index_builds=1500 index_checks=49508 index_resources=0 max_dimensions=16 max_dimension_span=65535 multi_goals=3 mismatches=0
+RESULT PASS 0

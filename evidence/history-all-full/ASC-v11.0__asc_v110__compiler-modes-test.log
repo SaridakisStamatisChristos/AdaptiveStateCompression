@@ -1,0 +1,6 @@
+SOURCE history/ASC-v11.0/asc_v110/compiler-modes-test.cpp
+SHA256 a0fcba09ff253fda2ffff4df92f63e289d3a7dec545de9022589559b1a7fd413
+COMMAND ['g++', '-std=c++20', '-O2', '-pthread', '-I', '/mnt/data/ASC-consolidated-rc1', '-I', '/mnt/data/ASC-consolidated-rc1/history/ASC-v11.0/asc_v110', '/mnt/data/ASC-consolidated-rc1/history/ASC-v11.0/asc_v110/compiler-modes-test.cpp', '-o', '/tmp/tmpqqvkpnqp/test']
+RUN ['/tmp/tmpqqvkpnqp/test']
+compiler_mode_checks=1800 resource=599 mismatches=0
+RESULT PASS 0

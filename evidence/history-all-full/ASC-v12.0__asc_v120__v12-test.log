@@ -1,0 +1,7 @@
+SOURCE history/ASC-v12.0/asc_v120/v12-test.cpp
+SHA256 949434c71b9cedd705f453f81274aeaa41986d9de076554232256f89877d1f26
+COMMAND ['g++', '-std=c++20', '-O2', '-pthread', '-I', '/mnt/data/ASC-consolidated-rc1', '-I', '/mnt/data/ASC-consolidated-rc1/history/ASC-v12.0/asc_v120', '/mnt/data/ASC-consolidated-rc1/history/ASC-v12.0/asc_v120/v12-test.cpp', '-o', '/tmp/tmpfnp2cog8/test']
+RUN ['/tmp/tmpfnp2cog8/test']
+extension_hits=2000 successful_plans=1200
+checks=1218739 compositions=2395 restores=344 resource=5 rollback_checks=242 cache_hits=3293 intern_hits=478762 discarded_nodes=69656
+RESULT PASS 0

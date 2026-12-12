@@ -1,0 +1,8 @@
+SOURCE history/ASC-v13.0/asc_v130/v13-test.cpp
+SHA256 a4361e809c4aa0aab9be6164250e91ecce4bbfe5dd4fd0e2610c6bd24f885d5a
+COMMAND ['g++', '-std=c++20', '-O2', '-pthread', '-I', '/mnt/data/ASC-consolidated-rc1', '-I', '/mnt/data/ASC-consolidated-rc1/history/ASC-v13.0/asc_v130', '/mnt/data/ASC-consolidated-rc1/history/ASC-v13.0/asc_v130/v13-test.cpp', '-o', '/tmp/tmpqgu54mqw/test']
+RUN ['/tmp/tmpqgu54mqw/test', 'quick']
+paired_original_nodes=813 paired_reordered_nodes=93
+order_checks=68714 order_trials=1856 order_accepted=552
+checks=157012 builds=360 resource=0 collections=61 reclaimed_nodes=18504 pressure_retries=7 checkpoint_restores=40 malformed_rejected=240 mismatches=0
+RESULT PASS 0

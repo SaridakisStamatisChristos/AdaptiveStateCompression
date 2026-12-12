@@ -1,0 +1,1 @@
+quarter_checks=2400 limited=1430 quarter_pops=26828 residue_join_checks=1200 join_decisions=841 wide_reference=1 mismatches=0

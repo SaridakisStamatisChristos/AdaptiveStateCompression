@@ -1,0 +1,6 @@
+SOURCE history/ASC-v10.0/asc_v100/v8-test.cpp
+SHA256 ccb389c4d63ffaddd2edcda1df6634c2aee8fcc85371479010b093f4667cc57e
+COMMAND ['g++', '-std=c++20', '-O2', '-pthread', '-I', '/mnt/data/ASC-consolidated-rc1', '-I', '/mnt/data/ASC-consolidated-rc1/history/ASC-v10.0/asc_v100', '/mnt/data/ASC-consolidated-rc1/history/ASC-v10.0/asc_v100/v8-test.cpp', '-o', '/tmp/tmpa5d79otx/test']
+RUN ['/tmp/tmpa5d79otx/test']
+checks=116690 builds=4413 resource_builds=2787 retained_intervals=30326 multifactor_builds=1399 coordinate_selections=1 mismatches=0
+RESULT PASS 0

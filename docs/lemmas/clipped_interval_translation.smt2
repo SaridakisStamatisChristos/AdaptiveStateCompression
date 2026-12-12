@@ -1,0 +1,6 @@
+(set-logic QF_BV)
+(declare-const lo (_ BitVec 64))(declare-const hi (_ BitVec 64))(declare-const x (_ BitVec 64))(declare-const bound (_ BitVec 64))
+(assert (and (bvule lo hi) (bvule hi bound) (bvule x bound) (bvule lo (bvsub bound x))))
+(define-fun h () (_ BitVec 64) (ite (bvule hi (bvsub bound x)) hi (bvsub bound x)))
+(assert (or (bvugt (bvadd lo x) (bvadd h x)) (bvugt (bvadd h x) bound)))
+(check-sat)

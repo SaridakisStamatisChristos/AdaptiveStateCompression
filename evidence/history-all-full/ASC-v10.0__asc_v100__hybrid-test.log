@@ -1,0 +1,6 @@
+SOURCE history/ASC-v10.0/asc_v100/hybrid-test.cpp
+SHA256 ea52c50feaf18c50fb6fa2a07ff1ddd09605eb1aa58fab32edb57dfc850123cb
+COMMAND ['g++', '-std=c++20', '-O2', '-pthread', '-I', '/mnt/data/ASC-consolidated-rc1', '-I', '/mnt/data/ASC-consolidated-rc1/history/ASC-v10.0/asc_v100', '/mnt/data/ASC-consolidated-rc1/history/ASC-v10.0/asc_v100/hybrid-test.cpp', '-o', '/tmp/tmpej_7xc86/test']
+RUN ['/tmp/tmpej_7xc86/test']
+checks=120395 builds=1403 resource_builds=1997 symbolic_factors=400 hybrid_selections=400 mismatches=0
+RESULT PASS 0

@@ -1,0 +1,1 @@
+checks=116690 builds=4413 resource_builds=2787 retained_intervals=30326 multifactor_builds=1399 coordinate_selections=1 mismatches=0

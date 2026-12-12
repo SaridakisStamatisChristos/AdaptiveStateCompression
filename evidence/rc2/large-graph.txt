@@ -1,0 +1,1 @@
+nonterminal_nodes=376572 membership_checks=20000 split_checks=50 peak_heap=8713192 mismatches=0

@@ -1,0 +1,7 @@
+CURRENT_HEADER_SHA256 b724e48914d2939d5597a7e1e7da87b306912118622d9512b44399ec72a3bf11
+SOURCE history/ASC-v11.0/asc_v110/v6-test.cpp
+SHA256 b368477e4bc0d9df8e589ff47a4f7d70e578088bbc913c084787b1439ba1c0d7
+COMMAND ['g++', '-std=c++20', '-O2', '-pthread', '-I', '/mnt/data/ASC-consolidated-rc1', '-I', '/mnt/data/ASC-consolidated-rc1/history/ASC-v11.0/asc_v110', '/tmp/tmpe21_pfvf/v6-test.cpp', '-o', '/tmp/tmpe21_pfvf/test']
+RUN ['/tmp/tmpe21_pfvf/test']
+group_checks=20500 group_decisions=16160 memo_hits=444 band_hits=224 wide_residue_checks=45000 wide_residue_decisions=21111 ntt_checks=4800 ntt_merges=1417 ntt_limits=2601 hierarchy_checks=15095 active=3273 hierarchy_decisions=4453 multi=60 public_checks=600 mismatches=0
+RESULT PASS 0

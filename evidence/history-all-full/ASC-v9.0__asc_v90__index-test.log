@@ -1,0 +1,6 @@
+SOURCE history/ASC-v9.0/asc_v90/index-test.cpp
+SHA256 bfad90b0bd7286b8c9c302924c053d7b0ec1359436088e5bbc807bb32635a4c6
+COMMAND ['g++', '-std=c++20', '-O2', '-pthread', '-I', '/mnt/data/ASC-consolidated-rc1', '-I', '/mnt/data/ASC-consolidated-rc1/history/ASC-v9.0/asc_v90', '/mnt/data/ASC-consolidated-rc1/history/ASC-v9.0/asc_v90/index-test.cpp', '-o', '/tmp/tmpi5epmyde/test']
+RUN ['/tmp/tmpi5epmyde/test']
+index_builds=1500 index_checks=49508 index_resources=0 max_dimensions=16 max_dimension_span=65535 multi_goals=3 mismatches=0
+RESULT PASS 0

@@ -1,0 +1,9 @@
+CURRENT_HEADER_SHA256 b724e48914d2939d5597a7e1e7da87b306912118622d9512b44399ec72a3bf11
+SOURCE history/ASC-v14.0/asc_v140/v13-test.cpp
+SHA256 be1ce1847e7eda53ef564a92b9ab6d5003faa209690ada414092bbbe05aee21e
+COMMAND ['g++', '-std=c++20', '-O2', '-pthread', '-I', '/mnt/data/ASC-consolidated-rc1', '-I', '/mnt/data/ASC-consolidated-rc1/history/ASC-v14.0/asc_v140', '/tmp/tmpi_l1xjy2/v13-test.cpp', '-o', '/tmp/tmpi_l1xjy2/test']
+RUN ['/tmp/tmpi_l1xjy2/test']
+paired_original_nodes=813 paired_reordered_nodes=93
+order_checks=84906 order_trials=9856 order_accepted=3124
+checks=1276371 builds=5400 resource=0 collections=667 reclaimed_nodes=231059 pressure_retries=7 checkpoint_restores=240 malformed_rejected=1440 mismatches=0
+RESULT PASS 0

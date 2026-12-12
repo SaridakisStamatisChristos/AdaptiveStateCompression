@@ -1,0 +1,7 @@
+CURRENT_HEADER_SHA256 b724e48914d2939d5597a7e1e7da87b306912118622d9512b44399ec72a3bf11
+SOURCE history/ASC-v11.0/asc_v110/new-structural-test.cpp
+SHA256 43641f040a6a4aa200319caf54663e9e4f8da8183921559e90c6de08dbe7c03e
+COMMAND ['g++', '-std=c++20', '-O2', '-pthread', '-I', '/mnt/data/ASC-consolidated-rc1', '-I', '/mnt/data/ASC-consolidated-rc1/history/ASC-v11.0/asc_v110', '/tmp/tmp4_hphcet/new-structural-test.cpp', '-o', '/tmp/tmp4_hphcet/test']
+RUN ['/tmp/tmp4_hphcet/test']
+checks=192002 affine_compressions=5693 modular_forced=4407 modular_rejections=3927 cardinality_certificates=10804 extended_counts=12000 recursive_passes=13976 mismatches=0
+RESULT PASS 0

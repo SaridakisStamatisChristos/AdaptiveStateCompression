@@ -1,0 +1,14 @@
+asc-v2.0(1).hpp: OK
+ASC-v10.0-research-package.zip: OK
+ASC-v11.0-research-package.zip: OK
+ASC-v12.0-research-package.zip: OK
+ASC-v13.0-research-package.zip: OK
+ASC-v2.1-research-package.zip: OK
+ASC-v3.0-research-package.zip: OK
+ASC-v3.1-research-package.zip: OK
+ASC-v4.0-research-package.zip: OK
+ASC-v5.0-research-package.zip: OK
+ASC-v6.0-research-package.zip: OK
+ASC-v7.0-research-package.zip: OK
+ASC-v8.0-research-package.zip: OK
+ASC-v9.0-research-package.zip: OK

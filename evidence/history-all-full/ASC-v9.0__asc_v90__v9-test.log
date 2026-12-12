@@ -1,0 +1,6 @@
+SOURCE history/ASC-v9.0/asc_v90/v9-test.cpp
+SHA256 afd543a45c31399c98f5f3f877883f433036f1f03fd94f0eb5134a08347f4a9b
+COMMAND ['g++', '-std=c++20', '-O2', '-pthread', '-I', '/mnt/data/ASC-consolidated-rc1', '-I', '/mnt/data/ASC-consolidated-rc1/history/ASC-v9.0/asc_v90', '/mnt/data/ASC-consolidated-rc1/history/ASC-v9.0/asc_v90/v9-test.cpp', '-o', '/tmp/tmpvm4uytkn/test']
+RUN ['/tmp/tmpvm4uytkn/test']
+checks=113036 builds=2099 resource_builds=3301 snapshots=225 diagram_selections=5 max_peak=589824 mismatches=0
+RESULT PASS 0

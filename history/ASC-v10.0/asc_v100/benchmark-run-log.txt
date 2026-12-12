@@ -1,0 +1,9 @@
+START benchmark
+DONE benchmark
+START symbolic-benchmark
+DONE symbolic-benchmark
+START hybrid-benchmark
+DONE hybrid-benchmark
+START restore-benchmark
+DONE restore-benchmark
+BENCH_PASS

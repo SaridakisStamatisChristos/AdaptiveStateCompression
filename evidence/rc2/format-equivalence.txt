@@ -1,0 +1,9 @@
+Compiler token stream comparison (Clang 17, project-header tokens only):
+Native pre-reflow and post-reflow: 58,367 tokens, identical.
+SHA-256: 2b90977b713b5cd174457d95ac4fb9f8bfe92623e8620aa866c22a994a1635c0
+Portable (-U__SIZEOF_INT128__) pre/post streams: identical.
+SHA-256: f2cd4a11b8c5a5065903f2f2bac6dea54a50cf8fc2d8b0ef21bc5a9d94081348
+Frozen RC1 maximum line length: 387; RC2 maximum line length: 100.
+Frozen RC1 warnings under GCC -Wall -Wextra -Wconversion -Wmisleading-indentation: 82.
+RC2 native and portable scans with -Werror: zero warnings/errors.
+clang-format not installed; pip/download attempts failed. A local whitespace-only reflow was executed instead; .clang-format provided for future canonical formatting.

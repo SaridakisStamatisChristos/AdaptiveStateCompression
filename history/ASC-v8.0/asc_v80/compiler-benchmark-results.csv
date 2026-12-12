@@ -1,0 +1,4 @@
+case,n,queries,cap,v7_us,v8_build_query_us,v8_query_us,build_ratio,query_ratio,v7_resource,v8_resource,v7_peak,v8_peak,v8_retained,factors,strategy
+six_independent_scales,48,64,67108864,494.499,2.474,0.911,199.878,542.809,0,0,384,768,96,6,1
+all_uint64_binary,64,256,67108864,111.236,1.783,0.27,62.387,411.985,0,0,512,1024,0,64,1
+ordinary_dense,256,256,67108864,1003.29,4.236,0.28,236.849,3583.18,0,0,2048,4096,0,1,1

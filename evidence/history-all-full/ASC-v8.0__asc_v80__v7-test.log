@@ -1,0 +1,8 @@
+SOURCE history/ASC-v8.0/asc_v80/v7-test.cpp
+SHA256 7a51cfcd9ad79409c0b0e4261f9fcefca848fbbc2ec57e097ec10607337691dd
+COMMAND ['g++', '-std=c++20', '-O2', '-pthread', '-I', '/mnt/data/ASC-consolidated-rc1', '-I', '/mnt/data/ASC-consolidated-rc1/history/ASC-v8.0/asc_v80', '/mnt/data/ASC-consolidated-rc1/history/ASC-v8.0/asc_v80/v7-test.cpp', '-o', '/tmp/tmp2g4sqb5h/test']
+RUN ['/tmp/tmp2g4sqb5h/test']
+discovery 0 plans=2 transforms=1 rejections=0
+discovery 1 plans=1 transforms=0 rejections=1
+plan_checks=27758 active=2586 multi=642 rejects=3377 execution_decisions=4596 dag_checks=16000 dag_decisions=9663 dag_cuts=23266 dag_hits=536 public=11303 structured_certificates=152 mismatches=0
+RESULT PASS 0

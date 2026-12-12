@@ -1,0 +1,7 @@
+Z3 4.13.3.0
+carry_inverse unsat
+carry_split unsat
+unsigned_add_guard unsat
+portable_modular_add unsat
+shannon_exchange unsat
+clipped_interval_translation unsat

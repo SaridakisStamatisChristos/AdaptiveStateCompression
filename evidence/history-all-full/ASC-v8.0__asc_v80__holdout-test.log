@@ -1,0 +1,6 @@
+SOURCE history/ASC-v8.0/asc_v80/holdout-test.cpp
+SHA256 1e0f86ec465783382c673b4a315d17e181c77875b7cc17a0b0559e49d22cc75f
+COMMAND ['g++', '-std=c++20', '-O2', '-pthread', '-I', '/mnt/data/ASC-consolidated-rc1', '-I', '/mnt/data/ASC-consolidated-rc1/history/ASC-v8.0/asc_v80', '/mnt/data/ASC-consolidated-rc1/history/ASC-v8.0/asc_v80/holdout-test.cpp', '-o', '/tmp/tmpq0t56pom/test']
+RUN ['/tmp/tmpq0t56pom/test']
+holdout_checks=1800 yes=1041 no=663 resource=96 zero_heap_decisions=525 digit_plans=1110 transforms=644 multi_decisions=66 digit_rejections=196 mismatches=0
+RESULT PASS 0

@@ -1,0 +1,1484 @@
+#pragma once
+#include <numeric>
+#include <array>
+#include <bit>
+#include <algorithm>
+#include <new>
+#include <utility>
+#include <type_traits>
+#include <cstdint>
+#include <cstddef>
+#include <memory>
+#include <span>
+#include <stdexcept>
+#include <chrono>
+#include <string_view>
+#include <limits>
+namespace asc {
+// ASC v8.0: exact, budgeted adaptive subset sum. C++20.
+using U=std::uint64_t;
+using Input=std::span<const U>;
+using Mode=std::string_view;
+struct Limit {};
+struct Stats {
+    U live=0, peak=0, steps=0, switches=0, controller=0, conversion=0;
+    U pre=0, absorbed=0, offsets=0, span=0, reduced=0, retries=0;
+    U count_certificates=0, congruence_peels=0, congruence_rejections=0, radix_compressions=0, radix_rejections=0, duplicate_items=0, forced_items=0, residue_rejections=0, sorted_mitm=0;
+    U affine_compressions=0, affine_rejections=0, modular_forced=0, modular_rejections=0, cardinality_certificates=0, recursive_passes=0, bounded_nodes=0, bounded_certificates=0;
+    U quarter_calls=0, quarter_pops=0, join_certificates=0, join_steps=0;
+    U digit_plans=0, digit_transforms=0, digit_certificates=0, digit_steps=0, digit_rejections=0, residue_bound_certificates=0, residue_bound_steps=0, gcd_choice_forced=0, gcd_choice_rejections=0;
+    U group_calls=0, group_nodes=0, group_memo_hits=0, group_band_hits=0, group_certificates=0, wide_residue_steps=0, wide_residue_certificates=0, portfolio_attempts=0, ntt_calls=0, ntt_merges=0, ntt_work=0;
+    U hierarchy_plans=0,hierarchy_transforms=0,hierarchy_certificates=0,hierarchy_rejections=0,hierarchy_steps=0;
+    U coordinate_plans=0,coordinate_transforms=0,coordinate_certificates=0,coordinate_rejections=0,coordinate_steps=0;
+    U compiled_calls=0,compiled_certificates=0,compiled_factors=0;
+    U dag_calls=0,dag_nodes=0,dag_hits=0,dag_cuts=0,dag_certificates=0;
+    U fast_paths=0, speculative_steps=0, mitm_calls=0, block_steps=0, growths=0, backend_retries=0;
+};
+struct Budget {
+    U cap;
+    Stats& s;
+    bool fits(U n,U stride) const {
+        return s.live<=cap && n<=(cap-s.live)/stride && n<=std::numeric_limits<std::ptrdiff_t>::max()/stride;
+    }
+};
+template<class T> struct Array {
+    Budget& b;
+    std::unique_ptr<T[]> p;
+    U capacity=0;
+    explicit Array(Budget& budget):b(budget){}
+    void clear(){
+        p.reset(); b.s.live-=capacity*sizeof(T); capacity=0;
+    }
+    ~Array(){clear();}
+    void reserve(U n){
+        if(capacity>=n) return;
+        clear(); // discardable scratch only
+        if(!b.fits(n,sizeof(T))) throw Limit{};
+        p.reset(new T[n]);
+        capacity=n; b.s.live+=n*sizeof(T);
+        b.s.peak=std::max(b.s.peak,b.s.live);
+    }
+    T& operator[](U i){return p[i];}
+    void swap(Array& q){p.swap(q.p);std::swap(capacity,q.capacity);}
+};
+struct Bits {
+    Array<U> d;
+    U t,hi=0;
+    bool growing=false;
+    Bits(Budget& b,U target,bool grow=false):d(b),t(target),growing(grow){}
+    void init(){
+        d.reserve(growing?1:t/64+1);
+        std::fill_n(d.p.get(),d.capacity,0);
+        d[0]=1;
+    }
+    void grow_to(U words){
+        if(words<=d.capacity)return;
+        U want=std::min(t/64+1,std::max(words,2*d.capacity));
+        if(!d.b.fits(want,sizeof(U)))want=words;
+        Array<U> next(d.b); next.reserve(want);
+        std::copy_n(d.p.get(),d.capacity,next.p.get());
+        std::fill(next.p.get()+d.capacity,next.p.get()+want,0);
+        d.swap(next); ++d.b.s.growths;
+    }
+    bool step(U x){
+        U newhi=hi+std::min(x,t-hi);
+        if(growing)grow_to(newhi/64+1);
+        U q=x/64,r=x%64,last=std::min(hi,t-x)/64;
+        for(U j=last+1;j--;){
+            U v=d[j];
+            if(r && j+q+1<d.capacity) d[j+q+1]|=v>>(64-r);
+            d[j+q]|=v<<r;
+        }
+        hi=newhi;
+        if(hi<t)return false;
+        d[t/64]&=~U(0)>>(63-t%64);
+        return (d[t/64]>>(t%64))&1;
+    }
+};
+struct Run{U lo,hi;};
+inline U left(U a){return a;}
+inline U right(U a){return a;}
+inline U left(Run a){return a.lo;}
+inline U right(Run a){return a.hi;}
+template<class T> struct List {
+    Array<T> a,tmp;
+    U n=1,t;
+    List(Budget& b,U target):a(b),tmp(b),t(target){
+        a.reserve(1); a[0]=T{};
+    }
+    // If a merge cannot allocate, decide directly when this hit is
+    // sufficient or when all subsequent items are identities.
+    bool finish(Input tail) {
+        U key=t-tail.front();
+        auto end=a.p.get()+n;
+        auto it=std::lower_bound(a.p.get(),end,key,
+            [](T v,U k){return right(v)<k;});
+        if(it!=end && left(*it)<=key) return true;
+        for(U x:tail.subspan(1)) if(x && x<=t) throw Limit{};
+        return false;
+    }
+    bool advance(U x,Input tail){
+        try {return step(x);}
+        catch(Limit&){return finish(tail);}
+        catch(std::bad_alloc&){return finish(tail);}
+    }
+    bool step(U x){
+        if constexpr(std::is_same_v<T,Run>){
+            if(n==1 && x<=a[0].hi+1){
+                if(x>=t-a[0].hi) return true;
+                a[0].hi+=x; return false;
+            }
+        }
+        tmp.reserve(2*n);
+        U i=0,j=0,m=0;
+        while(i<n || (j<n && left(a[j])<=t-x)){
+            bool shift=i==n || (j<n && left(a[j])<=t-x && left(a[j])+x<left(a[i]));
+            T v=shift?a[j++]:a[i++];
+            U l=left(v),h=right(v);
+            if(shift){l+=x;h=std::min(h,t-x)+x;}
+            if(h==t) return true;
+            if constexpr(std::is_same_v<T,U>){
+                if(!m || tmp[m-1]!=l) tmp[m++]=l;
+            }
+            else {
+                if(m && l<=tmp[m-1].hi+1) tmp[m-1].hi=std::max(tmp[m-1].hi,h);
+                else tmp[m++]={l,h};
+            }
+        }
+        a.swap(tmp); n=m;
+        return false;
+    }
+};
+// Word-sparse representation: each block stores exactly 64 reachable states.
+// Three monotone streams (original, shifted low, shifted high) are OR-merged.
+struct Block { U index=0, mask=0; };
+struct Blocks {
+    Array<Block> a,tmp;
+    U n=1,t;
+    Blocks(Budget& b,U target):a(b),tmp(b),t(target){a.reserve(1);a[0]={0,1};}
+    bool contains(U x){
+        auto end=a.p.get()+n;
+        auto it=std::lower_bound(a.p.get(),end,x/64,[](Block v,U k){return v.index<k;});
+        return it!=end && it->index==x/64 && ((it->mask>>(x%64))&1);
+    }
+    bool step(U x){
+        if(contains(t-x))return true;
+        U maxword=t/64,q=x/64,r=x%64;
+        tmp.reserve(std::min(maxword+1,n*(r?3:2)));
+        U i=0,j=0,k=r?0:n,m=0;
+        constexpr U end=~U(0);
+        for(;;){
+            U u=i<n?a[i].index:end;
+            U v=j<n?a[j].index+q:end;
+            U w=k<n?a[k].index+q+1:end;
+            U id=std::min({u,v,w});
+            if(id>maxword)break;
+            U mask=0;
+            if(u==id)mask|=a[i++].mask;
+            if(v==id)mask|=a[j++].mask<<r;
+            if(w==id)mask|=a[k++].mask>>(64-r);
+            if(id==maxword)mask&=~U(0)>>(63-t%64);
+            if(mask)tmp[m++]={id,mask};
+        }
+        a.swap(tmp);n=m; ++a.b.s.block_steps;return false;
+    }
+};
+// Meet-in-the-middle: one half stored, other half streamed. All sums are
+// clipped before addition, so no unsigned wraparound. n <= 42 by contract.
+inline bool mitm(Input in,U t,Budget& b){
+    std::array<U,42> a{}; U n=0;
+    for(U x:in)if(x && x<=t){if(x==t)return true;if(n==a.size())throw Limit{};a[n++]=x;}
+    U k=n/2, count=1;
+    Array<U> sums(b); sums.reserve(U(1)<<k); sums[0]=0;
+    ++b.s.mitm_calls;
+    for(U i=0;i<k;++i){U old=count;for(U j=0;j<old;++j)if(a[i]<=t-sums[j])sums[count++]=sums[j]+a[i];}
+    std::sort(sums.p.get(),sums.p.get()+count);
+    auto visit=[&](auto&& self,U i,U rem)->bool{
+        if(!rem)return true;
+        if(i==n)return std::binary_search(sums.p.get(),sums.p.get()+count,rem);
+        return (a[i]<=rem && self(self,i+1,rem-a[i])) || self(self,i+1,rem);
+    };
+    return visit(visit,k,t);
+}
+// Sorted half-sums by linear merges, deduplicated and clipped. The
+// two sorted halves can be joined in linear time rather than binary searching.
+inline bool mitm_sorted(Input in,U t,Budget& b){
+    std::array<U,42> a{}; U n=0;
+    for(U x:in)if(x && x<=t){if(x==t)return true;if(n==a.size())throw Limit{};a[n++]=x;}
+    U k=n/2, l=n-k, leftcap=U(1)<<k,rightcap=U(1)<<l;
+    if(n<12 || !b.fits(leftcap+2*rightcap,8))return mitm(in,t,b);
+    Array<U> left(b),right(b),scratch(b);
+    left.reserve(leftcap);right.reserve(rightcap);scratch.reserve(rightcap);
+    auto generate=[&](Array<U>& out,U from,U to){
+        U count=1;out[0]=0;
+        for(U i=from;i<to;++i){
+            U x=a[i],j=0,k0=0,m=0;
+            while(j<count || (k0<count && out[k0]<=t-x)){
+                bool shifted=j==count || (k0<count && out[k0]<=t-x && out[k0]+x<out[j]);
+                U v=shifted?out[k0++]+x:out[j++];
+                if(!m || scratch[m-1]!=v)scratch[m++]=v;
+            }
+            // Scratch and output may have unequal capacities: copy only when
+            // swapping would leave scratch too small for the other half.
+            std::copy_n(scratch.p.get(),m,out.p.get());count=m;
+        }
+        return count;
+    };
+    ++b.s.mitm_calls;++b.s.sorted_mitm;
+    U nl=generate(left,0,k),nr=generate(right,k,n),i=0,j=nr;
+    while(i<nl && j){U need=t-left[i],v=right[j-1];if(v==need)return true;if(v>need)--j;else ++i;}
+    return false;
+}
+// Four-list MITM: monotone Cartesian-product rows merged lazily.
+inline bool quarter_mitm(Input in,U t,Budget& b,U limit=4000000){
+    if(!t)return true;
+    std::array<U,48> a{};U n=0;
+    for(U x:in)if(x && x<=t){if(x==t)return true;if(n==a.size())throw Limit{};a[n++]=x;}
+    std::array<U,5> cut{0,n/4,n/2,3*n/4,n};
+    Array<U> A(b),B(b),C(b),D(b);
+    auto generate=[&](Array<U>& out,U from,U to){
+        out.reserve(U(1)<<(to-from));U count=1;out[0]=0;
+        for(U i=from;i<to;++i){U old=count;for(U j=0;j<old;++j)if(a[i]<=t-out[j])out[count++]=out[j]+a[i];}
+        std::sort(out.p.get(),out.p.get()+count);
+        return U(std::unique(out.p.get(),out.p.get()+count)-out.p.get());
+    };
+    U na=generate(A,cut[0],cut[1]),nb=generate(B,cut[1],cut[2]);
+    U nc=generate(C,cut[2],cut[3]),nd=generate(D,cut[3],cut[4]);
+    struct Node{U sum;std::uint32_t row,col;};
+    Array<Node> low(b),high(b);low.reserve(na);high.reserve(nc);
+    auto mincmp=[](const Node& x,const Node& y){return x.sum>y.sum;};
+    auto maxcmp=[](const Node& x,const Node& y){return x.sum<y.sum;};
+    U nl=0,nh=0;
+    for(U i=0;i<na;++i)low[nl++]={A[i]+B[0],static_cast<std::uint32_t>(i),0};
+    for(U i=0;i<nc;++i){U j=U(std::upper_bound(D.p.get(),D.p.get()+nd,t-C[i])-D.p.get());if(j)high[nh++]={C[i]+D[j-1],static_cast<std::uint32_t>(i),static_cast<std::uint32_t>(j-1)};}
+    std::make_heap(low.p.get(),low.p.get()+nl,mincmp);
+    std::make_heap(high.p.get(),high.p.get()+nh,maxcmp);
+    // The replacement root only moves down, so a single sift is enough.
+    auto replace_root=[](Array<Node>& h,U& size,Node v,bool keep,auto cmp){
+        if(!keep){--size;if(!size)return;v=h[size];}
+        U i=0;
+        while(2*i+1<size){U j=2*i+1;if(j+1<size && cmp(h[j],h[j+1]))++j;
+            if(!cmp(v,h[j]))break;
+            h[i]=h[j];i=j;
+        }
+        h[i]=v;
+    };
+    ++b.s.quarter_calls;
+    while(nl && nh){
+        U x=low[0].sum,y=high[0].sum;if(x==t-y)return true;
+        if(!limit)throw Limit{};
+        --limit;++b.s.quarter_pops;
+        if(x<t-y){
+            Node v=low[0];bool keep=++v.col<nb && B[v.col]<=t-A[v.row];
+            if(keep)v.sum=A[v.row]+B[v.col];
+            replace_root(low,nl,v,keep,mincmp);
+        }else{
+            Node v=high[0];bool keep=v.col!=0;
+            if(keep){--v.col;v.sum=C[v.row]+D[v.col];}
+            replace_root(high,nh,v,keep,maxcmp);
+        }
+    }
+    return false;
+}
+
+struct Policy {
+    double credit=0;
+    bool vote=false;
+    bool select(Mode mode,List<Run>& s,Input rest,U pos,U force){
+        U r=s.n,t=s.t,w=t/64+1,h=s.a[r-1].hi;
+        auto& b=s.a.b;
+        // Exclude the reduction buffer from backend availability.
+        U cap=b.cap-b.s.live+(s.a.capacity+s.tmp.capacity)*sizeof(Run);
+        if(mode=="schedule") return pos==force;
+        if(w>std::numeric_limits<std::ptrdiff_t>::max()/sizeof(U)
+           || w>(cap-s.a.capacity*sizeof(Run))/sizeof(U)) return false;
+        // Keep the option to paint after the next buffer swap.
+        if(std::max(s.tmp.capacity,2*r)>(cap-8*w)/sizeof(Run)) return true;
+        if(2*r>(cap-s.a.capacity*sizeof(Run))/sizeof(Run)) return true;
+        if(mode=="threshold") return r>w/6;
+        if(mode=="local") return r>(1+std::min(h,t-rest.front())/64)/6 && r>w/48;
+        if(r==1 && rest.front()<=h+1){vote=false; credit=0; return false;}
+        double cost=2.0*w+3.0*r, gain=0;
+        for(U x:rest.first(std::min<std::size_t>(rest.size(),mode=="credit"?1:8))){
+            if(!x || x>t) continue;
+            gain+=6.0*r-(1+std::min(h,t-x)/64);
+            h+=std::min(x,t-h);
+        }
+        if(mode=="credit"){
+            credit=std::max(0.,credit+gain);
+            return credit>cost;
+        }
+        if(mode=="free") return gain>0;
+        bool v=gain>(mode=="nomargin"?1.:1.5)*cost;
+        bool go=v && (mode!="full" || vote);
+        vote=v;
+        return go;
+    }
+};
+inline void paint(Bits& bits,List<Run>& s){
+    s.tmp.clear();
+    bits.init();
+    bits.hi=s.a[s.n-1].hi;
+    for(U i=0;i<s.n;++i){
+        auto [l,h]=s.a[i];
+        U a=l/64,b=h/64,low=~U(0)<<(l%64),high=~U(0)>>(63-h%64);
+        if(a==b) bits.d[a]|=low&high;
+        else {
+            bits.d[a]|=low;
+            std::fill(bits.d.p.get()+a+1,bits.d.p.get()+b,~U(0));
+            bits.d[b]|=high;
+        }
+    }
+    s.a.clear();
+}
+using Clock=std::chrono::steady_clock;
+inline U elapsed(Clock::time_point start){
+    return std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now()-start).count();
+}
+// Threshold after each exact modular convolution. Boolean coefficients
+// imply each convolution coefficient <= min(lengths), below the prime.
+inline constexpr std::uint32_t ntt_prime=998244353;
+inline std::uint32_t ntt_pow(std::uint32_t a,U e){U r=1;while(e){if(e&1)r=r*a%ntt_prime;a=std::uint32_t(U(a)*a%ntt_prime);e>>=1;}return std::uint32_t(r);}
+inline void ntt_transform(std::uint32_t* a,U n,bool inverse,U& fuel,Stats& z){
+    U cost=(n/2)*std::bit_width(n-1)+n;if(cost>fuel)throw Limit{};fuel-=cost;z.ntt_work+=cost;
+    for(U i=1,j=0;i<n;++i){U bit=n>>1;while(j&bit){j^=bit;bit>>=1;}j^=bit;if(i<j)std::swap(a[i],a[j]);}
+    for(U len=2;len<=n;len*=2){auto wlen=ntt_pow(3,(ntt_prime-1)/len);if(inverse)wlen=ntt_pow(wlen,ntt_prime-2);
+        for(U i=0;i<n;i+=len){U w=1;for(U j=0;j<len/2;++j){auto u=a[i+j],v=std::uint32_t(U(a[i+j+len/2])*w%ntt_prime);auto add=u+v;a[i+j]=add>=ntt_prime?add-ntt_prime:add;a[i+j+len/2]=u>=v?u-v:u+ntt_prime-v;w=w*wlen%ntt_prime;}}}
+    if(inverse){U inv=ntt_pow(std::uint32_t(n),ntt_prime-2);for(U i=0;i<n;++i)a[i]=std::uint32_t(U(a[i])*inv%ntt_prime);}
+}
+inline bool polynomial_ntt(Input a,U t,Budget& b,U fuel=80000000){
+    if(!t)return true;if(t>262143 || a.size()>16384)throw Limit{};++b.s.ntt_calls;using C=std::uint32_t;
+    auto product=[&](auto&& self,Input in,Array<C>& out)->U{
+        if(in.size()<=16){U hi=0;for(U x:in)if(x && x<=t)hi+=std::min(x,t-hi);
+            out.reserve(hi+1);std::fill_n(out.p.get(),hi+1,0);out[0]=1;U reach=0;
+            for(U x:in)if(x && x<=t){U end=std::min(reach,t-x);if(end+1>fuel)throw Limit{};fuel-=end+1;b.s.ntt_work+=end+1;for(U j=end+1;j--;)out[j+x]|=out[j];reach+=std::min(x,t-reach);}return hi+1;}
+        Array<C> left(b),right(b);U nl=self(self,in.first(in.size()/2),left),nr=self(self,in.subspan(in.size()/2),right);
+        if(nl==1){out.swap(right);return nr;}if(nr==1){out.swap(left);return nl;}
+        U size=std::min(t+1,nl+nr-1);
+        if(nl*nr<=4096){U cost=nl*nr;if(cost>fuel)throw Limit{};fuel-=cost;b.s.ntt_work+=cost;out.reserve(size);std::fill_n(out.p.get(),size,0);for(U i=0;i<nl && i<size;++i)if(left[i])for(U j=0;j<nr && j<size-i;++j)out[i+j]|=right[j];return size;}
+        U n=std::bit_ceil(nl+nr-1);Array<C> x(b),y(b);x.reserve(n);y.reserve(n);std::fill_n(x.p.get(),n,0);std::fill_n(y.p.get(),n,0);
+        std::copy_n(left.p.get(),nl,x.p.get());std::copy_n(right.p.get(),nr,y.p.get());left.clear();right.clear();
+        ntt_transform(x.p.get(),n,false,fuel,b.s);ntt_transform(y.p.get(),n,false,fuel,b.s);if(n>fuel)throw Limit{};fuel-=n;b.s.ntt_work+=n;
+        for(U i=0;i<n;++i)x[i]=C(U(x[i])*y[i]%ntt_prime);y.clear();ntt_transform(x.p.get(),n,true,fuel,b.s);++b.s.ntt_merges;
+        out.reserve(size);for(U i=0;i<size;++i)out[i]=x[i]!=0;return size;};
+    Array<C> out(b);U size=product(product,a,out);return t<size && out[t];
+}
+
+template<bool Profile=false>
+inline bool solve(Input a,U t,Mode mode,Budget& b,U force=~U(0)){
+    if(!t) return true;
+    U reach=0;
+    for(U x:a) if(x<=t){
+        if(x==t) return true;
+        reach+=std::min(x,t-reach);
+    }
+    if(reach<t) return false;
+    auto scan=[&](auto& state,Input tail){
+        for(U i=0;i<tail.size();++i){
+            U x=tail[i];
+            if(!x || x>t) continue;
+            ++b.s.steps;
+            if constexpr(std::is_same_v<std::remove_reference_t<decltype(state)>,Bits>){
+                if(state.step(x)) return true;
+            }else if(state.advance(x,tail.subspan(i))) return true;
+        }
+        return false;
+    };
+    if(mode=="ntt")return polynomial_ntt(a,t,b);
+    if(mode=="sparse"){List<U> s(b,t);return scan(s,a);}
+    if(mode=="mitm")return mitm_sorted(a,t,b);
+    if(mode=="quarter")return quarter_mitm(a,t,b);
+    if(mode=="blocks"){
+        Blocks blocks(b,t);
+        for(U x:a)if(x && x<=t){++b.s.steps;if(blocks.step(x))return true;}
+        return false;
+    }
+    Bits bits(b,t,mode=="grow");
+    if((mode=="static" || mode=="direct") && !a.empty()){
+        bool pack=a.front()>1 && (t/64+1)/256<a.size();
+        mode=pack?"dense":(mode=="static"?"runs":"threshold");
+    }
+    if(mode=="dense" || mode=="grow"){bits.init();return scan(bits,a);}
+    if(mode!="runs" && mode!="schedule" && b.fits(t/64+1,8) &&
+       b.cap-b.s.live-8*(t/64+1)<sizeof(Run)){bits.init();return scan(bits,a);}
+    List<Run> runs(b,t);
+    if(mode=="runs") return scan(runs,a);
+    Policy p;
+    for(U i=0;i<a.size();++i){
+        U x=a[i];
+        if(!x || x>t) continue;
+        Clock::time_point start;
+        if constexpr(Profile) start=Clock::now();
+        bool go=p.select(mode,runs,a.subspan(i),i,force);
+        if constexpr(Profile) b.s.controller+=elapsed(start);
+        if(go){
+            if constexpr(Profile) start=Clock::now();
+            try {paint(bits,runs);}
+            catch(Limit&){return runs.finish(a.subspan(i));}
+            catch(std::bad_alloc&){return runs.finish(a.subspan(i));}
+            if constexpr(Profile) b.s.conversion+=elapsed(start);
+            ++b.s.switches;
+            return scan(bits,a.subspan(i));
+        }
+        ++b.s.steps;
+        if(runs.advance(x,a.subspan(i))) return true;
+    }
+    return false;
+}
+enum class Answer { no, yes, resource, invalid };
+struct Window {
+    U* a;
+    U n,lo,hi;
+    Stats& stats;
+    void trim(){
+        while(n && !*a){++a;--n;}
+        while(n && a[n-1]>hi)--n;
+    }
+    // Return 1 or 0 for a certificate, -1 if more work is needed.
+    int offset(bool shift){
+        U k=0,small=0;
+        while(k<n && a[k]<=hi-small)small+=a[k++];
+        if(small>=lo)return 1;
+        if(!k || k==n)return 0;
+        U large=0;
+        for(U j=1;j<k;++j){
+            if(a[n-j]>=lo-large)return -1; // count may not be unique
+            large+=a[n-j];
+        }
+        if(a[n-k]<lo-large)return 0;
+        U d=std::min({a[0],lo-large-1,a[k]-(hi-small)-1});
+        if(d && shift){
+            for(U i=0;i<n;++i)a[i]-=d;
+            // k*d <= small < lo, so the product and subtraction fit.
+            lo-=k*d;hi-=k*d;++stats.offsets;
+        }
+        return -1;
+    }
+    int reduce(Mode m){
+        U total=0;
+        bool overflow=false;
+        for(U i=0;i<n;++i){
+            if(a[i]>~U(0)-total){overflow=true;break;}
+            total+=a[i];
+        }
+        if(!overflow){
+            if(total<hi)return 0;
+            lo=hi=std::min(hi,total-hi);
+        }
+        if(!hi)return 1;
+        for(int pass=0;pass<4;++pass){
+            trim();
+            if(!n)return 0;
+            if(m!="basic" && m!="noband"){
+                while(n && *a<=hi-lo+1){
+                    if(*a>=lo)return 1;
+                    lo-=*a++;--n;++stats.absorbed;
+                }
+                if(!n)return 0;
+            }
+            U g=a[0];
+            for(U i=1;i<n && g>1;++i)g=std::gcd(g,a[i]);
+            if(g>1){
+                lo=1+(lo-1)/g;hi/=g;
+                if(lo>hi)return 0;
+                for(U i=0;i<n;++i)a[i]/=g;
+            }
+            if(m=="basic")break;
+            U prior=stats.offsets;
+            if(m!="nooffset"){
+                int result=offset(m!="noshift");
+                if(result>=0)return result;
+            }
+            if(prior==stats.offsets && g==1)break;
+        }
+        trim();
+        if(!n)return 0;
+        return -1;
+    }
+    Input expand(U* start){
+        U* suffix=a;
+        U width=hi-lo,covered=0;
+        while(covered<width){
+            U x=std::min(covered+1,width-covered);
+            if(a==start)throw Limit{};
+            *--a=x;++n;covered+=x;
+        }
+        std::reverse(a,suffix);
+        return {a,static_cast<std::size_t>(n)};
+    }
+};
+// Auto preflight: no sorting, copying, or heap allocation. GCD work stops
+// as soon as the divisor becomes one. Sum is saturated at the target.
+struct Preflight { U n=0,reach=0,small=~U(0),large=0,g=0; int cert=-1; };
+inline Preflight inspect(Input a,U t){
+    Preflight p;
+    if(!t){p.cert=1;return p;}
+    for(U x:a)if(x && x<=t){
+        if(x==t){p.cert=1;return p;}
+        ++p.n;p.reach+=std::min(x,t-p.reach);
+        p.small=std::min(p.small,x);p.large=std::max(p.large,x);
+        if(p.g!=1)p.g=std::gcd(p.g,x);
+    }
+    if(p.reach<t || (p.g && t%p.g))p.cert=0;
+    return p;
+}
+// Finite work probe. A non-hit is never a negative certificate unless all
+// usable items have been processed. The original input remains untouched.
+inline int probe(Input a,U t,Budget& b,U limit=2048){
+    Bits bits(b,t);bits.init();
+    for(U x:a)if(x && x<=t){
+        U cost=1+std::min(bits.hi,t-x)/64;
+        if(cost>limit)return -1;
+        limit-=cost;++b.s.steps;++b.s.speculative_steps;
+        if(bits.step(x))return 1;
+    }
+    return 0;
+}
+inline Mode backend(Input a,U t,Budget& b){
+    U words=t/64+1,n=a.size();
+    if(n<=42 && n>=2 && b.fits(U(1)<<(n/2),8) &&
+       (!b.fits(words,8) || double(words)*n>16.0*double(U(1)<<((n+1)/2))))return "mitm";
+    if(n>=16 && n<=44 && !b.fits(words,8) && (n>42 || !b.fits(U(1)<<(n/2),8)) && b.fits(U(1)<<((n+3)/4),64))return "quarter";
+    if(b.fits(words,8) && words<=128)return "dense";
+    // Runs preserve contiguous ranges more compactly than blocks. Use local
+    // run-to-dense switching by default; blocks remain an explicit backend.
+    return "local";
+}
+// Portable modular product, with an optional native double-width fast path.
+inline U mulmod(U a,U b,U m){
+#if defined(__SIZEOF_INT128__)
+    __extension__ typedef unsigned __int128 W;
+    return U((W(a)*b)%m);
+#else
+    if(!a || !b)return 0;
+    if(a<=~U(0)/b)return (a*b)%m;
+    U r=0; a%=m;
+    auto add=[m](U x,U y){return x>=m-y?x-(m-y):x+y;};
+    while(b){if(b&1)r=add(r,a);b>>=1;if(b)a=add(a,a);}return r;
+#endif
+}
+inline U invmod(U a,U m){ // gcd(a,m)==1, m>1
+    U r=m,v=a%m,x=0,y=1;
+    while(v){U q=r/v,w=r%v,z=mulmod(q,y,m);U next=x>=z?x-z:m-(z-x);r=v;v=w;x=y;y=next;}
+    return x;
+}
+struct TwoCounts {
+    U A,B,g,cx,cy,inv;
+    TwoCounts(U x,U y,U i,U j):A(x),B(y),g(std::gcd(x,y)),cx(i),cy(j),inv(0){A/=g;B/=g;if(B>1)inv=invmod(A,B);}
+    bool hit(U t)const{
+        if(t%g)return false;
+        U T=t/g,hi=std::min(cx,T/A),lo=0;
+        if(cy<=T/B){U diff=T-B*cy;if(diff)lo=1+(diff-1)/A;}
+        if(lo>hi)return false;
+        if(B==1)return true;
+        U i0=mulmod(T%B,inv,B);
+        if(i0>=lo)return i0<=hi;
+        U rem=(lo-i0)%B,gap=rem?B-rem:0;
+        return gap<=hi-lo;
+    }
+};
+// A few distinct values: solve the bounded Diophantine equation directly,
+// or enumerate one bounded count and solve the remaining two exactly.
+inline int small_alphabet(Input a,U t){
+    if(!t)return 1;
+    std::array<U,6> v{},c{};U n=0;
+    for(U x:a)if(x && x<=t){if(x==t)return 1;U i=0;while(i<n && v[i]!=x)++i;
+        if(i==n){if(n==v.size())return -1;v[n++]=x;}++c[i];}
+    if(!n)return 0;
+    if(n==1)return t%v[0]==0 && t/v[0]<=c[0];
+    if(n==2)return TwoCounts(v[0],v[1],c[0],c[1]).hit(t);
+    for(U i=0;i<n;++i)c[i]=std::min(c[i],t/v[i]);
+    for(U i=0;i<n;++i)for(U j=i+1;j<n;++j)if(c[j]<c[i]){std::swap(c[i],c[j]);std::swap(v[i],v[j]);}
+    U work=1,limit=n==3?4097:8192;
+    for(U i=0;i<n-2;++i){if(c[i]>=limit || c[i]+1>limit/work)return -1;work*=c[i]+1;}
+    TwoCounts two(v[n-2],v[n-1],c[n-2],c[n-1]);
+    auto visit=[&](auto&& self,U i,U rem)->bool{
+        if(i==n-2)return two.hit(rem);
+        U k=std::min(c[i],rem/v[i]);
+        for(U j=0;;++j){if(self(self,i+1,rem))return true;if(j==k)break;rem-=v[i];}return false;
+    };return visit(visit,0,t);
+
+}
+// Bounded grouped search. Only proven-negative subproblems are cached.
+inline int grouped_search(Input in,U t,Budget& b,U limit=100000){
+    if(!t)return 1;
+    if(in.size()>4096 || !std::is_sorted(in.begin(),in.end()))return -1;
+    std::array<U,129> v{},c{},sum{},g{};std::array<bool,129> complete{};U n=0;
+    for(U x:in)if(x && x<=t){if(x==t)return 1;if(n && v[n]==x){++c[n];continue;}if(n==128)return -1;v[++n]=x;c[n]=1;}
+    if(!n)return 0;
+    for(U i=1;i<=n;++i){U x=v[i];c[i]=std::min(c[i],t/x);U add=x*c[i];sum[i]=sum[i-1]+std::min(add,t-sum[i-1]);g[i]=std::gcd(g[i-1],x);
+        complete[i]=i==1 || (complete[i-1] && g[i]==g[i-1] && (x<=sum[i-1] || x-sum[i-1]<=g[i]));}
+    struct Entry{U rem=0,level=0;};std::array<Entry,256> local{};Array<Entry> cache(b);Entry* table=local.data();U slots=local.size();
+    if(limit>4000 && n>8 && !complete[n] && sum[n]>=t && t%g[n]==0 && b.fits(4096,sizeof(Entry))){try{cache.reserve(4096);table=cache.p.get();slots=4096;}catch(const Limit&){}catch(const std::bad_alloc&){}}
+    ++b.s.group_calls;
+    auto visit=[&](auto&& self,U i,U rem)->int{
+        if(!rem)return 1;if(!i || rem>sum[i] || rem%g[i])return 0;
+        if(complete[i]){++b.s.group_band_hits;return 1;}
+        if(i==2)return TwoCounts(v[1],v[2],c[1],c[2]).hit(rem);
+        if(!limit)return -1;--limit;++b.s.group_nodes;
+        U h=(rem^(rem>>31))*0x9e3779b97f4a7c15ULL ^ i*0xbf58476d1ce4e5b9ULL;Entry& e=table[h&(slots-1)];
+        if(e.level==i && e.rem==rem){++b.s.group_memo_hits;return 0;}
+        U x=v[i],lo=rem>sum[i-1]?1+(rem-sum[i-1]-1)/x:0,hi=std::min(c[i],rem/x);
+        U d=std::gcd(x,g[i-1]),period=g[i-1]/d;
+        if(lo<=hi && rem%d==0){U first=lo;if(period>1){U r=mulmod((rem/d)%period,invmod(x/d,period),period),lr=lo%period;U gap=r>=lr?r-lr:period-(lr-r);if(gap>hi-lo){e={rem,i};return 0;}first+=gap;}
+            U k=first+((hi-first)/period)*period;
+            for(;;){int result=self(self,i-1,rem-k*x);if(result!=0)return result;if(k==first)break;if(!limit)return -1;--limit;++b.s.group_nodes;k-=period;}}
+        e={rem,i};return 0;
+    };
+    int r=visit(visit,n,t);if(r>=0)++b.s.group_certificates;return r;
+}
+// Larger cyclic exact reachability filter; missing residue is a proof.
+inline int wide_residue(Input a,U t,U mod,Stats& z){
+    if(mod<2 || mod>4096 || a.size()>4096)return -1;
+    if(!t)return 1;
+    U words=(mod+63)/64,goal=t%mod;if(!goal)return -1;
+    std::array<U,64> bits{},next{};bits[0]=1;
+    auto shift=[&](U s,bool left){U q=s/64,r=s%64;
+        for(U j=0;j<words;++j){U x=bits[j];if(!x)continue;
+            if(left){if(j+q<words)next[j+q]|=x<<r;if(r && j+q+1<words)next[j+q+1]|=x>>(64-r);}
+            else {if(j>=q)next[j-q]|=x>>r;if(r && j>q)next[j-q-1]|=x<<(64-r);}}};
+    for(U x:a)if(x && x<=t){if(x==t)return 1;U r=x%mod;if(!r)continue;next=bits;shift(r,true);shift(mod-r,false);if(mod%64)next[words-1]&=(U(1)<<(mod%64))-1;bits=next;++z.wide_residue_steps;
+        if((bits[goal/64]>>(goal%64))&1)return -1;}
+    ++z.wide_residue_certificates;return 0;
+}
+// Only run an early wide sieve when sampled weights exhibit a narrow
+// residue distribution. The full cyclic scan, never the sample, certifies.
+inline int quick_wide(Input a,U t,Stats& z){
+    if(a.size()<64 || a.size()>4096 || t<(U(1)<<30))return -1;
+    for(U m:{U(509),U(1021),U(4093)}){bool promising=true;
+        for(U i:{U(0),U(1),U(2),U(a.size()/2),U(a.size()-1)}){U r=a[i]%m;if(std::min(r,m-r)>m/16){promising=false;break;}}
+        if(promising){int c=wide_residue(a,t,m,z);if(c>=0)return c;}}
+    return -1;
+}
+inline int search_portfolio(Input a,U t,Budget& b,bool late=false){
+    if(a.size()<16 || a.size()>4096 || t<(U(1)<<20) || !std::is_sorted(a.begin(),a.end()))return -1;
+    U n=a.size(),distinct=1,total=0;bool gap=false;
+    if(!late && n<43 && a.front() && a.back()/a.front()<16)return -1;
+    for(U i=0;i<n;++i){U x=a[i];if(i){distinct+=x!=a[i-1];gap|=i>=8 && x>total;}total+=std::min(x,t-total);}
+    if(late){for(U m:{U(509),U(1021),U(4093)}){++b.s.portfolio_attempts;int c=wide_residue(a,t,m,b.s);if(c>=0)return c;}}
+    if(distinct<=128 && (late || gap || b.s.hierarchy_transforms || (n>=64 && distinct<=n/3))){++b.s.portfolio_attempts;int c=grouped_search(a,t,b,late?50000:4000);if(c>=0)return c;}
+    return -1;
+}
+
+// A small exceptional set outside a common modulus can be eliminated
+// if exactly one subset of it is compatible with the target residue.
+// A candidate modulus is only a hint; the full divisibility scan is proof.
+inline int congruence_peel(U* a,U& n,U& t,Stats& z){
+    if(n<8 || t<(U(1)<<20))return -1;
+    for(int pass=0;pass<4 && n>=8;++pass){
+        U g1=a[0],g2=a[n-1];for(U i=1;i<4;++i){g1=std::gcd(g1,a[i]);g2=std::gcd(g2,a[n-1-i]);}
+        bool changed=false;
+        for(U g:{g1,g2}){if(g<=1)continue;
+            std::array<U,8> ix{};U k=0;
+            for(U i=0;i<n;++i)if(a[i]%g){if(k==ix.size()){++k;break;}ix[k++]=i;}
+            if(!k || k>ix.size())continue;
+            U r=t%g,match=0,hits=0;
+            if(k==1){U x=a[ix[0]];if(!r)hits=1;else if(r==x%g && x<=t){hits=1;match=x;}}
+            else {
+                auto visit=[&](auto&& self,U i,U sum)->void{
+                    if(hits>1)return;
+                    if(i==k){if(sum%g==r){++hits;match=sum;}return;}
+                    self(self,i+1,sum);U x=a[ix[i]];if(x<=t-sum)self(self,i+1,sum+x);
+                };visit(visit,0,0);
+            }
+            if(!hits){++z.congruence_rejections;return 0;}
+            if(hits>1)continue;
+            // Exactly one compatible subset: subtract its sum, discard all
+            // exceptional items (both chosen and excluded), retain multiples.
+            t-=match;U out=0;for(U i=0;i<n;++i)if(a[i]%g==0)a[out++]=a[i];
+            n=out;z.congruence_peels+=k;changed=true;break;
+        }
+        if(!t)return 1;
+        if(!changed)break;
+    }
+    return -1;
+}
+// Signed carry-free radix transform. Write x=qB+r with balanced
+// residues. If total positive P plus total negative magnitude N < B,
+// every subset's residual is in [-N,P], a unique representative mod B.
+// Replacing B by P+N+1 is injective on the relevant residual interval.
+// Arithmetic below uses the unsigned floor quotient to avoid overflow.
+inline int radix(U* a,U n,U& t,Stats& z){
+    if(n<3 || t<(U(1)<<30) || a[0]<256)return -1;
+    U min=a[0],pow2=std::bit_floor(min),pow10=1;
+    while(pow10<=min/10)pow10*=10;
+    std::array<U,6> bases{min,pow2,pow10,pow2/2,
+        pow2<=~U(0)/2?pow2*2:0,pow10<=~U(0)/10?pow10*10:0};
+    U best=0,stride=0,bestt=t;
+    for(U B:bases){
+        if(B<256)continue;
+        U P=0,N=0;bool valid=true;
+        for(U i=0;i<n;++i){U r=a[i]%B;bool neg=r>B/2;U mag=neg?B-r:r;
+            if(mag>=B-P-N){valid=false;break;}
+            if(neg)N+=mag;else P+=mag;
+        }
+        if(!valid)continue;
+        U rem=t%B,S=P+N+1,nt=0;
+        if(rem<=P)nt=(t/B)*S+rem;
+        else if(B-rem<=N)nt=(t/B)*S+(S-(B-rem));
+        else {++z.radix_rejections;return 0;}
+        if(nt<bestt/2){best=B;stride=S;bestt=nt;}
+    }
+    if(best){for(U i=0;i<n;++i){U q=a[i]/best,r=a[i]%best;
+        a[i]=q*stride+(r>best/2?stride-(best-r):r);
+    }t=bestt;++z.radix_compressions;}
+    return -1;
+}
+// Greedy forced suffix: if all smaller items together cannot reach t,
+// the current largest item is mandatory. Exact for nonnegative weights.
+inline int force_suffix(U* a,U& n,U& t,Stats& z){
+    U sum=0;for(U i=0;i<n;++i){if(a[i]>~U(0)-sum)return -1;sum+=a[i];}
+    if(sum<t)return 0;
+    while(n && t){U x=a[n-1];if(x>t){sum-=x;--n;}else if(sum-x<t){t-=x;sum-=x;--n;++z.forced_items;}else break;}
+    if(!t)return 1;
+    if(sum<t || !n)return 0;
+    return -1;
+}
+// Binary multiplicity grouping preserves every count in [0,c]. Counts
+// above floor(t/x) cannot participate in a solution. Operates in place.
+inline U group_duplicates(U* a,U n,U t,Stats& z){
+    if(n<64)return n;
+    U runs=1;for(U i=1;i<n;++i)runs+=a[i]!=a[i-1];
+    if(runs>n/2)return n;
+    U out=0;
+    for(U i=0;i<n;){U x=a[i],j=i+1;while(j<n && a[j]==x)++j;
+        if(x && x<=t){U c=std::min(j-i,t/x),k=1;while(c){U q=std::min(c,k);a[out++]=q*x;c-=q;if(c)k=std::min(k*2,c);}}
+        i=j;
+    }
+    z.duplicate_items+=n-out;return out;
+}
+// A cyclic 64-bit reachability filter is a necessary (not sufficient)
+// condition. Reaching the target residue is never a positive certificate.
+inline bool residue64(Input a,U t){U d=1,bit=U(1)<<(t%64);if(d&bit)return true;
+    for(U x:a)if(x && x<=t){d|=std::rotl(d,int(x%64));if(d&bit)return true;}
+    return false;
+}
+// Exact low-cardinality certificate, sorted positive weights.
+inline int small_cardinality(Input a,U t,Stats& z){
+    if(!t)return 1;
+    U k=0,sum=0;
+    while(k<a.size() && k<4 && a[k]<=t-sum)sum+=a[k++];
+    if(k>=4 || (k==3 && a.size()>1024))return -1;
+    auto pair=[&](U i,U rem){
+        if(i>=a.size())return false;
+        U j=a.size()-1;
+        while(i<j){if(a[j]>rem){--j;continue;}U need=rem-a[j];
+            if(a[i]==need)return true;
+            if(a[i]<need)++i;else --j;}
+        return false;
+    };
+    bool hit=std::binary_search(a.begin(),a.end(),t);
+    if(!hit && k>=2)hit=pair(0,t);
+    if(!hit && k==3)for(U i=0;i+2<a.size() && a[i]<=t;++i){if(i && a[i]==a[i-1])continue;if(pair(i+1,t-a[i])){hit=true;break;}}
+    ++z.cardinality_certificates;return hit;
+}
+// All x = base + g*q. Cardinality k is constrained modulo g/gcd(base,g).
+// If unique, preserve quotient sum and cardinality in a smaller radix.
+inline int affine(U* a,U n,U& t,Stats& z){
+    if(n<3 || !t || a[0]==0 || a[n-1]>t)return -1;
+    U base=a[0],g=0;for(U i=1;i<n && g!=1;++i)g=std::gcd(g,a[i]-base);
+    if(!g)return t%base==0 && t/base<=n;
+    if(g==1)return -1;
+    U d=std::gcd(base,g);if(t%d){++z.affine_rejections;return 0;}
+    U period=g/d,lo=1+(t-1)/a[n-1],hi=std::min(n,t/base);
+    if(lo>hi){++z.affine_rejections;return 0;}
+    U k=lo;
+    if(period>1){U r=mulmod((t/d)%period,invmod(base/d,period),period),lr=lo%period;
+        U delta=r>=lr?r-lr:period-(lr-r);
+        if(delta>hi-lo){++z.affine_rejections;return 0;}k+=delta;}
+    if(period<=hi-k)return -1;
+    if(k==n){U rem=t;for(U i=0;i<n;++i){if(a[i]>rem)return 0;rem-=a[i];}return rem==0;}
+    U q=(t-k*base)/g;
+    if(n==~U(0))return -1;
+    U stride=n+1;
+    if(q>(t-k)/stride)return -1;
+    U nt=q*stride+k;if(nt>=t/2)return -1;
+    if((a[n-1]-base)/g>(~U(0)-1)/stride)return -1;
+    for(U i=0;i<n;++i)a[i]=((a[i]-base)/g)*stride+1;
+    t=nt;++z.affine_compressions;return -1;
+}
+inline U rotate_mod(U bits,U r,U mod){
+    U mask=~U(0)>>(64-mod);r%=mod;
+    return r?((bits<<r)|(bits>>(mod-r)))&mask:bits;
+}
+// Prefix/suffix modular reachability; impossible choices are fixed.
+// Fixed stack scratch, saturated filters skip.
+inline int modular_peel(U* a,U& n,U& t,Stats& z,U mod){
+    if(n>256 || n<3 || !t || mod<2 || mod>64)return -1;
+    std::array<U,257> pre{},neg{};U full=~U(0)>>(64-mod),goal=t%mod;
+    pre[0]=1;
+    for(U i=0;i<n;++i){pre[i+1]=pre[i]|rotate_mod(pre[i],a[i]%mod,mod);if(pre[i+1]==full)return -1;}
+    if(!(pre[n]&(U(1)<<goal))){++z.modular_rejections;return 0;}
+    neg[n]=1;
+    for(U i=n;i--;){neg[i]=neg[i+1]|rotate_mod(neg[i+1],(mod-a[i]%mod)%mod,mod);}
+    U out=0,rem=t;
+    for(U i=0;i<n;++i){U x=a[i],r=x%mod;
+        bool exclude=bool(pre[i]&rotate_mod(neg[i+1],goal,mod));
+        bool include=bool(pre[i]&rotate_mod(neg[i+1],(goal+mod-r)%mod,mod));
+        if(!exclude && !include){++z.modular_rejections;return 0;}
+        if(!exclude){if(x>rem){++z.modular_rejections;return 0;}rem-=x;++z.modular_forced;}
+        else if(!include){++z.modular_forced;}
+        else a[out++]=x;
+    }
+    n=out;t=rem;return t? -1:1;
+}
+// Bounded DFS with prefix sum and GCD. Exhaustion is inconclusive.
+inline int bounded_search(Input a,U t,Stats& z,U limit=100000){
+    if(a.size()>128)return -1;
+    std::array<U,129> sum{},g{}; U n=a.size();
+    for(U i=0;i<n;++i){sum[i+1]=sum[i]+std::min(a[i],t-sum[i]);g[i+1]=std::gcd(g[i],a[i]);}
+    auto visit=[&](auto&& self,U i,U rem)->int{
+        if(!rem)return 1;
+        if(!i || rem>sum[i] || (g[i] && rem%g[i]))return 0;
+        if(!limit)return -1;
+        --limit;++z.bounded_nodes;
+        U x=a[i-1];if(x<=rem){int r=self(self,i-1,rem-x);if(r!=0)return r;}
+        return self(self,i-1,rem);
+    };int r=visit(visit,n,t);if(r>=0)++z.bounded_certificates;return r;
+}
+// Modular decomposition. Solve the divisible core once; query all
+// compatible exceptional subsets in quotient space.
+inline int residue_join(Input a,U t,Budget& b,U g){
+    if(g<16 || t/g>(U(1)<<20) || t<g)return -1;
+    std::array<U,16> out{};U k=0,core=0,reach=0,q=t/g;
+    for(U x:a)if(x && x<=t){if(x%g){if(k==out.size())return -1;out[k++]=x;}else{++core;reach+=std::min(q-reach,x/g);}}
+    if(!k || core<8 || core<2*k)return -1;
+    U cap=reach;
+    U candidates=0,maxquery=0;bool hit=false;
+    auto visit=[&](auto&& self,U i,U sum,auto&& query)->void{
+        if(hit)return;
+        if(i==k){U rem=t-sum;if(rem%g==0 && rem/g<=cap){++candidates;if(query(rem/g))hit=true;}return;}
+        self(self,i+1,sum,query);if(out[i]<=t-sum)self(self,i+1,sum+out[i],query);
+    };
+    visit(visit,0,0,[&](U v){maxquery=std::max(maxquery,v);return v==0;});
+    if(hit){++b.s.join_certificates;return 1;}
+    if(!candidates){++b.s.join_certificates;return 0;}
+    cap=maxquery;
+    if(!b.fits(cap/64+1,8) || core>4000000/(cap/64+1))return -1;
+    Bits bits(b,cap);bits.init();
+    for(U x:a)if(x && x<=t && x%g==0 && x/g<=cap){bits.step(x/g);++b.s.join_steps;}
+    candidates=0;
+    visit(visit,0,0,[&](U v){return (bits.d[v/64]>>(v%64))&1;});
+    ++b.s.join_certificates;return hit?1:0;
+}
+// A plan encodes x=B*q+D*r as x'=S*q+r, S=1+sum(r_i).
+// Every possible subset has residual < S, so the two coordinates are
+// recoverable. All compatible target pairs are queried (not just one).
+struct DigitPlan {
+    U base=0,scale=0,stride=0,first=0,last=0,period=0,span=0;
+    bool active=false;
+    U encode(U x)const{return (x/base)*stride+(x%base)/scale;}
+    U target(U t,U r)const{return ((t-scale*r)/base)*stride+r;}
+};
+// Return 0 for exact rejection, -1 otherwise. A populated plan is usable.
+inline int digit_plan(Input a,U t,U base,DigitPlan& plan){
+    plan={};
+    if(base<16 || base>t || !t)return -1;
+    U d=0;
+    for(U x:a)if(x && x<=t){d=std::gcd(d,x%base);if(d==1)break;}
+    if(!d)return -1; // ordinary gcd reduction owns this case
+    U R=0;
+    for(U x:a)if(x && x<=t){U r=(x%base)/d;
+        if(r>=base-1-R)return -1; // strict stride < base, overflow-free
+        R+=r;
+    }
+    U g=std::gcd(base,d);if(t%g)return 0;
+    U period=base/g,hi=std::min(R,t/d);
+    U first=period==1?0:mulmod((t/g)%period,invmod(d/g,period),period);
+    if(first>hi)return 0;
+    U last=first+((hi-first)/period)*period;
+    DigitPlan p{base,d,R+1,first,last,period,0,true};
+    p.span=std::max(p.target(t,first),p.target(t,last));
+    if(p.span>=t/2)return -1;
+    plan=p;return -1;
+}
+// Boolean generating function product: multiply by (1+z^encoded_weight)
+// for each element, truncate at largest target coefficient. Test all valid
+// coordinate pairs. Work/space limits are not negative certificates.
+inline int digit_execute(Input a,U t,const DigitPlan& p,Budget& b){
+    if(!p.active)return -1;
+    U words=p.span/64+1;
+    if(!b.fits(words,8) || a.size()>4000000/words || (p.last-p.first)/p.period>=1000000)return -1;
+    Bits bits(b,p.span);bits.init();
+    for(U x:a)if(x && x<=t){U y=p.encode(x);if(y && y<=p.span){bits.step(y);++b.s.digit_steps;}}
+    ++b.s.digit_certificates;
+    for(U r=p.first;;r+=p.period){U y=p.target(t,r);if((bits.d[y/64]>>(y%64))&1)return 1;if(r==p.last)break;}
+    return 0;
+}
+// Bounded min-plus residue generating function. For each residue retain the
+// smallest reachable sum <= target. Minimum dominance is exact for future
+// nonnegative additions. Missing target residue => no; equality => yes.
+inline int min_residue(Input a,U t,U mod,Stats& z){
+    if(mod<2 || mod>257 || a.size()>512)return -1;
+    if(!t)return 1;
+    std::array<U,257> v{},next{};
+    std::array<bool,257> seen{},ns{};seen[0]=true;
+    U goal=t%mod;
+    for(U x:a)if(x && x<=t){U r=x%mod;if(!r && x!=t)continue;
+        if(x==t){++z.residue_bound_certificates;return 1;}
+        next=v;ns=seen;
+        for(U j=0;j<mod;++j)if(seen[j] && x<=t-v[j]){U k=j+r;if(k>=mod)k-=mod;U sum=v[j]+x;
+            if(!ns[k] || sum<next[k]){ns[k]=true;next[k]=sum;}}
+        v=next;seen=ns;++z.residue_bound_steps;
+        // A minimum equal to target is already an exact subset witness.
+        if(seen[goal] && v[goal]==t){++z.residue_bound_certificates;return 1;}
+        // If every residue has a witness <= target, minima can only shrink.
+        // This filter can no longer reject, but could still accept via a
+        // first exact minimum; the above check already tests that case.
+        if(seen[goal] && v[goal]<t)return -1;
+    }
+    if(!seen[goal]){++z.residue_bound_certificates;return 0;}
+    return -1;
+}
+// Bidirectional min-residue bounds using the complement when the total fits.
+inline int residue_bounds(Input a,U t,U mod,Stats& z){
+    int c=min_residue(a,t,mod,z);if(c>=0)return c;
+    U total=0;for(U x:a){if(x>~U(0)-total)return -1;total+=x;}
+    if(total<t)return 0;
+    if(total-t==t)return -1;
+    return min_residue(a,total-t,mod,z);
+}
+// GCD of all other items yields exact necessary include/exclude constraints.
+// Prefix/suffix gcd avoids O(n^2) rescans. Only remove globally forced items.
+inline int gcd_propagate(U* a,U& n,U& t,Stats& z){
+    if(n<4 || n>256 || !t)return -1;
+    if(std::gcd(a[0],a[1])==1 && std::gcd(a[n-2],a[n-1])==1)return -1;
+    std::array<U,257> prefix{},suffix{};
+    for(U i=0;i<n;++i)prefix[i+1]=std::gcd(prefix[i],a[i]);
+    for(U i=n;i--;)suffix[i]=std::gcd(suffix[i+1],a[i]);
+    U out=0,rem=t;
+    for(U i=0;i<n;++i){U x=a[i],g=std::gcd(prefix[i],suffix[i+1]);
+        bool exclude=g?t%g==0:t==0;
+        bool include=x<=t && (g?(t-x)%g==0:t==x);
+        if(!exclude && !include){++z.gcd_choice_rejections;return 0;}
+        if(!exclude){if(x>rem){++z.gcd_choice_rejections;return 0;}rem-=x;++z.gcd_choice_forced;}
+        else if(!include){++z.gcd_choice_forced;}
+        else a[out++]=x;
+    }
+    n=out;t=rem;if(!t)return 1;if(!n)return 0;return -1;
+}
+
+inline int discover_join(Input a,U t,Budget& b){
+    U n=a.size();if(n<24 || t<(U(1)<<20))return -1;
+    std::array<U,3> starts{0,n/2,n-4},seen{};U count=0;
+    for(U start:starts){U g=a[start];for(U j=1;j<4 && g>=16;++j)g=std::gcd(g,a[start+j]);
+        if(g<16 || std::find(seen.begin(),seen.begin()+count,g)!=seen.begin()+count)continue;
+        seen[count++]=g;int c=residue_join(a,t,b,g);if(c>=0)return c;
+        if(g>=65 && g<=257 && n<=256){c=residue_bounds(a,t,g,b.s);if(c>=0)return c;}
+    }
+    return -1;
+}
+
+// Candidate generation from dominant divisors and local affine gaps.
+// Plan selection is deterministic and cost-aware; failure never rejects.
+inline int plan_digits(U* a,U& n,U& t,Budget& b){
+    while(n && a[n-1]>t)--n;
+    if(n<24 || n>4096 || t<(U(1)<<30))return -1;
+    Input in{a,static_cast<std::size_t>(n)};
+    std::array<U,6> candidates{};U count=0;
+    for(U start:{U(0),n/2,n-4}){
+        U g=a[start];for(U j=1;j<4 && g>=16;++j)g=std::gcd(g,a[start+j]);
+        if(g>=65536)candidates[count++]=g;
+        U h=0;for(U j=1;j<4;++j)h=std::gcd(h,a[start+j]-a[start]);
+        if(h>=65536)candidates[count++]=h;
+    }
+    DigitPlan best{};
+    for(U i=0;i<count;++i){U g=candidates[i];if(std::find(candidates.begin(),candidates.begin()+i,g)!=candidates.begin()+i)continue;
+        // Uniform nonzero sampled residues favor the existing affine solver.
+        U r=a[0]%g;if(r && a[n/2]%g==r && a[n-1]%g==r)continue;
+        DigitPlan p;int c=digit_plan(in,t,g,p);++b.s.digit_plans;
+        if(c==0){++b.s.digit_rejections;return 0;}
+        if(!p.active)continue;
+        U words=p.span/64+1;
+        if(p.first!=p.last && (!b.fits(words,8) || n>4000000/words))continue;
+        if(!best.active || p.span<best.span)best=p;
+    }
+    if(!best.active)return -1;
+    if(best.first!=best.last)return digit_execute(in,t,best,b);
+    for(U i=0;i<n;++i)a[i]=best.encode(a[i]);
+    t=best.span;
+    // Every remainder is less than the stride, so order is preserved.
+    ++b.s.digit_transforms;return -1;
+}
+// Three-coordinate plan: x = B*q + C*r + D*s, where q=floor(x/B),
+// r=floor((x%B)/C), s=(x%B%C)/D. All coordinates nonnegative.
+// Targets are exhaustively enumerated by the bounded low coordinate and
+// the linear congruence C*r == T-D*s (mod B). Packed coordinates are injective.
+struct HierarchyPlan {
+    U B=0,C=0,D=0,rs=0,qs=0,span=0,count=0;
+    std::array<U,256> goals{};
+    U encode(U x)const{return (x/B)*qs+((x%B)/C)*rs+(x%B%C)/D;}
+};
+inline int hierarchy_plan(Input a,U t,U B,U C,HierarchyPlan& p){
+    p={};if(!t || C<16 || B<=C || B>t || a.size()>4096)return -1;
+    U D=0,R=0,S=0;
+    for(U x:a)if(x && x<=t){D=std::gcd(D,x%B%C);U r=x%B/C;if(r>4096-R)return -1;R+=r;}
+    if(!D || !R)return -1;
+    for(U x:a)if(x && x<=t){U s=(x%B%C)/D;if(s>4096-S)return -1;S+=s;}
+    if(!S || S+1>C || (R+1)*(S+1)>B)return -1;
+    p.B=B;p.C=C;p.D=D;p.rs=S+1;p.qs=(R+1)*p.rs;
+    U g=std::gcd(C,B),period=B/g,inv=period>1?invmod(C/g,period):0;
+    U g0=std::gcd(g,D);if(t%g0)return 0;
+    U maxs=std::min(S,t/D),step=g/g0;
+    U s=step==1?0:mulmod((t/g0)%step,invmod(D/g0,step),step);
+    if(s>maxs)return 0;
+    for(;;){U rem=t-s*D,hi=std::min(R,rem/C),r=period==1?0:mulmod((rem/g)%period,inv,period);
+        if(r<=hi)for(;;){if(p.count==p.goals.size()){p.count=0;return -1;}U q=(rem-C*r)/B,y=q*p.qs+r*p.rs+s;p.goals[p.count++]=y;p.span=std::max(p.span,y);if(period>hi-r)break;r+=period;}
+        if(step>maxs-s)break;s+=step;}
+    if(!p.count)return 0;
+    if(p.span>=t/2){p.count=0;return -1;}
+    return -1;
+}
+inline int hierarchy_execute(Input a,U t,const HierarchyPlan& p,Budget& b){
+    if(!p.count)return -1;U words=p.span/64+1;if(!b.fits(words,8) || a.size()>4000000/words)return -1;
+    Bits bits(b,p.span);bits.init();for(U x:a)if(x && x<=t){U y=p.encode(x);if(y && y<=p.span){bits.step(y);++b.s.hierarchy_steps;}}
+    ++b.s.hierarchy_certificates;for(U i=0;i<p.count;++i){U y=p.goals[i];if((bits.d[y/64]>>(y%64))&1)return 1;}return 0;
+}
+// Infer nested bases from exact local divisibility and residual differences.
+// A heuristic candidate cannot reject without a complete mathematical scan.
+inline int discover_hierarchy(U* a,U& n,U& t,Budget& b){
+    while(n && a[n-1]>t)--n;
+    if(n<24 || n>4096 || t<(U(1)<<30))return -1;
+    Input in{a,static_cast<std::size_t>(n)};std::array<U,6> bases{};U nb=0;
+    auto add=[](auto& arr,U& sz,U x){if(x>=16 && sz<arr.size() && std::find(arr.begin(),arr.begin()+sz,x)==arr.begin()+sz)arr[sz++]=x;};
+    for(U start:{U(0),n/2,n-4}){U g=a[start],d=0;for(U j=1;j<4;++j){g=std::gcd(g,a[start+j]);d=std::gcd(d,a[start+j]-a[start]);}if(g>=65536)add(bases,nb,g);if(d>=65536)add(bases,nb,d);}
+    HierarchyPlan best{};
+    for(U k=0;k<nb;++k){U B=bases[k];if(B>t)continue;U r0=a[0]%B;if(r0 && a[n/2]%B==r0 && a[n-1]%B==r0)continue;
+        std::array<U,48> rem{};U nr=0;for(U x:in)if(x<=t && x%B){rem[nr++]=x%B;if(nr==rem.size())break;}
+        if(nr<4)continue;std::array<U,12> cs{};U nc=0;
+        auto sample=[&](){for(U start:{U(0),nr/2,nr-4}){if(start+4>nr)continue;U g=rem[start],d=0;for(U j=1;j<4;++j){g=std::gcd(g,rem[start+j]);U x=rem[start+j];d=std::gcd(d,x>=rem[start]?x-rem[start]:rem[start]-x);}add(cs,nc,g);add(cs,nc,d);}};
+        sample();std::sort(rem.begin(),rem.begin()+nr);sample();
+        for(U j=0;j<nc;++j){HierarchyPlan p;int c=hierarchy_plan(in,t,B,cs[j],p);++b.s.hierarchy_plans;if(c==0){++b.s.hierarchy_rejections;return 0;}if(!p.count)continue;U words=p.span/64+1;if(p.count>1 && (!b.fits(words,8) || n>4000000/words))continue;if(!best.count || p.span<best.span)best=p;}}
+    if(!best.count)return -1;
+    if(best.count>1)return hierarchy_execute(in,t,best,b);
+    for(U i=0;i<n;++i)a[i]=best.encode(a[i]);std::sort(a,a+n);t=best.span;++b.s.hierarchy_transforms;return -1;
+}
+
+// Bounded dimension-independent mixed-radix planner. Only complete
+// coordinate enumeration can certify impossibility.
+inline constexpr U coordinate_limit=16;
+struct CoordinatePlan {
+    U dim=0,count=0,span=0;
+    std::array<U,coordinate_limit> base{},bound{},stride{};
+    std::array<U,256> goals{};
+    U encode(U x) const {
+        U y=0;for(U i=0;i<dim;++i){y+=(x/base[i])*stride[i];x%=base[i];}return y;
+    }
+};
+inline bool coordinate_basis(Input a,U t,Input scales,CoordinatePlan& p,U& total){
+    p={};total=0;if(!t || scales.empty() || scales.size()>=coordinate_limit || a.size()>4096)return false;
+    p.dim=scales.size()+1;
+    for(U i=0;i<scales.size();++i){U v=scales[i];if(v<2 || v>t || (i && v>=scales[i-1]))return false;p.base[i]=v;}
+    U d=0;for(U x:a)if(x && x<=t){for(U v:scales)x%=v;d=std::gcd(d,x);}
+    if(!d)return false;p.base[p.dim-1]=d;
+    if(d>=p.base[p.dim-2])return false;
+    constexpr U max=~U(0);
+    for(U x:a)if(x && x<=t){for(U i=0;i<p.dim;++i){U q=x/p.base[i];if(q>max-p.bound[i])return false;p.bound[i]+=q;x%=p.base[i];}}
+    p.stride[p.dim-1]=1;for(U i=p.dim-1;i--;){U r=p.bound[i+1];if(r==max || p.stride[i+1]>max/(r+1))return false;p.stride[i]=p.stride[i+1]*(r+1);}
+    for(U i=0;i<p.dim;++i){if(p.bound[i]>(max-total)/p.stride[i])return false;total+=p.bound[i]*p.stride[i];}
+    return true;
+}
+inline int coordinate_targets(const CoordinatePlan& basis,U t,CoordinatePlan& out,U fuel=20000){
+    out={};if(!basis.dim)return -1;CoordinatePlan p=basis;p.count=p.span=0;
+    std::array<U,coordinate_limit+1> g{},reach{};
+    for(U i=p.dim;i--;){g[i]=std::gcd(p.base[i],g[i+1]);U add=std::min(p.bound[i],t/p.base[i])*p.base[i];
+        if(p.bound[i]>t/p.base[i])add=t;
+        reach[i]=reach[i+1]+std::min(add,t-reach[i+1]);}
+    if(t%g[0] || t>reach[0])return 0;
+    auto visit=[&](auto&& self,U i,U rem,U packed)->bool{
+        if(!fuel)return false;--fuel;
+        if(rem>reach[i] || rem%g[i])return true;
+        U v=p.base[i];
+        if(i+1==p.dim){U k=rem/v;if(k>p.bound[i])return true;if(p.count==p.goals.size())return false;U y=packed+k*p.stride[i];p.goals[p.count++]=y;p.span=std::max(p.span,y);return true;}
+        U hi=std::min(p.bound[i],rem/v),lo=rem>reach[i+1]?1+(rem-reach[i+1]-1)/v:0;
+        if(lo>hi)return true;
+        U h=std::gcd(v,g[i+1]);if(rem%h)return true;
+        U period=g[i+1]/h,first=lo;
+        if(period>1){U r=mulmod((rem/h)%period,invmod(v/h,period),period),lr=lo%period;U gap=r>=lr?r-lr:period-(lr-r);if(gap>hi-lo)return true;first+=gap;}
+        for(U k=first;;){if(!self(self,i+1,rem-k*v,packed+k*p.stride[i]))return false;if(period>hi-k)break;k+=period;}return true;
+    };
+    if(!visit(visit,0,t,0))return -1;
+    if(!p.count)return 0;
+    out=p;return -1;
+}
+inline int coordinate_plan(Input a,U t,Input scales,CoordinatePlan& out,U fuel=20000){
+    out={};CoordinatePlan basis;U total;
+    if(!coordinate_basis(a,t,scales,basis,total))return -1;
+    int c=coordinate_targets(basis,t,out,fuel);if(out.count && out.span>=t/2)out={};return c;
+}
+inline int coordinate_execute(Input a,U t,const CoordinatePlan& p,Budget& b){
+    if(!p.count)return -1;U words=p.span/64+1;if(!b.fits(words,8)||a.size()>4000000/words)return -1;
+    Bits bits(b,p.span);bits.init();for(U x:a)if(x && x<=t){U y=p.encode(x);if(y && y<=p.span){bits.step(y);++b.s.coordinate_steps;}}
+    ++b.s.coordinate_certificates;for(U i=0;i<p.count;++i){U y=p.goals[i];if((bits.d[y/64]>>(y%64))&1)return 1;}return 0;
+}
+// Target-independent reachability index. Owns only the packed bitmap and
+// validated basis; never retains pointers into caller-owned input. Rebuild
+// invalidates old results before allocation. Queries are const/read-only.
+class CoordinateIndex {
+    Stats stats_{};Budget budget_;Array<U> data_;CoordinatePlan basis_{};U span_=0;bool ready_=false;
+public:
+    explicit CoordinateIndex(U cap=64ULL<<20):budget_{cap,stats_},data_(budget_){}
+    CoordinateIndex(const CoordinateIndex&)=delete;
+    CoordinateIndex& operator=(const CoordinateIndex&)=delete;
+    CoordinateIndex(CoordinateIndex&&)=delete;
+    CoordinateIndex& operator=(CoordinateIndex&&)=delete;
+    bool build(Input a,Input scales){
+        ready_=false;data_.clear();stats_={};basis_={};span_=0;
+        CoordinatePlan p;U span;
+        if(!coordinate_basis(a,~U(0),scales,p,span))return false;
+        U words=span/64+1;if(!budget_.fits(words,8)||a.size()>4000000/words)return false;
+        try{Bits bits(budget_,span);bits.init();for(U x:a)if(x){U y=p.encode(x);if(y)bits.step(y);}data_.swap(bits.d);}
+        catch(const Limit&){return false;}catch(const std::bad_alloc&){return false;}
+        basis_=p;span_=span;ready_=true;return true;
+    }
+    Answer query(U t,U fuel=20000)const{
+        if(!ready_)return Answer::resource;if(!t)return Answer::yes;
+        CoordinatePlan p;int c=coordinate_targets(basis_,t,p,fuel);if(c==0)return Answer::no;if(!p.count)return Answer::resource;
+        for(U i=0;i<p.count;++i){U y=p.goals[i];if((data_.p[y/64]>>(y%64))&1)return Answer::yes;}return Answer::no;
+    }
+    bool ready()const{return ready_;}U span()const{return span_;}U dimensions()const{return basis_.dim;}
+    U peak_heap()const{return stats_.peak;}U live_heap()const{return stats_.live;}
+};
+// Canonical cuts in sorted nonzero weights: suffix gcd exceeds prefix sum.
+struct FactorCertificate {
+    U count=0;
+    std::array<U,64> end{},base{};
+    bool operator==(const FactorCertificate&) const = default;
+    // Portable little-endian wire format; no object-layout serialization.
+    U wire_size()const{return count<=64?16+16*count:0;}
+    bool write(std::span<std::byte> out)const{
+        U size=wire_size();if(!size || out.size()!=size)return false;
+        auto put=[&](U pos,U x){for(U j=0;j<8;++j)out[pos+j]=std::byte((x>>(8*j))&255);};
+        put(0,0x31435446435341ULL);put(8,count);for(U i=0;i<count;++i){put(16+16*i,end[i]);put(24+16*i,base[i]);}return true;
+    }
+    static bool read(std::span<const std::byte> in,FactorCertificate& result){
+        result={};if(in.size()<16)return false;
+        auto get=[&](U pos){U x=0;for(U j=0;j<8;++j)x|=U(std::to_integer<unsigned>(in[pos+j]))<<(8*j);return x;};
+        U n=get(8);if(get(0)!=0x31435446435341ULL || n>64 || in.size()!=16+16*n)return false;
+        FactorCertificate p;p.count=n;for(U i=0;i<n;++i){p.end[i]=get(16+16*i);p.base[i]=get(24+16*i);if(!p.base[i] || !p.end[i] || p.end[i]>4096 || (i && p.end[i]<=p.end[i-1]))return false;}
+        result=p;return true;
+    }
+};
+class FactorIndex {
+    struct Group { U base=0,span=0,count=0; unsigned kind=0;
+        std::unique_ptr<U[]> bits; std::unique_ptr<Run[]> runs; };
+    Stats stats_{}; Budget budget_; std::array<Group,64> groups_{};
+    FactorCertificate cert_{}; bool ready_=false,full_band_=false;U full_span_=0;
+    void reset(){ready_=false;for(auto& g:groups_)g=Group{};stats_={};cert_={};full_band_=false;full_span_=0;}
+    bool make_group(Input a,Group& g,U base,U& fuel){
+        g.base=base;U cap=~U(0)/base,span=0,reach=0;bool band=true;
+        for(U x:a){U q=x/base;span+=std::min(q,cap-span);
+            if(band && q-1<=reach)reach+=std::min(q,cap-reach);else band=false;}
+        g.span=span;
+        if(band){g.kind=1;return true;}
+        U words=span/64+1;
+        if(words<=fuel/a.size() && budget_.fits(words,8)){
+            fuel-=words*a.size();Bits bits(budget_,span);bits.init();
+            for(U x:a)bits.step(x/base);
+            g.kind=2;g.bits=std::move(bits.d.p);bits.d.capacity=0;return true;
+        }
+        // Canonical maximal disjoint intervals; retain all reachable sums.
+        Array<Run> cur(budget_),next(budget_);cur.reserve(1);cur[0]={0,0};U n=1;
+        for(U x:a){U q=x/base;if(n>fuel/2)return false;fuel-=2*n;
+            next.reserve(2*n);U i=0,j=0,m=0;
+            while(i<n || (j<n && cur[j].lo<=span-q)){
+                bool shifted=i==n || (j<n && cur[j].lo<=span-q && cur[j].lo+q<cur[i].lo);
+                Run r=shifted?cur[j++]:cur[i++];if(shifted){r.lo+=q;r.hi=std::min(r.hi,span-q)+q;}
+                if(m && (r.lo<=next[m-1].hi || r.lo-next[m-1].hi==1))next[m-1].hi=std::max(next[m-1].hi,r.hi);
+                else next[m++]=r;
+            }cur.swap(next);n=m;
+        }
+        g.kind=3;g.count=n;g.runs=std::move(cur.p);cur.capacity=0;return true;
+    }
+public:
+    explicit FactorIndex(U cap=64ULL<<20):budget_{cap,stats_}{}
+    FactorIndex(const FactorIndex&)=delete;FactorIndex& operator=(const FactorIndex&)=delete;
+    FactorIndex(FactorIndex&&)=delete;FactorIndex& operator=(FactorIndex&&)=delete;
+    void clear(){reset();}
+    bool build(Input a,const FactorCertificate* expected=nullptr,U fuel=4000000){
+        reset();if(a.size()>4096)return false;bool ok=false;
+        try{ok=[&](){
+            Array<U> work(budget_),suffix(budget_);U n=0;for(U x:a)if(x)++n;
+            if(!n){if(expected && *expected!=cert_)return false;full_band_=true;return true;}
+            work.reserve(n);U k=0;for(U x:a)if(x)work[k++]=x;std::sort(work.p.get(),work.p.get()+n);
+            full_band_=true;for(U i=0;i<n;++i){U x=work[i];if(x-1>full_span_){full_band_=false;break;}full_span_+=std::min(x,~U(0)-full_span_);}
+            suffix.reserve(n);U gcd=0;for(U i=n;i--;){gcd=std::gcd(gcd,work[i]);suffix[i]=gcd;}
+            U prefix=0,start=0;bool overflow=false;
+            for(U i=0;i<n;++i){U x=work[i];if(x>~U(0)-prefix)overflow=true;else if(!overflow)prefix+=x;
+                if(i+1==n || (!overflow && suffix[i+1]>prefix)){
+                    if(cert_.count==64)return false;U base=0;for(U j=start;j<=i;++j)base=std::gcd(base,work[j]);
+                    U id=cert_.count++;cert_.end[id]=i+1;cert_.base[id]=base;start=i+1;
+                }}
+            if(expected && *expected!=cert_)return false;
+            suffix.clear();start=0;
+            for(U i=0;i<cert_.count;++i){U end=cert_.end[i];if(!make_group({work.p.get()+start,static_cast<std::size_t>(end-start)},groups_[i],cert_.base[i],fuel))return false;start=end;}
+            return true;
+        }();}catch(const Limit&){}catch(const std::bad_alloc&){}
+        if(!ok){U peak=stats_.peak;reset();stats_.peak=peak;return false;}ready_=true;return true;
+    }
+    Answer query(U t)const{
+        if(!ready_)return Answer::resource;
+        if(full_band_)return t<=full_span_?Answer::yes:Answer::no;
+        for(U i=cert_.count;i--;){const auto& g=groups_[i];U q=t/g.base;t%=g.base;
+            if(q>g.span)return Answer::no;
+            if(g.kind==2 && !((g.bits[q/64]>>(q%64))&1))return Answer::no;
+            if(g.kind==3){auto end=g.runs.get()+g.count;auto it=std::lower_bound(g.runs.get(),end,q,[](Run r,U k){return r.hi<k;});if(it==end || it->lo>q)return Answer::no;}
+        }return t?Answer::no:Answer::yes;
+    }
+    bool ready()const{return ready_;} U factors()const{return cert_.count;}
+    U live_heap()const{return stats_.live;} U peak_heap()const{return stats_.peak;}
+    FactorCertificate certificate()const{return cert_;}
+    U intervals()const{U n=0;for(U i=0;i<cert_.count;++i)if(groups_[i].kind==3)n+=groups_[i].count;return n;}
+};
+// Bounded integer basis discovery, not LLL. Validate every proposal on full input.
+inline U discover_index_basis(Input a,U cap,std::array<U,coordinate_limit-1>& best){
+    if(a.size()<4 || a.size()>4096)return 0;
+    std::array<U,8> smallest{};U nsmall=0;
+    for(U x:a)if(x){U pos=0;while(pos<nsmall && smallest[pos]<=x)++pos;if(pos<smallest.size()){for(U j=std::min<U>(nsmall,7);j>pos;--j)smallest[j]=smallest[j-1];smallest[pos]=x;if(nsmall<8)++nsmall;}}
+    U bestspan=~U(0),bestn=0;
+    for(U seed=1;seed<nsmall;++seed){U B=0;for(U j=0;j<=seed;++j)B=std::gcd(B,smallest[j]);if(B<16)continue;
+        std::array<U,coordinate_limit-1> s{};s[0]=B;U ns=1;
+        while(true){CoordinatePlan p;U span;if(coordinate_basis(a,~U(0),{s.data(),static_cast<std::size_t>(ns)},p,span)){
+                U words=span/64+1;if(words<=cap/8 && words<=4000000/a.size() && span<bestspan){bestspan=span;bestn=ns;best=s;}}
+            if(ns==s.size())break;U g=0,count=0;for(U x:a){for(U j=0;j<ns;++j)x%=s[j];if(x){g=std::gcd(g,x);if(++count==4)break;}}
+            if(count<4 || g<2 || g>=s[ns-1])break;s[ns++]=g;
+        }
+    }return bestn;
+}
+class CompiledIndex {
+    U cap_; FactorIndex factors_; CoordinateIndex coordinates_; unsigned kind_=0;U peak_=0;
+public:
+    explicit CompiledIndex(U cap=64ULL<<20):cap_(cap),factors_(cap),coordinates_(cap){}
+    void clear(){kind_=0;peak_=0;factors_.clear();coordinates_.build({},{});}
+    bool build(Input a,Input scales={}){
+        clear();
+        if(!scales.empty()){if(coordinates_.build(a,scales)){kind_=2;peak_=coordinates_.peak_heap();return true;}peak_=coordinates_.peak_heap();}
+        if(factors_.build(a)){kind_=1;peak_=std::max(peak_,factors_.peak_heap());return true;}
+        peak_=std::max(peak_,factors_.peak_heap());
+        std::array<U,coordinate_limit-1> s{};U n=discover_index_basis(a,cap_,s);
+        if(n && coordinates_.build(a,{s.data(),static_cast<std::size_t>(n)})){kind_=2;peak_=std::max(peak_,coordinates_.peak_heap());return true;}
+        peak_=std::max(peak_,coordinates_.peak_heap());return false;
+    }
+    Answer query(U t,U fuel=20000)const{return kind_==1?factors_.query(t):kind_==2?coordinates_.query(t,fuel):Answer::resource;}
+    bool ready()const{return kind_!=0;}unsigned strategy()const{return kind_;}
+    U factors()const{return kind_==1?factors_.factors():0;}
+    U dimensions()const{return kind_==2?coordinates_.dimensions():0;}
+    U peak_heap()const{return peak_;}U live_heap()const{return factors_.live_heap()+coordinates_.live_heap();}
+};
+
+inline int discover_coordinates(U* a,U& n,U& t,Budget& b){
+    while(n && a[n-1]>t)--n;
+    if(n<32 || n>4096 || t<(U(1)<<36))return -1;
+    Input in{a,static_cast<std::size_t>(n)};U B=0;for(U i=0;i<4;++i)B=std::gcd(B,a[i]);if(B<65536)return -1;
+    std::array<U,coordinate_limit-1> scales{};scales[0]=B;U ns=1;CoordinatePlan best{};
+    while(ns<scales.size()){
+        U g=0,count=0;for(U x:in){for(U i=0;i<ns;++i)x%=scales[i];if(x){g=std::gcd(g,x);if(++count==4)break;}}
+        if(count<4 || g<16 || g>=scales[ns-1])break;scales[ns++]=g;
+        if(ns<3)continue;
+        CoordinatePlan p;int c=coordinate_plan(in,t,{scales.data(),static_cast<std::size_t>(ns)},p);++b.s.coordinate_plans;
+        if(c==0){++b.s.coordinate_rejections;return 0;}
+        if(!p.count)continue;U words=p.span/64+1;if(p.count>1 && (!b.fits(words,8)||n>4000000/words))continue;
+        if(!best.count || p.span<best.span)best=p;
+    }
+    if(!best.count)return -1;
+    if(best.count>1)return coordinate_execute(in,t,best,b);
+    for(U i=0;i<n;++i)a[i]=best.encode(a[i]);std::sort(a,a+n);t=best.span;++b.s.coordinate_transforms;return -1;
+}
+// Implicit decision DAG: exact key (prefix length, remaining target).
+// Only completely disproved nodes are cached.
+inline int residue_dag(Input a,U t,Stats& z,U fuel=120000){
+    if(!t)return 1;if(a.size()>128)return -1;
+    std::array<U,128> v{};U n=0;for(U x:a)if(x && x<=t){if(x==t)return 1;v[n++]=x;}
+    std::sort(v.begin(),v.begin()+n);
+    std::array<U,129> sum{},g{},r64{},r63{};r64[0]=r63[0]=1;
+    for(U i=0;i<n;++i){U x=v[i];sum[i+1]=sum[i]+std::min(x,t-sum[i]);g[i+1]=std::gcd(g[i],x);r64[i+1]=r64[i]|std::rotl(r64[i],int(x%64));r63[i+1]=r63[i]|rotate_mod(r63[i],x%63,63);}
+    struct Entry{U target=0,level=0;};std::array<Entry,1024> memo{};++z.dag_calls;
+    auto visit=[&](auto&& self,U i,U rem)->int{
+        if(!rem)return 1;if(!i || rem>sum[i] || rem%g[i])return 0;
+        if(!(r64[i]&(U(1)<<(rem%64))) || !(r63[i]&(U(1)<<(rem%63)))){++z.dag_cuts;return 0;}
+        if(!fuel)return -1;--fuel;++z.dag_nodes;
+        U h=(rem^(rem>>31))*0x9e3779b97f4a7c15ULL ^ i*0xbf58476d1ce4e5b9ULL;auto& e=memo[h&(memo.size()-1)];
+        if(e.level==i && e.target==rem){++z.dag_hits;return 0;}
+        U x=v[i-1];if(x<=rem){int c=self(self,i-1,rem-x);if(c!=0)return c;}
+        int c=self(self,i-1,rem);if(c==0)e={rem,i};return c;
+    };
+    int c=visit(visit,n,t);if(c>=0)++z.dag_certificates;return c;
+}
+
+template<bool Profile=false>
+inline bool reduced_solve(Input in,U t,Mode m,Budget& b,const Preflight* pf=nullptr){
+    auto& z=b.s;
+    Clock::time_point start;
+    if constexpr(Profile)start=Clock::now();
+    auto done=[&](){if constexpr(Profile)z.pre+=elapsed(start);};
+    if(!t){done();return true;}
+    U n=0,reach=0;
+    if(pf){n=pf->n;reach=pf->reach;}
+    else for(U x:in)if(x && x<=t){
+        if(x==t){done();return true;}
+        ++n;reach+=std::min(t-reach,x);
+    }
+    if(reach<t){done();return false;}
+    Array<U> work(b);
+    work.reserve(n);
+    U j=0;
+    for(U x:in)if(x && x<=t)work[j++]=x;
+    U* p=work.p.get();
+    if(!std::is_sorted(p,p+n))std::sort(p,p+n);
+    if(m=="auto"){
+        if(t>=(U(1)<<20) && n>=16){int c=small_cardinality({p,static_cast<std::size_t>(n)},t,z);if(c>=0){done();return c!=0;}}
+        int cert=congruence_peel(p,n,t,z);if(cert>=0){done();return cert!=0;}
+        cert=force_suffix(p,n,t,z);if(cert>=0){done();return cert!=0;}
+    }
+    if(m=="auto"){int c=discover_join({p,static_cast<std::size_t>(n)},t,b);if(c>=0){done();return c!=0;}
+        for(int pass=0;pass<3;++pass){U prior=t;c=plan_digits(p,n,t,b);if(c>=0){done();return c!=0;}if(t>=prior)break;}
+        if(t>=(U(1)<<30)){c=discover_hierarchy(p,n,t,b);if(c>=0){done();return c!=0;}}
+        if(t>=(U(1)<<36)){c=discover_coordinates(p,n,t,b);if(c>=0){done();return c!=0;}}
+    }
+    Window w{p,n,t,t,z};
+    int cert=w.reduce(m);
+    if(cert>=0){done();return cert!=0;}
+    if(m=="auto" && w.lo==w.hi && w.n){
+        // Compose reductions only on exact targets, with strict progress.
+        for(int pass=0;pass<6 && w.lo==w.hi && w.n && w.hi>=(U(1)<<20);++pass){
+            U before=w.hi,n0=w.n;
+            cert=radix(w.a,w.n,w.hi,z);if(cert>=0){done();return cert!=0;}
+            if(w.hi==before){cert=affine(w.a,w.n,w.hi,z);if(cert>=0){done();return cert!=0;}}
+            if(w.hi==before && w.n<=256 && w.n>=8){
+                for(U mod:{U(64),U(63),U(61)}){cert=modular_peel(w.a,w.n,w.hi,z,mod);if(cert>=0){done();return cert!=0;}if(w.n!=n0)break;}
+            }
+            if(w.hi==before && w.n==n0){cert=gcd_propagate(w.a,w.n,w.hi,z);if(cert>=0){done();return cert!=0;}}
+            if(w.hi==before && w.n==n0)break;
+            ++z.recursive_passes;w.lo=w.hi;cert=w.reduce(m);if(cert>=0){done();return cert!=0;}
+        }
+        if(w.lo==w.hi && w.hi>=(U(1)<<20) && w.n>=8){
+            cert=small_cardinality({w.a,static_cast<std::size_t>(w.n)},w.hi,z);if(cert>=0){done();return cert!=0;}
+        }
+    }
+    if(m=="auto" && w.lo==w.hi && w.n){Input exact{w.a,static_cast<std::size_t>(w.n)};int c=quick_wide(exact,w.hi,z);if(c>=0){done();return c!=0;}c=search_portfolio(exact,w.hi,b);if(c>=0){done();return c!=0;}}
+    if(m=="auto")w.n=group_duplicates(w.a,w.n,w.hi,z);
+    Input a=w.expand(p);
+    if(m=="trained")m=t/in.size()<=1389?"dense":"runs";
+    z.span=w.hi;z.reduced=a.size();
+    done();
+    bool automatic=m=="auto";
+    if(automatic)m=backend(a,w.hi,b);
+    if(m=="noshift" || m=="basic" || m=="nooffset" || m=="noband")m="local";
+    if(!automatic)return solve<Profile>(a,w.hi,m,b);
+    try{return solve<Profile>(a,w.hi,m,b);}
+    catch(const Limit&){}catch(const std::bad_alloc&){}
+    // All backend state is reclaimed before retry; retain the exact reduced
+    // instance. A failed sparse representation is not a negative decision.
+    ++z.backend_retries;
+    try{return solve<Profile>(a,w.hi,m=="mitm"?"local":"blocks",b);}
+    catch(const Limit&){}catch(const std::bad_alloc&){}
+    if(m!="quarter" && a.size()>=16 && a.size()<=44){try{return quarter_mitm(a,w.hi,b);}catch(const Limit&){}catch(const std::bad_alloc&){}}
+    if(w.hi>=(U(1)<<20) && a.size()>=8 && a.size()<=256){for(U mod:{U(127),U(251)}){int c=residue_bounds(a,w.hi,mod,z);if(c>=0)return c!=0;}}
+    int pc=search_portfolio(a,w.hi,b,true);if(pc>=0)return pc!=0;
+    if(a.size()>=16 && a.size()<=128){int c=residue_dag(a,w.hi,z,30000);if(c>=0)return c!=0;}
+    int fallback=bounded_search(a,w.hi,z);if(fallback>=0)return fallback!=0;
+    throw Limit{};
+}
+inline bool valid(Mode m){
+    return m=="compile" || m=="dag" || m=="ntt" || m=="quarter" || m=="mitm" || m=="blocks" || m=="grow" || m=="trained" || m=="noshift" || m=="auto" || m=="threshold" || m=="dense" || m=="runs" ||
+        m=="sparse" || m=="local" || m=="direct" || m=="static" ||
+        m=="basic" || m=="nooffset" || m=="noband" || m=="full" ||
+        m=="credit" || m=="free" || m=="nomargin" || m=="predict";
+}
+template<bool Profile=false>
+inline Answer evaluate(Input a,U t,U cap,Mode m,Stats& z){
+    z={};
+    if(!valid(m))return Answer::invalid;
+    Budget b{cap,z};
+    if(m=="compile"){if(!t)return Answer::yes;++z.compiled_calls;CompiledIndex index(cap);bool ok=index.build(a);z.peak=index.peak_heap();z.compiled_factors=index.factors();if(!ok)return Answer::resource;auto r=index.query(t);if(r!=Answer::resource)++z.compiled_certificates;return r;}
+    if(m=="dag"){int c=residue_dag(a,t,z);return c<0?Answer::resource:c?Answer::yes:Answer::no;}
+    try{
+        try{
+            if(m=="auto"){
+                if(t>=8192 && a.size()>=32){int c=small_alphabet(a,t);if(c>=0){++z.count_certificates;return c?Answer::yes:Answer::no;}}
+                if(t<64){++z.fast_paths;U d=1,goal=U(1)<<t;if(d&goal)return Answer::yes;
+                    for(U x:a)if(x && x<=t){++z.steps;d|=d<<x;if(d&goal)return Answer::yes;}
+                    return Answer::no;
+                }
+                // Avoid a full input scan when a short, diverse prefix can
+                // already reach a small target. The exact DP continues if needed.
+                if(t<8192 && a.size()>=16 && b.fits(t/64+1,8)){
+                    U r=0,g=0;for(U x:a.first(8))if(x && x<=t){r+=std::min(x,t-r);if(g!=1)g=std::gcd(g,x);}
+                    if(r==t && g==1){++z.fast_paths;Bits bits(b,t);bits.init();for(U x:a)if(x && x<=t){++z.steps;if(bits.step(x))return Answer::yes;}return Answer::no;}
+                }
+                Clock::time_point start;
+                if constexpr(Profile)start=Clock::now();
+                Preflight p=inspect(a,t);
+                if constexpr(Profile)z.pre+=elapsed(start);
+                if(p.cert>=0)return p.cert?Answer::yes:Answer::no;
+                if(t>=(U(1)<<20) && p.n<=256 && !residue64(a,t)){++z.residue_rejections;return Answer::no;}
+                if(p.n>=64 && t>=(U(1)<<30) && !b.fits(p.n,8)){int c=quick_wide(a,t,z);if(c>=0)return c?Answer::yes:Answer::no;}
+                U words=t/64+1;
+                // Direct execution wins when the target is cheap and no
+                // strong compression signal is visible. Preserve input order.
+                if(p.g==1 && b.fits(words,8) &&
+                   (words<=128 || (words<=256 && p.small>1 && p.large-p.small>=p.small && words/p.n<=8))){
+                    ++z.fast_paths;
+                    Bits bits(b,t);bits.init();
+                    for(U x:a)if(x && x<=t){++z.steps;if(bits.step(x))return Answer::yes;}
+                    return Answer::no;
+                }
+                // Bounded speculation only when the entire bitmap is small.
+                // Skip clustered/GCD instances that favor exact reduction.
+                if(p.g==1 && p.large-p.small>=p.small && words<=1024 && b.fits(words,8)){
+                    // A probe cannot reach the target before its prefix sum
+                    // does. Gate the probe on a short, cheap prefix bound.
+                    U prefix=0,work=0;
+                    for(U x:a.first(std::min<std::size_t>(a.size(),8)))if(x && x<=t){
+                        work+=1+std::min(prefix,t-x)/64;
+                        prefix+=std::min(x,t-prefix);
+                        if(prefix==t)break;
+                    }
+                    if(prefix==t && work<=2048){
+                        int hit=probe(a,t,b);if(hit>=0){++z.fast_paths;return hit?Answer::yes:Answer::no;}
+                    }
+                }
+                return reduced_solve<Profile>(a,t,m,b,&p)?Answer::yes:Answer::no;
+            }
+            return reduced_solve<Profile>(a,t,m,b)?Answer::yes:Answer::no;
+        }
+        catch(Limit&){}catch(std::bad_alloc&){}
+        // Reclaim the sort buffer and use the exact original path.
+        ++z.retries;
+        Mode retry=(m=="ntt" || m=="dense" || m=="runs" || m=="sparse" || m=="blocks" || m=="grow" || m=="mitm" || m=="quarter")?m:"threshold";
+        try{return solve<Profile>(a,t,retry,b)?Answer::yes:Answer::no;}
+        catch(const Limit&){}catch(const std::bad_alloc&){}
+        // If even the original representation does not fit, attempt a
+        // bounded exact search without dynamic storage, only in auto mode.
+        if(m=="auto"){if(t>=(U(1)<<20) && a.size()>=8 && a.size()<=256){for(U mod:{U(127),U(251)}){int c=residue_bounds(a,t,mod,z);if(c>=0)return c?Answer::yes:Answer::no;}}
+            int c=bounded_search(a,t,z);if(c>=0)return c?Answer::yes:Answer::no;
+            c=search_portfolio(a,t,b,true);if(c>=0)return c?Answer::yes:Answer::no;
+            if(a.size()>=16 && t>=(U(1)<<20))for(U mod:{U(509),U(1021),U(4093)}){c=wide_residue(a,t,mod,z);if(c>=0)return c?Answer::yes:Answer::no;}}
+        if(m=="auto" && a.size()>=16 && a.size()<=128){int c=residue_dag(a,t,z,30000);if(c>=0)return c?Answer::yes:Answer::no;}
+        if(m=="auto" && a.size()>=16 && t>=(U(1)<<36)){++z.compiled_calls;FactorIndex index(cap);bool ok=index.build(a);z.peak=std::max(z.peak,index.peak_heap());if(ok){++z.compiled_certificates;z.compiled_factors=index.factors();return index.query(t);}}
+        return Answer::resource;
+    }catch(Limit&){return Answer::resource;}
+    catch(std::bad_alloc&){return Answer::resource;}
+}
+inline Answer decide_coordinates(Input a,U t,Input scales,U cap,Stats& z){
+    z={};if(!t)return Answer::yes;Budget b{cap,z};CoordinatePlan p;
+    try{++z.coordinate_plans;int c=coordinate_plan(a,t,scales,p);if(c==0){++z.coordinate_rejections;return Answer::no;}c=coordinate_execute(a,t,p,b);return c<0?Answer::resource:c?Answer::yes:Answer::no;}catch(const Limit&){return Answer::resource;}catch(const std::bad_alloc&){return Answer::resource;}
+}
+inline Answer decide(Input a,U t,U cap=64ULL<<20,Mode m="auto"){
+    Stats stats;
+    return evaluate(a,t,cap,m,stats);
+}
+// Workload-aware batch entry point. The compile threshold is a bounded
+// heuristic. Release retained storage before any one-shot fallback.
+struct BatchStats {U peak_heap=0,compiled_queries=0,fallback_queries=0;unsigned strategy=0;};
+inline BatchStats decide_batch(Input a,Input targets,std::span<Answer> out,U cap=64ULL<<20){
+    if(targets.size()!=out.size())throw std::invalid_argument("ASC batch size mismatch");
+    BatchStats report;CompiledIndex index(cap);bool compiled=false;
+    if(targets.size()>=8){compiled=index.build(a);report.peak_heap=index.peak_heap();report.strategy=index.strategy();}
+    for(std::size_t i=0;i<targets.size();++i){
+        if(compiled){auto r=index.query(targets[i]);if(r!=Answer::resource){out[i]=r;++report.compiled_queries;continue;}index.clear();compiled=false;}
+        Stats s;out[i]=evaluate(a,targets[i],cap,"auto",s);report.peak_heap=std::max(report.peak_heap,s.peak);++report.fallback_queries;
+    }return report;
+}
+
+}

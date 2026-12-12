@@ -1,0 +1,229 @@
+Internal ctest changing into directory: /tmp/asc-rc2-build/cmake-gcc
+UpdateCTestConfiguration  from :/tmp/asc-rc2-build/cmake-gcc/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/tmp/asc-rc2-build/cmake-gcc/DartConfiguration.tcl
+Test project /tmp/asc-rc2-build/cmake-gcc
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 3
+      Start  3: asc_rc2_minkowski
+
+3: Test command: /tmp/asc-rc2-build/cmake-gcc/asc_rc2_minkowski
+3: Working Directory: /tmp/asc-rc2-build/cmake-gcc
+3: Test timeout computed to be: 180
+test 16
+      Start 16: asc_port_test
+
+16: Test command: /tmp/asc-rc2-build/cmake-gcc/asc_port_test
+16: Working Directory: /tmp/asc-rc2-build/cmake-gcc
+16: Test timeout computed to be: 180
+test 18
+      Start 18: asc_port_v11_test
+
+18: Test command: /tmp/asc-rc2-build/cmake-gcc/asc_port_v11_test
+18: Working Directory: /tmp/asc-rc2-build/cmake-gcc
+18: Test timeout computed to be: 180
+18: chain_splits=120000
+18: tree_checks=9920 tree_builds=496 tree_composed=526 tree_fallback=0
+18: membership_cardinality=651014 builds=6000 splits=182758 witnesses=1500 restores=600 resource=4 mismatches=0
+ 1/26 Test #18: asc_port_v11_test ................   Passed    1.83 sec
+test 15
+      Start 15: asc_port_structural_test
+
+15: Test command: /tmp/asc-rc2-build/cmake-gcc/asc_port_structural_test
+15: Working Directory: /tmp/asc-rc2-build/cmake-gcc
+15: Test timeout computed to be: 180
+16: evaluations=5236536 yes=2206804 no=2938194 resource=91538 direct_backend=21012 mismatches=0
+ 2/26 Test #16: asc_port_test ....................   Passed    2.86 sec
+test 23
+      Start 23: asc_port_v6_test
+
+23: Test command: /tmp/asc-rc2-build/cmake-gcc/asc_port_v6_test
+23: Working Directory: /tmp/asc-rc2-build/cmake-gcc
+23: Test timeout computed to be: 180
+15: checks=199000 radix_compressions=8766 radix_rejections=6794 congruence_peels=14842 mismatches=0
+ 3/26 Test #15: asc_port_structural_test .........   Passed    1.59 sec
+test 19
+      Start 19: asc_port_v12_test
+
+19: Test command: /tmp/asc-rc2-build/cmake-gcc/asc_port_v12_test
+19: Working Directory: /tmp/asc-rc2-build/cmake-gcc
+19: Test timeout computed to be: 180
+23: group_checks=20500 group_decisions=16160 memo_hits=444 band_hits=224 wide_residue_checks=45000 wide_residue_decisions=21111 ntt_checks=4800 ntt_merges=1417 ntt_limits=2601 hierarchy_checks=15095 active=3273 hierarchy_decisions=4453 multi=60 public_checks=600 mismatches=0
+ 4/26 Test #23: asc_port_v6_test .................   Passed    1.72 sec
+test 17
+      Start 17: asc_port_v10_test
+
+17: Test command: /tmp/asc-rc2-build/cmake-gcc/asc_port_v10_test
+17: Working Directory: /tmp/asc-rc2-build/cmake-gcc
+17: Test timeout computed to be: 180
+19: extension_hits=2000 successful_plans=1200
+19: checks=1218739 compositions=2395 restores=344 resource=5 rollback_checks=242 cache_hits=3293 intern_hits=478762 discarded_nodes=69656
+ 5/26 Test #19: asc_port_v12_test ................   Passed    1.38 sec
+test 9
+      Start  9: asc_port_decomposition_test
+
+9: Test command: /tmp/asc-rc2-build/cmake-gcc/asc_port_decomposition_test
+9: Working Directory: /tmp/asc-rc2-build/cmake-gcc
+9: Test timeout computed to be: 180
+17: membership_equivalence_checks=108202 cardinality_checks=7104 committed_appends=5577 rolled_back_appends=423 collections=2610 restored_snapshots=301 transitions=23753 mismatches=0
+ 6/26 Test #17: asc_port_v10_test ................   Passed    0.94 sec
+test 10
+      Start 10: asc_port_holdout_test
+
+10: Test command: /tmp/asc-rc2-build/cmake-gcc/asc_port_holdout_test
+10: Working Directory: /tmp/asc-rc2-build/cmake-gcc
+10: Test timeout computed to be: 180
+9: quarter_checks=21000 limited=12042 quarter_pops=193105 residue_join_checks=15000 join_decisions=10526 wide_reference=1 mismatches=0
+ 7/26 Test  #9: asc_port_decomposition_test ......   Passed    1.04 sec
+test 14
+      Start 14: asc_port_planner_test
+
+14: Test command: /tmp/asc-rc2-build/cmake-gcc/asc_port_planner_test
+14: Working Directory: /tmp/asc-rc2-build/cmake-gcc
+14: Test timeout computed to be: 180
+10: holdout_checks=1800 yes=1041 no=663 resource=96 zero_heap_decisions=525 digit_plans=1110 transforms=644 multi_decisions=66 digit_rejections=196 mismatches=0
+ 8/26 Test #10: asc_port_holdout_test ............   Passed    0.93 sec
+test 7
+      Start  7: asc_original_contract
+
+7: Test command: /tmp/asc-rc2-build/cmake-gcc/asc_original_contract
+7: Working Directory: /tmp/asc-rc2-build/cmake-gcc
+7: Test timeout computed to be: 180
+14: digit_checks=62281 active=12031 multi=1851 plan_rejections=3293 residue_checks=80000 residue_decisions=69343 propagation_checks=16000 forced=7232 public_checks=3000 mismatches=0
+ 9/26 Test #14: asc_port_planner_test ............   Passed    0.84 sec
+test 21
+      Start 21: asc_port_v14_test
+
+21: Test command: /tmp/asc-rc2-build/cmake-gcc/asc_port_v14_test
+21: Working Directory: /tmp/asc-rc2-build/cmake-gcc
+21: Test timeout computed to be: 180
+7: original_checks=2223936 resource=250952 mismatches=0
+10/26 Test  #7: asc_original_contract ............   Passed    0.81 sec
+test 20
+      Start 20: asc_port_v13_test
+
+20: Test command: /tmp/asc-rc2-build/cmake-gcc/asc_port_v13_test
+20: Working Directory: /tmp/asc-rc2-build/cmake-gcc
+20: Test timeout computed to be: 180
+21: checks=1716319 builds=2000 conversions=2000 operations=10000 resource=0 mismatches=0
+11/26 Test #21: asc_port_v14_test ................   Passed    0.66 sec
+test 13
+      Start 13: asc_port_new_structural_test
+
+13: Test command: /tmp/asc-rc2-build/cmake-gcc/asc_port_new_structural_test
+13: Working Directory: /tmp/asc-rc2-build/cmake-gcc
+13: Test timeout computed to be: 180
+13: checks=192002 affine_compressions=5693 modular_forced=4407 modular_rejections=3927 cardinality_certificates=10804 extended_counts=12000 recursive_passes=13976 mismatches=0
+12/26 Test #13: asc_port_new_structural_test .....   Passed    0.29 sec
+test 26
+      Start 26: asc_port_v9_test
+
+26: Test command: /tmp/asc-rc2-build/cmake-gcc/asc_port_v9_test
+26: Working Directory: /tmp/asc-rc2-build/cmake-gcc
+26: Test timeout computed to be: 180
+20: paired_original_nodes=813 paired_reordered_nodes=93
+20: order_checks=84906 order_trials=9856 order_accepted=3124
+20: checks=1276371 builds=5400 resource=0 collections=667 reclaimed_nodes=231059 pressure_retries=7 checkpoint_restores=240 malformed_rejected=1440 mismatches=0
+13/26 Test #20: asc_port_v13_test ................   Passed    0.40 sec
+test 22
+      Start 22: asc_port_v6_holdout
+
+22: Test command: /tmp/asc-rc2-build/cmake-gcc/asc_port_v6_holdout
+22: Working Directory: /tmp/asc-rc2-build/cmake-gcc
+22: Test timeout computed to be: 180
+22: checks=720 yes=359 no=323 resource=38 zero_heap_decisions=202 hierarchy_transforms=232 hierarchy_rejections=216 grouped_certificates=10 mismatches=0
+14/26 Test #22: asc_port_v6_holdout ..............   Passed    0.20 sec
+test 24
+      Start 24: asc_port_v7_test
+
+24: Test command: /tmp/asc-rc2-build/cmake-gcc/asc_port_v7_test
+24: Working Directory: /tmp/asc-rc2-build/cmake-gcc
+24: Test timeout computed to be: 180
+26: checks=114236 builds=2159 resource_builds=3241 snapshots=225 diagram_selections=5 max_peak=589824 mismatches=0
+15/26 Test #26: asc_port_v9_test .................   Passed    0.27 sec
+test 1
+      Start  1: asc_contract
+
+1: Test command: /tmp/asc-rc2-build/cmake-gcc/asc_contract
+1: Working Directory: /tmp/asc-rc2-build/cmake-gcc
+1: Test timeout computed to be: 180
+24: discovery 0 plans=2 transforms=1 rejections=0
+24: discovery 1 plans=1 transforms=0 rejections=1
+24: plan_checks=27758 active=2586 multi=642 rejects=3377 execution_decisions=4596 dag_checks=16000 dag_decisions=9663 dag_cuts=23266 dag_hits=536 public=11303 structured_certificates=152 mismatches=0
+16/26 Test #24: asc_port_v7_test .................   Passed    0.20 sec
+test 12
+      Start 12: asc_port_index_test
+
+12: Test command: /tmp/asc-rc2-build/cmake-gcc/asc_port_index_test
+12: Working Directory: /tmp/asc-rc2-build/cmake-gcc
+12: Test timeout computed to be: 180
+1: contract_checks=93062 mismatches=0
+17/26 Test  #1: asc_contract .....................   Passed    0.18 sec
+test 11
+      Start 11: asc_port_hybrid_test
+
+11: Test command: /tmp/asc-rc2-build/cmake-gcc/asc_port_hybrid_test
+11: Working Directory: /tmp/asc-rc2-build/cmake-gcc
+11: Test timeout computed to be: 180
+11: checks=120395 builds=1403 resource_builds=1997 symbolic_factors=400 hybrid_selections=400 mismatches=0
+18/26 Test #11: asc_port_hybrid_test .............   Passed    0.12 sec
+test 25
+      Start 25: asc_port_v8_test
+
+25: Test command: /tmp/asc-rc2-build/cmake-gcc/asc_port_v8_test
+25: Working Directory: /tmp/asc-rc2-build/cmake-gcc
+25: Test timeout computed to be: 180
+12: index_builds=1500 index_checks=49508 index_resources=0 max_dimensions=16 max_dimension_span=65535 multi_goals=3 mismatches=0
+19/26 Test #12: asc_port_index_test ..............   Passed    0.15 sec
+test 2
+      Start  2: asc_rc2_contract
+
+2: Test command: /tmp/asc-rc2-build/cmake-gcc/asc_rc2_contract
+2: Working Directory: /tmp/asc-rc2-build/cmake-gcc
+2: Test timeout computed to be: 180
+2: rc2_contract_checks=25 mismatches=0
+20/26 Test  #2: asc_rc2_contract .................   Passed    0.03 sec
+test 8
+      Start  8: asc_port_compiler_modes_test
+
+8: Test command: /tmp/asc-rc2-build/cmake-gcc/asc_port_compiler_modes_test
+8: Working Directory: /tmp/asc-rc2-build/cmake-gcc
+8: Test timeout computed to be: 180
+8: compiler_mode_checks=1800 resource=599 mismatches=0
+21/26 Test  #8: asc_port_compiler_modes_test .....   Passed    0.01 sec
+test 6
+      Start  6: asc_fault_injection
+
+6: Test command: /tmp/asc-rc2-build/cmake-gcc/asc_fault_injection
+6: Working Directory: /tmp/asc-rc2-build/cmake-gcc
+6: Test timeout computed to be: 180
+6: fault_checks=59240 append_rollbacks=4 append_commits=36 mismatches=0
+22/26 Test  #6: asc_fault_injection ..............   Passed    0.01 sec
+test 4
+      Start  4: asc_rc2_large_graph
+
+4: Test command: /tmp/asc-rc2-build/cmake-gcc/asc_rc2_large_graph
+4: Working Directory: /tmp/asc-rc2-build/cmake-gcc
+4: Test timeout computed to be: 180
+25: checks=116690 builds=4413 resource_builds=2787 retained_intervals=30326 multifactor_builds=1399 coordinate_selections=1 mismatches=0
+23/26 Test #25: asc_port_v8_test .................   Passed    0.08 sec
+test 5
+      Start  5: asc_rc2_minkowski_mixed
+
+5: Test command: /tmp/asc-rc2-build/cmake-gcc/asc_rc2_minkowski "300" "mixed"
+5: Working Directory: /tmp/asc-rc2-build/cmake-gcc
+5: Test timeout computed to be: 180
+4: nonterminal_nodes=376572 membership_checks=20000 split_checks=50 peak_heap=8713192 mismatches=0
+24/26 Test  #4: asc_rc2_large_graph ..............   Passed    0.17 sec
+5: nodes=16384 distribution=mixed_1_to_10 trials=300 input_failures=0 failures=0 scratch_retries=80 oracle_checks=1716060
+25/26 Test  #5: asc_rc2_minkowski_mixed ..........   Passed    1.31 sec
+3: nodes=16384 distribution=fixed_10 trials=300 input_failures=0 failures=0 scratch_retries=300 oracle_checks=3010986
+26/26 Test  #3: asc_rc2_minkowski ................   Passed   12.83 sec
+
+100% tests passed, 0 tests failed out of 26
+
+Total Test time (real) =  12.84 sec

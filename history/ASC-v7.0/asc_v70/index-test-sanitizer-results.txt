@@ -1,0 +1,1 @@
+index_builds=100 index_checks=3308 index_resources=0 max_dimensions=16 max_dimension_span=65535 multi_goals=3 mismatches=0

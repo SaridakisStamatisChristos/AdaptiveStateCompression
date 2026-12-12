@@ -1,0 +1,8 @@
+PASS g++  asc/asc.hpp
+PASS g++  asc/diagram.hpp
+PASS g++ -DASC_NO_INT128=1 asc/asc.hpp
+PASS g++ -DASC_NO_INT128=1 asc/diagram.hpp
+PASS clang++  asc/asc.hpp
+PASS clang++  asc/diagram.hpp
+PASS clang++ -DASC_NO_INT128=1 asc/asc.hpp
+PASS clang++ -DASC_NO_INT128=1 asc/diagram.hpp

@@ -1,0 +1,2 @@
+wide_key_minkowski=PASS composition_peak=40601968
+nonterminal_nodes=713306 membership_checks=30000 split_checks=50 peak_heap=16948304 mismatches=0

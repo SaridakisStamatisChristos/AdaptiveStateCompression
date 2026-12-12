@@ -1,0 +1,6 @@
+SOURCE history/ASC-v10.0/asc_v100/new-structural-test.cpp
+SHA256 d2e1726955f8e1f17dda09fd863c2b110090dcbb1cee37184f18e2c2711dba37
+COMMAND ['g++', '-std=c++20', '-O2', '-pthread', '-I', '/mnt/data/ASC-consolidated-rc1', '-I', '/mnt/data/ASC-consolidated-rc1/history/ASC-v10.0/asc_v100', '/mnt/data/ASC-consolidated-rc1/history/ASC-v10.0/asc_v100/new-structural-test.cpp', '-o', '/tmp/tmpysyl81dm/test']
+RUN ['/tmp/tmpysyl81dm/test']
+checks=192002 affine_compressions=5693 modular_forced=4407 modular_rejections=3927 cardinality_certificates=10804 extended_counts=12000 recursive_passes=13976 mismatches=0
+RESULT PASS 0
