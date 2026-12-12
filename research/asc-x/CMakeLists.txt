@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.20)
+project(ASCXResearchCore LANGUAGES CXX)
+enable_testing()
+add_executable(ascx_product src/test_product.cpp)
+target_compile_features(ascx_product PRIVATE cxx_std_20)
+add_test(NAME ascx_product COMMAND ascx_product)
