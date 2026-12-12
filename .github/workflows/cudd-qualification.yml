@@ -1,0 +1,44 @@
+name: CUDD scientific qualification
+on:
+  push:
+    branches: ['research/cudd-qualification']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Build pinned CUDD 3.0.0
+        shell: bash
+        run: |
+          set -euxo pipefail
+          git clone https://github.com/cuddorg/cudd.git "$RUNNER_TEMP/cudd"
+          cd "$RUNNER_TEMP/cudd"
+          git checkout --detach f54f533303640afd5dbe47a05ebeabb3066f2a25
+          test "$(git rev-parse HEAD)" = f54f533303640afd5dbe47a05ebeabb3066f2a25
+          ./configure --prefix="$RUNNER_TEMP/cudd-install" --enable-static --disable-shared CFLAGS="-O3 -DNDEBUG"
+          make -j2
+          make install
+      - name: Compile native comparison
+        shell: bash
+        run: |
+          set -euxo pipefail
+          g++ -std=c++20 -O3 -DNDEBUG -Wall -Wextra -I"$RUNNER_TEMP/cudd-install/include" benchmarks/cudd/compare.cpp "$RUNNER_TEMP/cudd-install/lib/libcudd.a" -lm -o cudd-compare
+      - name: Record environment and execute frozen protocol
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p cudd-evidence
+          { git rev-parse HEAD; uname -a; lscpu; g++ --version; python3 --version; git -C "$RUNNER_TEMP/cudd" rev-parse HEAD; } > cudd-evidence/environment.txt
+          python3 benchmarks/cudd/run.py ./cudd-compare cudd-evidence
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: cudd-qualification-evidence
+          path: cudd-evidence/
+          if-no-files-found: warn

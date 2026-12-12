@@ -1,0 +1,13 @@
+# CUDD 3.0.0 comparison: preregistered protocol
+
+Baseline ASC maintenance commit: 796b42644cbaf2b1f9244cba498b259ab0521312. CUDD upstream release tag cudd-3.0.0 resolves to f54f533303640afd5dbe47a05ebeabb3066f2a25. No ASC source changes.
+
+Compare exact nonnegative uint64 reachability, clipping overflow rather than wrapping. Native CUDD C API, fixed LSB-first order, independent recursive carry shift and Minkowski construction using complemented-edge cofactors and CUDD Boolean operations. Both compilers sort and binary-bundle repeats. This is a comparison with **our adapter**, not a claim about all CUDD-based algorithms. CUDD internal nodes use complemented edges; ASC does not. Count nonterminal nodes, not identical storage units.
+
+Qualification: 1,000 deterministic seeded weight multisets (small, wide, duplicates, overflow), independent sorted explicit reachability oracle, exact cardinality and all reachable values plus negative/positive probes. 96 cases x four algebra operators; 1,001 probes per operation and exact cardinality. Separate overflow test. No timing conclusion if qualification fails.
+
+Benchmark: 14 frozen families, three shuffled paired cold-process repetitions; seven families additionally compare native bounded ASC ordering search and CUDD sifting. Record build, reorder and 8,192 membership query durations; exact cardinality checked for each fixed input; 8,192 independently generated oracle answers validated before timing. Times include compiler/manager initialization in build and exclude workload generation and oracle checking. Optimized ASC query representation checked independently; ordering algorithms differ. No claim of optimal order.
+
+ASC tracked cap 256 MiB, node request 2^22, 100M fuel. CUDD manager memory target 256 MiB, max live nodes 2^22, adapter fuel 100M per build. CUDD memory target is **not** a hard whole-process allocation cap; adapter memo allocations are outside manager. Both cold processes have identical 768 MiB virtual address-space hard cap and 45-second timeout. ASC optimized ordering has its own 256 MiB cap in addition to retained original graph. Process peak RSS includes shared harness/oracle allocations. Internal bytes are not comparable: ASC retained heap vs CUDD manager memory. Report resource/timeout independently from exact decisions. Unexpected exits or mismatches fail campaign, not silent exclusions. Raw rows and environment retained. Medians only from successful trials, comparisons require 3/3 exact both.
+
+External novelty, generalized performance superiority, formal verification and CUDD alternatives such as native ADD/ZDD-based compilation are outside this experiment. No production library dependency is introduced.
