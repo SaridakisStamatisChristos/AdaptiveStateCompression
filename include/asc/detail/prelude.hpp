@@ -1,0 +1,17 @@
+#pragma once
+#include <numeric>
+#include <initializer_list>
+#include <array>
+#include <bit>
+#include <algorithm>
+#include <new>
+#include <utility>
+#include <type_traits>
+#include <cstdint>
+#include <cstddef>
+#include <memory>
+#include <span>
+#include <stdexcept>
+#include <chrono>
+#include <string_view>
+#include <limits>
