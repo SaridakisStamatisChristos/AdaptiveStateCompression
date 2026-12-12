@@ -67,7 +67,25 @@
       "status": "IN_PROGRESS",
       "source": "b9e6b5ea1e869fdf4220d3df1aec446e61db53a1",
       "previous_compile_failure": 48998641862,
-      "notes": "Diagnostic-only const-access compile fix; no protocol or production changes."
+      "notes": "Diagnostic-only const-access compile fix; no protocol or production changes.",
+      "verified_q5": {
+        "shards": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "large_exact": 36,
+        "sweep_exact": 54,
+        "sweep_resource": 90,
+        "contract_assertions": 109
+      }
     }
   },
   "campaigns": {
@@ -109,20 +127,22 @@
       ]
     },
     "Q5": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "verified": [
-        "six seeded ASC/CUDD native high-capacity paired builds, 1,239,648 local checks, finite mathematical checks, dynamic and substitution timeouts"
+        "six seeded ASC/CUDD native high-capacity paired builds, 1,239,648 local checks, finite mathematical checks, dynamic and substitution timeouts",
+        "36 exact high-capacity algebra/split runs, 1,200,000 split queries, 599,764 validated witnesses",
+        "144 resource-grid observations, 54 exact and 90 expected refusals",
+        "109 failure-reason, rollback and recovery assertions",
+        "instrumented large-graph occupied-slot and resident unique-table peak counts"
       ],
-      "remaining": [
-        "high-capacity algebra and exact resource-exhaustion thresholds not exhaustively mapped",
-        "peak node accounting unavailable for original ASC/carry"
-      ],
+      "remaining": [],
       "scope_amendment": {
         "approval": "Owner explicitly removed original reviewer scripts, seeds and logs from qualification requirements.",
         "protocol": "benchmarks/cudd/phase2_terminal/PROTOCOL.md",
         "commit": "da67aca2da4a402d5025b5e7d28f445c27bc48a5",
         "limitation": "Independent seeded experiments, not literal external replication."
-      }
+      },
+      "result": "evidence/cudd-phase2/Q5-TERMINAL-RESULTS.md"
     },
     "Q6": {
       "status": "VERIFIED",
@@ -144,7 +164,7 @@
     }
   },
   "recovery": {
-    "next": "Collect terminal workflow 48998746842 artifacts; verify full coverage and semantic status, publish measurements and close Q1/Q5 on evidence. External reviewer scripts are not required. Do not merge.",
+    "next": "Complete and collect Q1 ordering shards 3 and 4, verify all terminal coverage and update full evidence package. Q5 verified; original reviewer scripts not required.",
     "raw_dir": "evidence/cudd-phase2",
     "summary": "evidence/cudd-phase2/FINAL-RESULTS.md",
     "commands": [
