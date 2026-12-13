@@ -1,0 +1,1 @@
+Additional post-pilot correctness challenge: independently implement digit-carry dynamic programming, test varied radix widths, offsets, shuffled recipes, derived result conversion, capped materialization and noncarry certificate refusal. This does not change timed sources or the acceptance gates.
