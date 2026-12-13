@@ -7,6 +7,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: aa-integration-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   portable:
     strategy:
@@ -32,7 +35,8 @@ jobs:
       - run: cmake --build build --config Release --parallel 2
       - run: ctest --test-dir build -C Release --parallel 2 --output-on-failure
       - run: cmake --install build --config Release --prefix install-aa
-      - run: cmake -S tests/aa_consumer -B consumer-build -DCMAKE_PREFIX_PATH=${{ github.workspace }}/install-aa
+      - name: Configure installed consumer
+        run: python -c "from pathlib import Path; import subprocess; subprocess.check_call(['cmake','-S','tests/aa_consumer','-B','consumer-build','-DCMAKE_PREFIX_PATH='+str(Path('install-aa').resolve())])"
       - run: cmake --build consumer-build --config Release
       - run: ctest --test-dir consumer-build -C Release --output-on-failure
   sanitizer:
