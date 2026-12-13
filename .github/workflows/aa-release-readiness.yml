@@ -1,0 +1,67 @@
+name: AA release candidate readiness
+on:
+  push:
+    branches: [main, 'feature/aa-release-readiness']
+    paths:
+      - 'VERSION'
+      - 'CMakeLists.txt'
+      - 'cmake/**'
+      - 'include/**'
+      - 'tests/aa_consumer/**'
+      - 'tools/package_rc.py'
+      - 'tools/test_package_rc.py'
+      - 'tools/verify_aa.py'
+      - 'tools/aa-source-manifest.json'
+      - 'README.md'
+      - 'CHANGELOG.md'
+      - 'CITATION.cff'
+      - 'THIRD_PARTY_NOTICES.md'
+      - 'LICENSE'
+      - 'docs/LICENSE-STATUS.md'
+      - 'docs/V16-RC1-RELEASE.md'
+      - '.github/workflows/aa-release-readiness.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [g++, clang++]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: python3 tools/verify_aa.py
+      - run: python3 tools/consolidate.py --check
+      - run: python3 tools/test_package_rc.py
+      - run: cmake -S . -B build-rc -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=${{ matrix.compiler }}
+      - run: cmake --build build-rc --target aa_contract aa_chain aa_stride --parallel 2
+      - run: ctest --test-dir build-rc -R '^aa_' --output-on-failure
+      - run: cmake --install build-rc --prefix stage-rc
+      - name: Build and verify reproducible package (not published)
+        run: |
+          python3 tools/package_rc.py stage-rc "$RUNNER_TEMP/aa-sdk.zip" --commit "$GITHUB_SHA"
+          python3 tools/package_rc.py stage-rc "$RUNNER_TEMP/aa-sdk-second.zip" --commit "$GITHUB_SHA"
+          cmp "$RUNNER_TEMP/aa-sdk.zip" "$RUNNER_TEMP/aa-sdk-second.zip"
+          python3 tools/package_rc.py --verify "$RUNNER_TEMP/aa-sdk.zip"
+          python3 -c 'import zipfile,sys; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$RUNNER_TEMP/aa-sdk.zip" "$RUNNER_TEMP/unpacked-sdk"
+      - name: Test relocated SDK consumer
+        run: |
+          cmake -S tests/aa_consumer -B consumer-rc -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=${{ matrix.compiler }} -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/unpacked-sdk"
+          cmake --build consumer-rc --parallel 2
+          ctest --test-dir consumer-rc --output-on-failure
+      - name: Record verification without publishing source
+        run: |
+          printf 'Source %s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/verification.txt"
+          sha256sum "$RUNNER_TEMP/aa-sdk.zip" >> "$RUNNER_TEMP/verification.txt"
+          python3 tools/package_rc.py --verify "$RUNNER_TEMP/aa-sdk.zip" >> "$RUNNER_TEMP/verification.txt"
+          cat "$RUNNER_TEMP/verification.txt" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rc-package-verification-${{ matrix.compiler }}
+          path: ${{ runner.temp }}/verification.txt
+          if-no-files-found: error

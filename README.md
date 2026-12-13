@@ -1,8 +1,23 @@
-# ASC — exact reachability and set algebra
+# ASC-X AA — v16.0.0-rc1 release candidate
 
-**ASC-X AA is the selected engine for new set-algebra workloads (integrated on main).** Use [`<asc/aa.hpp>` / `ASC::aa`](docs/ASC-X-AA.md). The existing v15 solver and symbolic interfaces remain supported; the original description follows.
+**ASC-X AA is the selected engine for new set-algebra workloads, integrated on main.** Use [`<asc/aa.hpp>` / `ASC::aa`](docs/ASC-X-AA.md). The existing v15 solver and symbolic interfaces remain supported; the original description follows.
 
-## ASC v15.0 — consolidated exact reachability engine
+## Quick start: AA
+
+```cpp
+#include <asc/aa.hpp>
+int main() {
+    asc::aa::Session s({{2,4},{3,6}});
+    auto r=s.compose(s.operand(0),s.operand(1),asc::aa::Op::unite);
+    return s.query(r,9) && s.count(r).low==6 ? 0 : 1;
+}
+```
+
+Install with CMake and link `ASC::aa` (C++20). Use `find_package(ASC 16 CONFIG REQUIRED)` for this release. CMake's numeric package version is `16.0.0`; `ASC_RELEASE_VERSION` is `16.0.0-rc1`. The legacy v15 source interfaces are retained; consumers explicitly requesting major 15 must update the CMake version constraint or stay on the v15 reference branch.
+
+[Release status and evidence](docs/V16-RC1-RELEASE.md) · [Changelog](CHANGELOG.md) · [License status](docs/LICENSE-STATUS.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+
+## Historical ASC v15.0 — consolidated exact reachability engine
 
 ASC is a C++20, header-only exact subset-sum and reachability-set algebra system for nonnegative uint64 weights. This is the next locally qualified research release after independently reviewed ASC v14.0 Consolidated RC2. The feature-development freeze is retained: v15 extracts the symbolic library, repairs diagnostics and configuration, and documents exact structured-family bounds. No general polynomial-time or SOTA claim is made.
 
@@ -39,7 +54,7 @@ ctest --test-dir build-symbolic --output-on-failure
 cmake --install build-symbolic --prefix /your/install/prefix
 ```
 
-A consumer can use `find_package(ASC 15 CONFIG REQUIRED)` and link the interface target `ASC::symbolic`. The normal full installation provides `ASC::asc` as before. Standalone symbolic header builds need only C++20. The full header uses C++20 standard threading support. Set `ASC_PORTABLE_ARITHMETIC=ON` in CMake or compile with `-DASC_NO_INT128=1` to exercise portable modular arithmetic without changing compiler capability macros.
+For the v16 package a consumer can use `find_package(ASC 16 CONFIG REQUIRED)` and link the interface target `ASC::symbolic`. The normal full installation provides `ASC::asc` as before. Standalone symbolic header builds need only C++20. The full header uses C++20 standard threading support. Set `ASC_PORTABLE_ARITHMETIC=ON` in CMake or compile with `-DASC_NO_INT128=1` to exercise portable modular arithmetic without changing compiler capability macros.
 
 ## v15 changes and evidence
 
@@ -55,4 +70,4 @@ See `docs/V15-RELEASE-REPORT.md`, `docs/SYMBOLIC-THEOREMS.md`, `docs/RELEASE-GAT
 
 A budget measures tracked heap payload and specified child objects, not total process RSS, allocator metadata or caller buffers. Resource results are not negative certificates. A trusted snapshot has structurally validated graph bytes, not authenticated weight provenance. KnowledgeStore's fallback requires scratch headroom in addition to the reserved store pool and the final result; a 4 MiB cap may legitimately refuse a composition. The theoretical key encoding ceiling is not a guarantee of buildability under any given fuel or memory budget.
 
-Native Windows/MSVC and Ubuntu, direct CUDD comparison, full implementation formal verification and independent review of v15 remain open. No license was assigned or public release authorized. The v15 historical report is preserved; AA is now integrated on main. See [the AA native CI audit](docs/AA-NATIVE-CI-AUDIT.md) for current scope and limitations.
+The historical v15 ledger is preserved. AA's cross-platform integration and native execution CI are green; full performance dominance and independent scientific review remain open. The repository has no assigned project license; the public release/tag remains blocked on rights and license approval. See [the AA native CI audit](docs/AA-NATIVE-CI-AUDIT.md) and [release readiness](docs/V16-RC1-RELEASE.md).
