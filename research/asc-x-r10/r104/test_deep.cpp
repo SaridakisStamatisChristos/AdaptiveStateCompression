@@ -1,0 +1,17 @@
+#include "session.hpp"
+#include "hot_session.hpp"
+#include "material_session.hpp"
+#include "sparse_engine.hpp"
+#include "lifecycle.hpp"
+#include <cassert>
+#include <random>
+#include <set>
+#include <iostream>
+using namespace ascx;using V=std::vector<U>;using T=std::set<U>;
+T sums(const V&w){T r;for(U m=0;m<(U(1)<<w.size());++m){U s=0;bool ok=true;for(size_t i=0;i<w.size();++i)if(m>>i&1){if(w[i]>MAX-s){ok=false;break;}s+=w[i];}if(ok)r.insert(s);}return r;}
+T combine(const T&a,const T&b,Op op){T r;if(op==Op::minkowski){for(U x:a)for(U y:b)if(y<=MAX-x)r.insert(x+y);}else{for(U x:a)if(op==Op::unite||(b.contains(x)==(op==Op::intersect)))r.insert(x);if(op==Op::unite)r.insert(b.begin(),b.end());}return r;}
+void checkw(const V&w,U x,const std::vector<size_t>&m){U s=0;std::set<size_t> seen;for(size_t i:m){assert(i<w.size()&&seen.insert(i).second&&w[i]<=MAX-s);s+=w[i];}assert(s==x);}
+template<class S> void chains(){std::mt19937_64 g(0x104ccd);for(int trial=0;trial<40;++trial){std::vector<V>w(4);std::vector<T>truth;for(auto& x:w){for(int i=0;i<4;++i)x.push_back(g()%8);truth.push_back(sums(x));}S s(w,256);std::vector<typename S::Handle>h;for(size_t i=0;i<w.size();++i)h.push_back(s.operand(i));for(int i=0;i<120;++i){size_t a=g()%h.size(),b=g()%h.size();Op op=Op(g()%4);if(op==Op::minkowski&&i>20)op=Op::intersect;auto z=s.compose(h[a],h[b],op);auto t=combine(truth[a],truth[b],op);assert(s.count(z)==(Count{t.size(),false}));for(U x=0;x<128;++x)assert(s.query(z,x)==t.contains(x));for(U x:t)assert(s.query(z,x));if constexpr(requires{ s.values(z,262144); })assert(s.values(z,262144)==V(t.begin(),t.end()));h.push_back(z);truth.push_back(std::move(t));if(i%13==0)s.clear_cache();}}}
+int main(){size_t probes=0;for(unsigned i=0;i<256;++i){V w(4);for(unsigned j=0;j<4;++j)w[j]=(i>>(2*j))&3;auto truth=sums(w);r104::WitnessPlan p(w);r104::DirectEngine e=r104::DirectEngine::build(w);auto v=e.values();assert(v==V(truth.begin(),truth.end()));auto o=r104::SparseEngine::build(w);assert(o.values()==v);V q={1,3,7};auto t=sums(q);r104::SplitPlan sp(w,q);for(U x=0;x<30;++x){auto z=p.witness(x);assert(bool(z)==truth.contains(x));if(z)checkw(w,x,*z);auto y=sp.split(x);bool ok=false;for(U a:truth)if(a<=x&&t.contains(x-a))ok=true;assert(bool(y)==ok);if(y)assert(truth.contains(y->first)&&t.contains(y->second)&&y->first<=x&&y->second==x-y->first);++probes;}}
+std::mt19937_64 g(0x104abc);for(int i=0;i<600;++i){V w;for(unsigned n=0;n<10;++n)w.push_back(i%3==0?g():i%3==1?g()%65536:g()%8);auto t=sums(w);auto e=r104::SparseEngine::build(w);assert(e.values()==V(t.begin(),t.end()));auto b=r104::build_sparse_fast(w);assert(b==V(t.begin(),t.end()));for(U x:t){assert(e.query(x));++probes;}}
+V powers;for(unsigned i=0;i<64;++i)powers.push_back(U(1)<<i);r104::WitnessPlan w(powers);auto z=w.witness(MAX);assert(z);checkw(powers,MAX,*z);auto e=r104::DirectEngine::build(powers);bool refused=false;try{(void)e.values(100);}catch(const AlgebraResource&){refused=true;}assert(refused);V overflow{MAX,MAX,1,0};r104::WitnessPlan wp(overflow);auto zz=wp.witness(MAX);assert(zz);checkw(overflow,MAX,*zz);assert(!wp.witness(MAX-1));V a,b;for(unsigned i=0;i<20;++i){a.push_back(U(1)<<(3*i));b.push_back(U(3)<<(3*i));}r104::SplitPlan sp(a,b);auto t=sp.split(a[19]+b[18]);assert(t&&t->first==a[19]&&t->second==b[18]);assert(!sp.split(2));chains<r104::KSession>();chains<r104::LSession>();chains<r104::NSession>();chains<r104m::Session>();std::cout<<probes<<" exhaustive/independent probes, 19200 derived chain steps, full-domain and refusal PASS\n";}

@@ -1,0 +1,7 @@
+#include "r9.hpp"
+#include <cassert>
+#include <random>
+#include <iostream>
+using namespace ascx;
+int main(){std::mt19937_64 g(0x909a);size_t n=0;for(int rep=0;rep<600;++rep){std::vector<U>a,b,c;for(unsigned i=0;i<6;++i){a.push_back(rep%2?g()%64:g());b.push_back(rep%2?g()%64:g());c.push_back(rep%2?g()%64:g());}r9::ProductPlan plan({a,b,c});auto x=r8::Portfolio::build(a),y=r8::Portfolio::build(b);for(auto o:{Op::unite,Op::intersect,Op::difference,Op::minkowski}){auto z=plan.compose(0,1,o);auto t=r8::Portfolio::compose(x,y,o);assert(z.count()==t.count());for(U v:t.values(10000))assert(z.query(v));++n;}auto av=x.values(10000);U v=av[g()%av.size()];auto witness=x.witness(v);assert(witness);U s=0;std::set<size_t> seen;for(auto i:*witness){assert(i<a.size()&&seen.insert(i).second&&a[i]<=MAX-s);s+=a[i];}assert(s==v);++n;U w=g();auto p=x.append(w);a.push_back(w);auto q=r8::Portfolio::build(a);assert(p.values(10000)==q.values(10000));assert(r8::Portfolio::restore(p.snapshot()).values(10000)==q.values(10000));n+=2;}
+std::vector<U>a,b,c;for(int i=0;i<20;++i){a.push_back(U(1)<<(3*i));b.push_back(U(3)<<(3*i));c.push_back(U(2)<<(3*i));}r9::ProductPlan p({a,b,c});assert(p.symbolic());auto r=p.compose(0,1,Op::minkowski);assert(r.count()==(Count{U(1)<<40,false}));auto q=p.compose(0,2,Op::minkowski);assert(q.count()==r.count());for(int i=0;i<10000;++i){U v=0;bool valid=true;for(int j=0;j<20;++j){U d=g()%8;v|=d<<(3*j);valid&=d==0||d==1||d==3||d==4;}assert(r.query(v)==valid);++n;}std::cout<<n<<" plan, witness, append, snapshot, symbolic membership checks PASS\n";}

@@ -1,0 +1,1514 @@
+{
+  "run": 49033091758,
+  "completed": 6,
+  "total": 7,
+  "observations": 1260,
+  "shards": [
+    {
+      "id": 150821482547,
+      "data": {
+        "status": {
+          "adaptive/exact": 30,
+          "sylvan4/exact": 30,
+          "r8_batch/exact": 30,
+          "sylvan1/exact": 30,
+          "radix/exact": 30,
+          "r8/exact": 30,
+          "portfolio/exact": 30
+        },
+        "paired": [
+          {
+            "family": 4,
+            "baseline": "adaptive",
+            "metric": "cold",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 1.5593803579840722,
+            "ci95": [
+              1.3480228889772665,
+              1.8020961995910614
+            ],
+            "wins": 28
+          },
+          {
+            "family": 4,
+            "baseline": "adaptive",
+            "metric": "first",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 27.861849211453293,
+            "ci95": [
+              24.954093328177812,
+              31.1460210351316
+            ],
+            "wins": 30
+          },
+          {
+            "family": 4,
+            "baseline": "adaptive",
+            "metric": "warm",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 29.537161518693974,
+            "ci95": [
+              25.573635893780114,
+              33.38438568783677
+            ],
+            "wins": 30
+          },
+          {
+            "family": 4,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.9315396146965974,
+            "ci95": [
+              0.8549668502175292,
+              1.033462526381015
+            ],
+            "wins": 12
+          },
+          {
+            "family": 4,
+            "baseline": "r8",
+            "metric": "first",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 1.4668876068328525,
+            "ci95": [
+              1.3917659845253902,
+              1.5622509906512145
+            ],
+            "wins": 23
+          },
+          {
+            "family": 4,
+            "baseline": "r8",
+            "metric": "warm",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.817630003216973,
+            "ci95": [
+              0.7297329093853334,
+              0.9041649025265395
+            ],
+            "wins": 9
+          },
+          {
+            "family": 4,
+            "baseline": "r8_batch",
+            "metric": "cold",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 1.0167664774493859,
+            "ci95": [
+              0.8078733029066184,
+              1.2302129420784178
+            ],
+            "wins": 16
+          },
+          {
+            "family": 4,
+            "baseline": "r8_batch",
+            "metric": "first",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.6958792180398038,
+            "ci95": [
+              0.5561822072719602,
+              0.7844952728161568
+            ],
+            "wins": 6
+          },
+          {
+            "family": 4,
+            "baseline": "r8_batch",
+            "metric": "warm",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.5594869304491509,
+            "ci95": [
+              0.4859281174326307,
+              0.6071319057816568
+            ],
+            "wins": 3
+          },
+          {
+            "family": 4,
+            "baseline": "radix",
+            "metric": "cold",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 11.952589832822028,
+            "ci95": [
+              10.372583674040294,
+              13.106484287678763
+            ],
+            "wins": 30
+          },
+          {
+            "family": 4,
+            "baseline": "radix",
+            "metric": "first",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 14.843872734835143,
+            "ci95": [
+              12.992207149215446,
+              17.186989066313533
+            ],
+            "wins": 30
+          },
+          {
+            "family": 4,
+            "baseline": "radix",
+            "metric": "warm",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 15.500346829597566,
+            "ci95": [
+              12.972445296302322,
+              18.824976502333
+            ],
+            "wins": 30
+          },
+          {
+            "family": 4,
+            "baseline": "sylvan1",
+            "metric": "cold",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 1112.424789514011,
+            "ci95": [
+              878.6173933860213,
+              1270.8992170358604
+            ],
+            "wins": 30
+          },
+          {
+            "family": 4,
+            "baseline": "sylvan1",
+            "metric": "first",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 133.7854973878895,
+            "ci95": [
+              114.17378352297982,
+              157.87283434215604
+            ],
+            "wins": 30
+          },
+          {
+            "family": 4,
+            "baseline": "sylvan1",
+            "metric": "warm",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 135.80214493115608,
+            "ci95": [
+              111.67044392030412,
+              156.67982109330248
+            ],
+            "wins": 30
+          },
+          {
+            "family": 4,
+            "baseline": "sylvan4",
+            "metric": "cold",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 3507.6939224221464,
+            "ci95": [
+              2953.2304475629608,
+              3876.1626476761626
+            ],
+            "wins": 30
+          },
+          {
+            "family": 4,
+            "baseline": "sylvan4",
+            "metric": "first",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 281.0687275274795,
+            "ci95": [
+              218.25968368325493,
+              377.75838359135514
+            ],
+            "wins": 30
+          },
+          {
+            "family": 4,
+            "baseline": "sylvan4",
+            "metric": "warm",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 312.0429006793984,
+            "ci95": [
+              270.3709874691917,
+              377.01687423685945
+            ],
+            "wins": 30
+          }
+        ],
+        "warning": "CI resamples only 3 seed clusters; conditional exploratory inference. All refusals retained in raw data."
+      }
+    },
+    {
+      "id": 150821482771,
+      "data": {
+        "status": {
+          "adaptive/exact": 30,
+          "sylvan4/exact": 30,
+          "r8_batch/exact": 30,
+          "sylvan1/exact": 30,
+          "radix/exact": 30,
+          "r8/exact": 30,
+          "portfolio/exact": 30
+        },
+        "paired": [
+          {
+            "family": 6,
+            "baseline": "adaptive",
+            "metric": "cold",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 34.73525005490901,
+            "ci95": [
+              31.78813816167475,
+              36.826278705495376
+            ],
+            "wins": 30
+          },
+          {
+            "family": 6,
+            "baseline": "adaptive",
+            "metric": "first",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 2.466207938961482,
+            "ci95": [
+              2.361543738492037,
+              2.613334695986663
+            ],
+            "wins": 30
+          },
+          {
+            "family": 6,
+            "baseline": "adaptive",
+            "metric": "warm",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 2.418123680226013,
+            "ci95": [
+              2.3420666005781943,
+              2.531308191234644
+            ],
+            "wins": 30
+          },
+          {
+            "family": 6,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.9185722862042244,
+            "ci95": [
+              0.8716572953908482,
+              0.9970557372603526
+            ],
+            "wins": 3
+          },
+          {
+            "family": 6,
+            "baseline": "r8",
+            "metric": "first",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.9981016662876876,
+            "ci95": [
+              0.9885246977246623,
+              1.0102594454273082
+            ],
+            "wins": 16
+          },
+          {
+            "family": 6,
+            "baseline": "r8",
+            "metric": "warm",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.9668427208713046,
+            "ci95": [
+              0.9512161220547104,
+              0.9963141486707315
+            ],
+            "wins": 6
+          },
+          {
+            "family": 6,
+            "baseline": "r8_batch",
+            "metric": "cold",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.8986567863834058,
+            "ci95": [
+              0.8432150746786987,
+              0.9427935099097189
+            ],
+            "wins": 4
+          },
+          {
+            "family": 6,
+            "baseline": "r8_batch",
+            "metric": "first",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.9626326022673363,
+            "ci95": [
+              0.951909307936189,
+              0.9814948494839132
+            ],
+            "wins": 8
+          },
+          {
+            "family": 6,
+            "baseline": "r8_batch",
+            "metric": "warm",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.9659242203789495,
+            "ci95": [
+              0.9505856944220192,
+              0.9843666658889821
+            ],
+            "wins": 7
+          },
+          {
+            "family": 6,
+            "baseline": "radix",
+            "metric": "cold",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.8422802771101066,
+            "ci95": [
+              0.7915926042986828,
+              0.8999913132430749
+            ],
+            "wins": 4
+          },
+          {
+            "family": 6,
+            "baseline": "radix",
+            "metric": "first",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.989716401984271,
+            "ci95": [
+              0.9590358871098953,
+              1.0132794327718837
+            ],
+            "wins": 12
+          },
+          {
+            "family": 6,
+            "baseline": "radix",
+            "metric": "warm",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.9983858642829986,
+            "ci95": [
+              0.980311222251868,
+              1.0082554730070377
+            ],
+            "wins": 16
+          },
+          {
+            "family": 6,
+            "baseline": "sylvan1",
+            "metric": "cold",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 377.0885278970272,
+            "ci95": [
+              354.66062813248084,
+              419.8906143035291
+            ],
+            "wins": 30
+          },
+          {
+            "family": 6,
+            "baseline": "sylvan1",
+            "metric": "first",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 7.241441350014396,
+            "ci95": [
+              6.968108492683454,
+              7.444842203289681
+            ],
+            "wins": 30
+          },
+          {
+            "family": 6,
+            "baseline": "sylvan1",
+            "metric": "warm",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 6.911294771954503,
+            "ci95": [
+              6.684322558558368,
+              7.2075254757754275
+            ],
+            "wins": 30
+          },
+          {
+            "family": 6,
+            "baseline": "sylvan4",
+            "metric": "cold",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 621.3124797288929,
+            "ci95": [
+              610.7572005101182,
+              635.3689607637349
+            ],
+            "wins": 30
+          },
+          {
+            "family": 6,
+            "baseline": "sylvan4",
+            "metric": "first",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 10.198361701327348,
+            "ci95": [
+              9.338794350197823,
+              11.858842311821848
+            ],
+            "wins": 30
+          },
+          {
+            "family": 6,
+            "baseline": "sylvan4",
+            "metric": "warm",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 9.198210011265004,
+            "ci95": [
+              9.15573291076404,
+              9.283174605945527
+            ],
+            "wins": 30
+          }
+        ],
+        "warning": "CI resamples only 3 seed clusters; conditional exploratory inference. All refusals retained in raw data."
+      }
+    },
+    {
+      "id": 150821482933,
+      "data": {
+        "status": {
+          "adaptive/exact": 30,
+          "sylvan4/exact": 30,
+          "r8_batch/exact": 30,
+          "sylvan1/exact": 30,
+          "radix/exact": 30,
+          "r8/exact": 30,
+          "portfolio/exact": 30
+        },
+        "paired": [
+          {
+            "family": 3,
+            "baseline": "adaptive",
+            "metric": "cold",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 29.500447284655046,
+            "ci95": [
+              27.907604276529028,
+              31.08583826980792
+            ],
+            "wins": 30
+          },
+          {
+            "family": 3,
+            "baseline": "adaptive",
+            "metric": "first",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 13.745203802788263,
+            "ci95": [
+              12.5898310803255,
+              14.528767624303123
+            ],
+            "wins": 30
+          },
+          {
+            "family": 3,
+            "baseline": "adaptive",
+            "metric": "warm",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 12.539236700142672,
+            "ci95": [
+              11.523165388021539,
+              13.436999988067013
+            ],
+            "wins": 30
+          },
+          {
+            "family": 3,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.8710820300312598,
+            "ci95": [
+              0.8186443163817373,
+              0.9183236732977998
+            ],
+            "wins": 2
+          },
+          {
+            "family": 3,
+            "baseline": "r8",
+            "metric": "first",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 1.0896668699788767,
+            "ci95": [
+              0.9854985468888803,
+              1.1948772993598527
+            ],
+            "wins": 26
+          },
+          {
+            "family": 3,
+            "baseline": "r8",
+            "metric": "warm",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.9529860576676945,
+            "ci95": [
+              0.9059622130821657,
+              1.0385023572308372
+            ],
+            "wins": 6
+          },
+          {
+            "family": 3,
+            "baseline": "r8_batch",
+            "metric": "cold",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.8970446125692245,
+            "ci95": [
+              0.8900337824539841,
+              0.906881344442995
+            ],
+            "wins": 5
+          },
+          {
+            "family": 3,
+            "baseline": "r8_batch",
+            "metric": "first",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.9316309332301621,
+            "ci95": [
+              0.8778576503579633,
+              0.9604791691527739
+            ],
+            "wins": 5
+          },
+          {
+            "family": 3,
+            "baseline": "r8_batch",
+            "metric": "warm",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.8375090704272133,
+            "ci95": [
+              0.7780240602550417,
+              0.8976642449228526
+            ],
+            "wins": 1
+          },
+          {
+            "family": 3,
+            "baseline": "radix",
+            "metric": "cold",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.843833207056886,
+            "ci95": [
+              0.825889281819373,
+              0.874435220044303
+            ],
+            "wins": 4
+          },
+          {
+            "family": 3,
+            "baseline": "radix",
+            "metric": "first",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.9597346725821042,
+            "ci95": [
+              0.957341499861031,
+              0.9609388511627949
+            ],
+            "wins": 3
+          },
+          {
+            "family": 3,
+            "baseline": "radix",
+            "metric": "warm",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.9345696176048038,
+            "ci95": [
+              0.8502224057725353,
+              1.001802105932716
+            ],
+            "wins": 15
+          },
+          {
+            "family": 3,
+            "baseline": "sylvan1",
+            "metric": "cold",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 997.031601023184,
+            "ci95": [
+              913.4476074010157,
+              1109.286549619743
+            ],
+            "wins": 30
+          },
+          {
+            "family": 3,
+            "baseline": "sylvan1",
+            "metric": "first",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 107.94363470303296,
+            "ci95": [
+              94.77880471652841,
+              116.93694829805388
+            ],
+            "wins": 30
+          },
+          {
+            "family": 3,
+            "baseline": "sylvan1",
+            "metric": "warm",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 67.80860468245835,
+            "ci95": [
+              54.76715010171829,
+              78.39278044302814
+            ],
+            "wins": 30
+          },
+          {
+            "family": 3,
+            "baseline": "sylvan4",
+            "metric": "cold",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 1272.257452457314,
+            "ci95": [
+              1224.1913249406496,
+              1347.225860629929
+            ],
+            "wins": 30
+          },
+          {
+            "family": 3,
+            "baseline": "sylvan4",
+            "metric": "first",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 146.79818994563888,
+            "ci95": [
+              131.0084019607459,
+              170.5720478612817
+            ],
+            "wins": 30
+          },
+          {
+            "family": 3,
+            "baseline": "sylvan4",
+            "metric": "warm",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 96.72483111656803,
+            "ci95": [
+              79.25115324106281,
+              116.13897951951088
+            ],
+            "wins": 30
+          }
+        ],
+        "warning": "CI resamples only 3 seed clusters; conditional exploratory inference. All refusals retained in raw data."
+      }
+    },
+    {
+      "id": 150821482957,
+      "data": {
+        "status": {
+          "adaptive/exact": 30,
+          "sylvan4/exact": 30,
+          "r8_batch/exact": 30,
+          "sylvan1/exact": 30,
+          "radix/exact": 30,
+          "r8/exact": 30,
+          "portfolio/exact": 30
+        },
+        "paired": [
+          {
+            "family": 2,
+            "baseline": "adaptive",
+            "metric": "cold",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 200.49696399451307,
+            "ci95": [
+              192.43803437562036,
+              206.74974072310934
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "baseline": "adaptive",
+            "metric": "first",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 89.3621421349004,
+            "ci95": [
+              81.9890424589588,
+              97.4606544489635
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "baseline": "adaptive",
+            "metric": "warm",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 85.96309296937316,
+            "ci95": [
+              82.06306417143585,
+              89.92179133267456
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 1.060801398859632,
+            "ci95": [
+              0.9935002834649274,
+              1.1738596951180524
+            ],
+            "wins": 13
+          },
+          {
+            "family": 2,
+            "baseline": "r8",
+            "metric": "first",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 1.7386773578337251,
+            "ci95": [
+              1.6282127719417332,
+              1.8957793868776274
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "baseline": "r8",
+            "metric": "warm",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.8946581000545181,
+            "ci95": [
+              0.8288493618783522,
+              0.9517372806376474
+            ],
+            "wins": 2
+          },
+          {
+            "family": 2,
+            "baseline": "r8_batch",
+            "metric": "cold",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.9735713131969778,
+            "ci95": [
+              0.9167398862141845,
+              1.0273313344970894
+            ],
+            "wins": 10
+          },
+          {
+            "family": 2,
+            "baseline": "r8_batch",
+            "metric": "first",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.73469076065215,
+            "ci95": [
+              0.7132826631795567,
+              0.7509964179781393
+            ],
+            "wins": 1
+          },
+          {
+            "family": 2,
+            "baseline": "r8_batch",
+            "metric": "warm",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.5587925461240172,
+            "ci95": [
+              0.5217919416482326,
+              0.5907482853103444
+            ],
+            "wins": 0
+          },
+          {
+            "family": 2,
+            "baseline": "radix",
+            "metric": "cold",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 20.998162901248005,
+            "ci95": [
+              20.157403243559685,
+              22.51170509234561
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "baseline": "radix",
+            "metric": "first",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 17.514831509741686,
+            "ci95": [
+              16.581643115061542,
+              18.196181890516606
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "baseline": "radix",
+            "metric": "warm",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 17.024510001432926,
+            "ci95": [
+              16.157706611742874,
+              18.014113539826905
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "baseline": "sylvan1",
+            "metric": "cold",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 4275.660959210532,
+            "ci95": [
+              4169.967792065912,
+              4434.364019876037
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "baseline": "sylvan1",
+            "metric": "first",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 215.19527722216438,
+            "ci95": [
+              191.67153116232987,
+              235.25945408670674
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "baseline": "sylvan1",
+            "metric": "warm",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 203.95634999604187,
+            "ci95": [
+              188.30539151933735,
+              220.9886928492456
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "baseline": "sylvan4",
+            "metric": "cold",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 7525.5359044445295,
+            "ci95": [
+              7321.193651220559,
+              7848.281956630981
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "baseline": "sylvan4",
+            "metric": "first",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 360.91548524105815,
+            "ci95": [
+              328.20098550938735,
+              426.83693077823676
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "baseline": "sylvan4",
+            "metric": "warm",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 377.17912902832023,
+            "ci95": [
+              339.35124409264984,
+              398.1075484528393
+            ],
+            "wins": 30
+          }
+        ],
+        "warning": "CI resamples only 3 seed clusters; conditional exploratory inference. All refusals retained in raw data."
+      }
+    },
+    {
+      "id": 150821482965,
+      "data": {
+        "status": {
+          "adaptive/exact": 30,
+          "sylvan4/exact": 30,
+          "r8_batch/exact": 30,
+          "sylvan1/exact": 30,
+          "radix/exact": 30,
+          "r8/exact": 30,
+          "portfolio/exact": 30
+        },
+        "paired": [
+          {
+            "family": 5,
+            "baseline": "adaptive",
+            "metric": "cold",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.7223522431987205,
+            "ci95": [
+              0.6131986253326782,
+              0.8044790295684912
+            ],
+            "wins": 2
+          },
+          {
+            "family": 5,
+            "baseline": "adaptive",
+            "metric": "first",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.7521464055765748,
+            "ci95": [
+              0.6190489108052007,
+              0.8511450710026928
+            ],
+            "wins": 3
+          },
+          {
+            "family": 5,
+            "baseline": "adaptive",
+            "metric": "warm",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.8604063154541484,
+            "ci95": [
+              0.8208444184864345,
+              0.9144198290726882
+            ],
+            "wins": 5
+          },
+          {
+            "family": 5,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 1.024325484952715,
+            "ci95": [
+              0.8486395252481429,
+              1.1527629519204448
+            ],
+            "wins": 15
+          },
+          {
+            "family": 5,
+            "baseline": "r8",
+            "metric": "first",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 1.0554452850834841,
+            "ci95": [
+              0.9803067731059847,
+              1.1312375557653886
+            ],
+            "wins": 21
+          },
+          {
+            "family": 5,
+            "baseline": "r8",
+            "metric": "warm",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.9742199464084427,
+            "ci95": [
+              0.9608001873074723,
+              0.9994482969080639
+            ],
+            "wins": 10
+          },
+          {
+            "family": 5,
+            "baseline": "r8_batch",
+            "metric": "cold",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.9318348787461107,
+            "ci95": [
+              0.7999522100098638,
+              1.0168065853933042
+            ],
+            "wins": 11
+          },
+          {
+            "family": 5,
+            "baseline": "r8_batch",
+            "metric": "first",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.8900147660593861,
+            "ci95": [
+              0.7245489101785332,
+              1.0183472007771712
+            ],
+            "wins": 6
+          },
+          {
+            "family": 5,
+            "baseline": "r8_batch",
+            "metric": "warm",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.8853726308300628,
+            "ci95": [
+              0.862406995839043,
+              0.9208213544294466
+            ],
+            "wins": 2
+          },
+          {
+            "family": 5,
+            "baseline": "radix",
+            "metric": "cold",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.5688738194421646,
+            "ci95": [
+              0.5310919158185664,
+              0.5929296297890392
+            ],
+            "wins": 1
+          },
+          {
+            "family": 5,
+            "baseline": "radix",
+            "metric": "first",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.9874914186565766,
+            "ci95": [
+              0.8759560642244574,
+              1.1475250417542253
+            ],
+            "wins": 11
+          },
+          {
+            "family": 5,
+            "baseline": "radix",
+            "metric": "warm",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.9836372195908382,
+            "ci95": [
+              0.9686550324792796,
+              0.9917663624656291
+            ],
+            "wins": 14
+          },
+          {
+            "family": 5,
+            "baseline": "sylvan1",
+            "metric": "cold",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 767.237458302704,
+            "ci95": [
+              593.5508831778114,
+              935.4685446385143
+            ],
+            "wins": 30
+          },
+          {
+            "family": 5,
+            "baseline": "sylvan1",
+            "metric": "first",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 6.337946584188052,
+            "ci95": [
+              4.820976730291603,
+              8.061854963567084
+            ],
+            "wins": 29
+          },
+          {
+            "family": 5,
+            "baseline": "sylvan1",
+            "metric": "warm",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 7.266334382210771,
+            "ci95": [
+              6.3541636056119435,
+              8.16901105313883
+            ],
+            "wins": 30
+          },
+          {
+            "family": 5,
+            "baseline": "sylvan4",
+            "metric": "cold",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 1633.6821241404145,
+            "ci95": [
+              1342.7350820084346,
+              1888.011751830405
+            ],
+            "wins": 30
+          },
+          {
+            "family": 5,
+            "baseline": "sylvan4",
+            "metric": "first",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 9.709470100009739,
+            "ci95": [
+              7.056932318466842,
+              12.044827785853965
+            ],
+            "wins": 30
+          },
+          {
+            "family": 5,
+            "baseline": "sylvan4",
+            "metric": "warm",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 14.669337784486189,
+            "ci95": [
+              11.512132853039475,
+              20.311471020315174
+            ],
+            "wins": 30
+          }
+        ],
+        "warning": "CI resamples only 3 seed clusters; conditional exploratory inference. All refusals retained in raw data."
+      }
+    },
+    {
+      "id": 150821483012,
+      "data": {
+        "status": {
+          "adaptive/exact": 30,
+          "sylvan4/exact": 30,
+          "r8_batch/exact": 30,
+          "sylvan1/exact": 30,
+          "radix/exact": 30,
+          "r8/exact": 30,
+          "portfolio/exact": 30
+        },
+        "paired": [
+          {
+            "family": 1,
+            "baseline": "adaptive",
+            "metric": "cold",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.8660318888841184,
+            "ci95": [
+              0.7944944697900731,
+              0.9602605729963168
+            ],
+            "wins": 4
+          },
+          {
+            "family": 1,
+            "baseline": "adaptive",
+            "metric": "first",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 1.6775538067594293,
+            "ci95": [
+              1.502623277713128,
+              2.0563049579709265
+            ],
+            "wins": 30
+          },
+          {
+            "family": 1,
+            "baseline": "adaptive",
+            "metric": "warm",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 1.6727435068831789,
+            "ci95": [
+              1.5199944821434135,
+              2.0117796205808878
+            ],
+            "wins": 30
+          },
+          {
+            "family": 1,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 1.0508964151068567,
+            "ci95": [
+              1.0002174120945917,
+              1.0841469324704696
+            ],
+            "wins": 19
+          },
+          {
+            "family": 1,
+            "baseline": "r8",
+            "metric": "first",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 1.0672168017500219,
+            "ci95": [
+              1.0325156312165917,
+              1.1007735749915284
+            ],
+            "wins": 26
+          },
+          {
+            "family": 1,
+            "baseline": "r8",
+            "metric": "warm",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.9772672855668526,
+            "ci95": [
+              0.9689582240231578,
+              0.986643634879805
+            ],
+            "wins": 6
+          },
+          {
+            "family": 1,
+            "baseline": "r8_batch",
+            "metric": "cold",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 1.0926810089219894,
+            "ci95": [
+              0.9655438484102635,
+              1.2019923512191897
+            ],
+            "wins": 19
+          },
+          {
+            "family": 1,
+            "baseline": "r8_batch",
+            "metric": "first",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.971171713109603,
+            "ci95": [
+              0.9398197217372991,
+              1.0067783512234818
+            ],
+            "wins": 4
+          },
+          {
+            "family": 1,
+            "baseline": "r8_batch",
+            "metric": "warm",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.9064245650915023,
+            "ci95": [
+              0.8623091555547153,
+              0.9605422644051659
+            ],
+            "wins": 5
+          },
+          {
+            "family": 1,
+            "baseline": "radix",
+            "metric": "cold",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.4953899389355221,
+            "ci95": [
+              0.42287013923647165,
+              0.6290093628915786
+            ],
+            "wins": 0
+          },
+          {
+            "family": 1,
+            "baseline": "radix",
+            "metric": "first",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 0.9808982021616521,
+            "ci95": [
+              0.9706179278178982,
+              0.9970849139573955
+            ],
+            "wins": 4
+          },
+          {
+            "family": 1,
+            "baseline": "radix",
+            "metric": "warm",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 1.0278779575940304,
+            "ci95": [
+              0.983840210099967,
+              1.0557286557742331
+            ],
+            "wins": 25
+          },
+          {
+            "family": 1,
+            "baseline": "sylvan1",
+            "metric": "cold",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 34770.940231028355,
+            "ci95": [
+              23740.423538448973,
+              70172.64678166575
+            ],
+            "wins": 30
+          },
+          {
+            "family": 1,
+            "baseline": "sylvan1",
+            "metric": "first",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 13.950493518503595,
+            "ci95": [
+              9.51134432275892,
+              27.67704936291062
+            ],
+            "wins": 30
+          },
+          {
+            "family": 1,
+            "baseline": "sylvan1",
+            "metric": "warm",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 11.635931097359212,
+            "ci95": [
+              9.316792456502549,
+              17.56746786306053
+            ],
+            "wins": 30
+          },
+          {
+            "family": 1,
+            "baseline": "sylvan4",
+            "metric": "cold",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 37495.340033734465,
+            "ci95": [
+              29049.048102137054,
+              60139.615320077704
+            ],
+            "wins": 30
+          },
+          {
+            "family": 1,
+            "baseline": "sylvan4",
+            "metric": "first",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 20.064645619534904,
+            "ci95": [
+              15.718260856830689,
+              31.454693178003836
+            ],
+            "wins": 30
+          },
+          {
+            "family": 1,
+            "baseline": "sylvan4",
+            "metric": "warm",
+            "pairs": 30,
+            "seeds": 3,
+            "geomean": 17.780956821282977,
+            "ci95": [
+              15.460119301839146,
+              22.895781827800818
+            ],
+            "wins": 30
+          }
+        ],
+        "warning": "CI resamples only 3 seed clusters; conditional exploratory inference. All refusals retained in raw data."
+      }
+    }
+  ]
+}

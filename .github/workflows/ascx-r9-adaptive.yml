@@ -1,0 +1,73 @@
+name: ASC-X R9.2 adaptive split and witness qualification
+on:
+  push:
+    branches: [research/asc-x-dominance]
+    paths:
+      - 'research/asc-x-r9/adaptive/**'
+      - '.github/workflows/ascx-r9-adaptive.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        # Namespace-only CUDD compile repair; original Sylvan run is preserved.
+        engine: ${{ fromJSON(github.event_name == 'push' && '["cudd"]' || '["cudd","sylvan"]') }}
+        family: [0,1,2,3,4,5,6]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Record environment
+        run: |
+          mkdir -p r92-evidence
+          { git rev-parse HEAD; uname -a; lscpu; g++ --version; python3 --version; } > r92-evidence/environment.txt
+          sha256sum research/asc-x-r9/adaptive/* > r92-evidence/SOURCE.sha256
+          echo 'b0618fdad119d17a4971e1261313f51206ab92ebce53ceb78db7de457d6218af  asc.hpp' | sha256sum -c
+      - name: Build pinned CUDD and comparator
+        if: matrix.engine == 'cudd'
+        run: |
+          set -euxo pipefail
+          git clone https://github.com/cuddorg/cudd.git "$RUNNER_TEMP/cudd"
+          cd "$RUNNER_TEMP/cudd"
+          git checkout --detach f54f533303640afd5dbe47a05ebeabb3066f2a25
+          test "$(git rev-parse HEAD)" = f54f533303640afd5dbe47a05ebeabb3066f2a25
+          autoreconf -fi
+          ./configure --prefix="$RUNNER_TEMP/cudd-install" --enable-static --disable-shared CFLAGS="-O3 -DNDEBUG -std=gnu11"
+          make -j2
+          make install
+          cd "$GITHUB_WORKSPACE"
+          g++ -std=c++20 -O3 -DNDEBUG -DR9_CUDD -Iresearch/asc-x-r9/src -Iresearch/asc-x/src -Iresearch/asc-x-r8/src -I"$RUNNER_TEMP/cudd-install/include" research/asc-x-r9/adaptive/bench.cpp "$RUNNER_TEMP/cudd-install/lib/libcudd.a" -lm -pthread -o /tmp/r9bench
+      - name: Build pinned Sylvan and comparator
+        if: matrix.engine == 'sylvan'
+        run: |
+          cmake -S research/asc-x-r9/adaptive -B build/sylvan -DCMAKE_BUILD_TYPE=Release
+          cmake --build build/sylvan --target r9_adaptive_sylvan --parallel 2
+          test "$(git -C build/sylvan/_deps/lace-src rev-parse HEAD)" = d6ff29179d9a5035dd91a8f6b58f635964460e34
+          test "$(git -C build/sylvan/_deps/sylvan-src rev-parse HEAD)" = fe8f9463a5f64ea8542534d82dd74a6766de127b
+          cp build/sylvan/r9_adaptive_sylvan /tmp/r9bench
+      - name: Exact smoke
+        run: |
+          python3 research/asc-x-r9/adaptive/run.py r92-evidence/smoke.csv /tmp/r9bench ${{ matrix.engine }} ${{ matrix.family }} smoke
+          cat r92-evidence/smoke.csv
+      - name: Frozen paired operation qualification
+        run: python3 research/asc-x-r9/adaptive/run.py r92-evidence/paired.csv /tmp/r9bench ${{ matrix.engine }} ${{ matrix.family }} full
+      - name: Analyze and retain outcomes
+        if: always()
+        run: |
+          if test -f r92-evidence/paired.csv; then
+            python3 research/asc-x-r9/adaptive/analyze.py r92-evidence/paired.csv > r92-evidence/summary.json
+            python3 -c 'import json; d=json.load(open("r92-evidence/summary.json")); print(json.dumps(d,separators=(",",":")))'
+          fi
+          cd r92-evidence
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r92-${{ matrix.engine }}-${{ matrix.family }}
+          path: r92-evidence/
+          if-no-files-found: warn

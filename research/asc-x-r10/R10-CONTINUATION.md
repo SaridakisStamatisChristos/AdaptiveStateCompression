@@ -1,0 +1,3 @@
+# Continuation after R10
+
+Recover branch research/asc-x-dominance and draft PR #3. Preserve all frozen versions and do not merge. Recover seven remaining native archives from runs listed in R10-REPORT.md; verify raw rows, source hashes and paired ratios. Preserve losses and timeouts. R10.2 mixed cache and resident first/changed operation losses remain. R11 mathematical compression research follows only after reconciliation; R12 unified allocator/reclamation/concurrency, R13 adversarial scale, R14 alternative exact baselines, R15 independent audit, R16 publication/production authorization. Full local checkpoint contains detailed continuation and verification scripts.

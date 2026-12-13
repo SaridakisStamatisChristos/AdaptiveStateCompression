@@ -1,0 +1,2352 @@
+{
+  "run": 49036198869,
+  "jobs": [
+    {
+      "name": "native (cudd, 3)",
+      "id": 150831512128,
+      "conclusion": "failure"
+    },
+    {
+      "name": "native (cudd, 2)",
+      "id": 150831512265,
+      "conclusion": "failure"
+    },
+    {
+      "name": "native (sylvan, 1)",
+      "id": 150831512304,
+      "conclusion": "success"
+    },
+    {
+      "name": "native (sylvan, 0)",
+      "id": 150831512322,
+      "conclusion": "success"
+    },
+    {
+      "name": "native (sylvan, 5)",
+      "id": 150831512325,
+      "conclusion": "success"
+    },
+    {
+      "name": "native (cudd, 5)",
+      "id": 150831512328,
+      "conclusion": "failure"
+    },
+    {
+      "name": "native (cudd, 4)",
+      "id": 150831512346,
+      "conclusion": "failure"
+    },
+    {
+      "name": "native (cudd, 6)",
+      "id": 150831512371,
+      "conclusion": "failure"
+    },
+    {
+      "name": "native (sylvan, 6)",
+      "id": 150831512400,
+      "conclusion": "success"
+    },
+    {
+      "name": "native (sylvan, 2)",
+      "id": 150831512406,
+      "conclusion": "success"
+    },
+    {
+      "name": "native (sylvan, 4)",
+      "id": 150831512408,
+      "conclusion": "success"
+    },
+    {
+      "name": "native (cudd, 1)",
+      "id": 150831512409,
+      "conclusion": "failure"
+    },
+    {
+      "name": "native (sylvan, 3)",
+      "id": 150831512468,
+      "conclusion": "success"
+    },
+    {
+      "name": "native (cudd, 0)",
+      "id": 150831512511,
+      "conclusion": "failure"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "r9life-sylvan-5",
+      "id": 16643465751,
+      "size_in_bytes": 9862,
+      "expired": false
+    },
+    {
+      "name": "r9life-sylvan-2",
+      "id": 16643381799,
+      "size_in_bytes": 10238,
+      "expired": false
+    },
+    {
+      "name": "r9life-cudd-3",
+      "id": 16643226906,
+      "size_in_bytes": 2337,
+      "expired": false
+    },
+    {
+      "name": "r9life-cudd-1",
+      "id": 16643103137,
+      "size_in_bytes": 2361,
+      "expired": false
+    },
+    {
+      "name": "r9life-cudd-6",
+      "id": 16643096700,
+      "size_in_bytes": 2339,
+      "expired": false
+    },
+    {
+      "name": "r9life-cudd-2",
+      "id": 16642992529,
+      "size_in_bytes": 2337,
+      "expired": false
+    },
+    {
+      "name": "r9life-sylvan-0",
+      "id": 16642877779,
+      "size_in_bytes": 10122,
+      "expired": false
+    },
+    {
+      "name": "r9life-cudd-0",
+      "id": 16642832508,
+      "size_in_bytes": 2331,
+      "expired": false
+    },
+    {
+      "name": "r9life-sylvan-3",
+      "id": 16642788476,
+      "size_in_bytes": 10519,
+      "expired": false
+    },
+    {
+      "name": "r9life-sylvan-6",
+      "id": 16642758019,
+      "size_in_bytes": 8527,
+      "expired": false
+    },
+    {
+      "name": "r9life-sylvan-4",
+      "id": 16642573643,
+      "size_in_bytes": 10023,
+      "expired": false
+    },
+    {
+      "name": "r9life-sylvan-1",
+      "id": 16642478306,
+      "size_in_bytes": 10108,
+      "expired": false
+    },
+    {
+      "name": "r9life-cudd-5",
+      "id": 16642269070,
+      "size_in_bytes": 2329,
+      "expired": false
+    },
+    {
+      "name": "r9life-cudd-4",
+      "id": 16642199371,
+      "size_in_bytes": 2369,
+      "expired": false
+    }
+  ],
+  "shards": [
+    {
+      "name": "native (sylvan, 1)",
+      "id": 150831512304,
+      "data": {
+        "status": {
+          "sylvan1/exact": 120,
+          "r9/exact": 120,
+          "sylvan4/exact": 120,
+          "r8/exact": 120
+        },
+        "comparisons": [
+          {
+            "family": 1,
+            "task": 0,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 0.07162612530143823,
+            "ci95": [
+              0.06536292149907165,
+              0.07551669124713944
+            ],
+            "wins": 0
+          },
+          {
+            "family": 1,
+            "task": 0,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 0.0726380629009652,
+            "ci95": [
+              0.06500187526814429,
+              0.07842853762101966
+            ],
+            "wins": 0
+          },
+          {
+            "family": 1,
+            "task": 0,
+            "baseline": "sylvan1",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 102.99506310540175,
+            "ci95": [
+              101.06068600195857,
+              105.22914460613495
+            ],
+            "wins": 30
+          },
+          {
+            "family": 1,
+            "task": 0,
+            "baseline": "sylvan1",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 3.511008663007276,
+            "ci95": [
+              3.313230246795599,
+              3.7950286968006526
+            ],
+            "wins": 30
+          },
+          {
+            "family": 1,
+            "task": 0,
+            "baseline": "sylvan4",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 109.79886133607388,
+            "ci95": [
+              105.71313034045302,
+              114.49894576062081
+            ],
+            "wins": 30
+          },
+          {
+            "family": 1,
+            "task": 0,
+            "baseline": "sylvan4",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 5.559689206769738,
+            "ci95": [
+              5.23531791740877,
+              6.008742500466807
+            ],
+            "wins": 30
+          },
+          {
+            "family": 1,
+            "task": 1,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 1.4260508167572745,
+            "ci95": [
+              1.4078664335388844,
+              1.4450955845403997
+            ],
+            "wins": 29
+          },
+          {
+            "family": 1,
+            "task": 1,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 2.1987441575524747,
+            "ci95": [
+              2.087327740022349,
+              2.4292094451541493
+            ],
+            "wins": 30
+          },
+          {
+            "family": 1,
+            "task": 1,
+            "baseline": "sylvan1",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 14176.991203925638,
+            "ci95": [
+              13883.558549410129,
+              14551.783593681377
+            ],
+            "wins": 30
+          },
+          {
+            "family": 1,
+            "task": 1,
+            "baseline": "sylvan1",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 19587.254925574092,
+            "ci95": [
+              17961.11198486471,
+              21743.478940750734
+            ],
+            "wins": 30
+          },
+          {
+            "family": 1,
+            "task": 1,
+            "baseline": "sylvan4",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 15352.297365777526,
+            "ci95": [
+              14934.369353328995,
+              15997.709716481842
+            ],
+            "wins": 30
+          },
+          {
+            "family": 1,
+            "task": 1,
+            "baseline": "sylvan4",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 17588.3113719508,
+            "ci95": [
+              16452.37900607199,
+              19673.12193793888
+            ],
+            "wins": 30
+          },
+          {
+            "family": 1,
+            "task": 2,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 5.183164583889597,
+            "ci95": [
+              5.082490680573328,
+              5.349875819394265
+            ],
+            "wins": 30
+          },
+          {
+            "family": 1,
+            "task": 2,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 25.946193194304218,
+            "ci95": [
+              25.08766752108775,
+              27.34673779143461
+            ],
+            "wins": 30
+          },
+          {
+            "family": 1,
+            "task": 2,
+            "baseline": "sylvan1",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 9629.903481707664,
+            "ci95": [
+              9463.97357411777,
+              9817.514014023047
+            ],
+            "wins": 30
+          },
+          {
+            "family": 1,
+            "task": 2,
+            "baseline": "sylvan1",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 23.795047112555366,
+            "ci95": [
+              22.139099219919203,
+              25.00335592367716
+            ],
+            "wins": 30
+          },
+          {
+            "family": 1,
+            "task": 2,
+            "baseline": "sylvan4",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 9934.098258360536,
+            "ci95": [
+              9755.369913951883,
+              10079.393818276649
+            ],
+            "wins": 30
+          },
+          {
+            "family": 1,
+            "task": 2,
+            "baseline": "sylvan4",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 26.80880552139429,
+            "ci95": [
+              25.11553411485757,
+              29.542255518746813
+            ],
+            "wins": 30
+          },
+          {
+            "family": 1,
+            "task": 3,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 1.0087227542851807,
+            "ci95": [
+              0.9956757602123455,
+              1.0337730073182492
+            ],
+            "wins": 19
+          },
+          {
+            "family": 1,
+            "task": 3,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 0.9936724677687653,
+            "ci95": [
+              0.9725344710962283,
+              1.0177898340810336
+            ],
+            "wins": 14
+          },
+          {
+            "family": 1,
+            "task": 3,
+            "baseline": "sylvan1",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 10880.278404664505,
+            "ci95": [
+              10756.245208919801,
+              10989.421263231969
+            ],
+            "wins": 30
+          },
+          {
+            "family": 1,
+            "task": 3,
+            "baseline": "sylvan1",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 3308.6155743750423,
+            "ci95": [
+              3171.4994545365116,
+              3425.830249072569
+            ],
+            "wins": 30
+          },
+          {
+            "family": 1,
+            "task": 3,
+            "baseline": "sylvan4",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 13033.35524909812,
+            "ci95": [
+              12957.214107289457,
+              13090.54598285081
+            ],
+            "wins": 30
+          },
+          {
+            "family": 1,
+            "task": 3,
+            "baseline": "sylvan4",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 4449.964845463446,
+            "ci95": [
+              4086.761913334755,
+              4743.642067362264
+            ],
+            "wins": 30
+          }
+        ],
+        "warning": "Conditional paired estimates; three seed clusters; explicit refusals retained."
+      }
+    },
+    {
+      "name": "native (sylvan, 0)",
+      "id": 150831512322,
+      "data": {
+        "status": {
+          "sylvan1/exact": 120,
+          "r9/exact": 120,
+          "sylvan4/exact": 120,
+          "r8/exact": 120
+        },
+        "comparisons": [
+          {
+            "family": 0,
+            "task": 0,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 0.05868990496633516,
+            "ci95": [
+              0.055811947277515025,
+              0.06485024231944655
+            ],
+            "wins": 0
+          },
+          {
+            "family": 0,
+            "task": 0,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 0.06347838391899802,
+            "ci95": [
+              0.05972707064838866,
+              0.07057915180931404
+            ],
+            "wins": 0
+          },
+          {
+            "family": 0,
+            "task": 0,
+            "baseline": "sylvan1",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 8.784456904047518,
+            "ci95": [
+              8.113538499027346,
+              9.821899565464657
+            ],
+            "wins": 30
+          },
+          {
+            "family": 0,
+            "task": 0,
+            "baseline": "sylvan1",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 1.665025369072794,
+            "ci95": [
+              1.5653947553995877,
+              1.7972021116637504
+            ],
+            "wins": 30
+          },
+          {
+            "family": 0,
+            "task": 0,
+            "baseline": "sylvan4",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 20.705076252436484,
+            "ci95": [
+              18.854563475007687,
+              22.964763052969893
+            ],
+            "wins": 30
+          },
+          {
+            "family": 0,
+            "task": 0,
+            "baseline": "sylvan4",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 3.616825057505837,
+            "ci95": [
+              2.9644459764587148,
+              4.690003292551194
+            ],
+            "wins": 30
+          },
+          {
+            "family": 0,
+            "task": 1,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 1.013420874976592,
+            "ci95": [
+              0.9286151710743855,
+              1.0681876501054122
+            ],
+            "wins": 16
+          },
+          {
+            "family": 0,
+            "task": 1,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 0.9159490781071628,
+            "ci95": [
+              0.8388284996288702,
+              0.995228141506103
+            ],
+            "wins": 11
+          },
+          {
+            "family": 0,
+            "task": 1,
+            "baseline": "sylvan1",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 1969.5350202154673,
+            "ci95": [
+              1683.0446507231845,
+              2406.7710870894116
+            ],
+            "wins": 30
+          },
+          {
+            "family": 0,
+            "task": 1,
+            "baseline": "sylvan1",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 270.261581641717,
+            "ci95": [
+              261.5080282912464,
+              276.51277370894996
+            ],
+            "wins": 30
+          },
+          {
+            "family": 0,
+            "task": 1,
+            "baseline": "sylvan4",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 6038.440789499026,
+            "ci95": [
+              5883.467270612714,
+              6287.897389158655
+            ],
+            "wins": 30
+          },
+          {
+            "family": 0,
+            "task": 1,
+            "baseline": "sylvan4",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 276.94607501308843,
+            "ci95": [
+              253.14289357274288,
+              290.23879974583855
+            ],
+            "wins": 30
+          },
+          {
+            "family": 0,
+            "task": 2,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 3.0686574213020985,
+            "ci95": [
+              2.960494340699207,
+              3.1464183042291203
+            ],
+            "wins": 30
+          },
+          {
+            "family": 0,
+            "task": 2,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 8.596525338909125,
+            "ci95": [
+              8.399027731375364,
+              8.817099595904025
+            ],
+            "wins": 30
+          },
+          {
+            "family": 0,
+            "task": 2,
+            "baseline": "sylvan1",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 631.6185260155274,
+            "ci95": [
+              620.8007804967591,
+              647.868557004935
+            ],
+            "wins": 30
+          },
+          {
+            "family": 0,
+            "task": 2,
+            "baseline": "sylvan1",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 7.798462037343824,
+            "ci95": [
+              7.426990861025967,
+              8.313491727954439
+            ],
+            "wins": 30
+          },
+          {
+            "family": 0,
+            "task": 2,
+            "baseline": "sylvan4",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 1750.55550797705,
+            "ci95": [
+              1741.8482545253587,
+              1768.0957024125833
+            ],
+            "wins": 30
+          },
+          {
+            "family": 0,
+            "task": 2,
+            "baseline": "sylvan4",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 8.633013706223268,
+            "ci95": [
+              7.831822153580449,
+              9.229526839564258
+            ],
+            "wins": 30
+          },
+          {
+            "family": 0,
+            "task": 3,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 0.9820051909656932,
+            "ci95": [
+              0.7924937410733803,
+              1.0965060351915592
+            ],
+            "wins": 16
+          },
+          {
+            "family": 0,
+            "task": 3,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 0.9729540814993293,
+            "ci95": [
+              0.7917864719646435,
+              1.167253121849258
+            ],
+            "wins": 15
+          },
+          {
+            "family": 0,
+            "task": 3,
+            "baseline": "sylvan1",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 2588.616310424749,
+            "ci95": [
+              2017.4902075234165,
+              3113.830557948631
+            ],
+            "wins": 30
+          },
+          {
+            "family": 0,
+            "task": 3,
+            "baseline": "sylvan1",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 578.0800866343177,
+            "ci95": [
+              516.0629289817011,
+              636.2098104778728
+            ],
+            "wins": 30
+          },
+          {
+            "family": 0,
+            "task": 3,
+            "baseline": "sylvan4",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 7384.334631755003,
+            "ci95": [
+              6974.463460798009,
+              7723.359396589921
+            ],
+            "wins": 30
+          },
+          {
+            "family": 0,
+            "task": 3,
+            "baseline": "sylvan4",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 672.6014888292782,
+            "ci95": [
+              643.9521285574396,
+              713.0946434725652
+            ],
+            "wins": 30
+          }
+        ],
+        "warning": "Conditional paired estimates; three seed clusters; explicit refusals retained."
+      }
+    },
+    {
+      "name": "native (sylvan, 5)",
+      "id": 150831512325,
+      "data": {
+        "status": {
+          "sylvan1/exact": 120,
+          "r9/exact": 120,
+          "sylvan4/exact": 120,
+          "r8/exact": 120
+        },
+        "comparisons": [
+          {
+            "family": 5,
+            "task": 0,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 0.0827882412477544,
+            "ci95": [
+              0.07214463582507068,
+              0.10840266396742408
+            ],
+            "wins": 0
+          },
+          {
+            "family": 5,
+            "task": 0,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 0.07252357183119403,
+            "ci95": [
+              0.06420812399528902,
+              0.089278576055598
+            ],
+            "wins": 0
+          },
+          {
+            "family": 5,
+            "task": 0,
+            "baseline": "sylvan1",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 31.651515327192723,
+            "ci95": [
+              25.553728629112143,
+              39.6031759922516
+            ],
+            "wins": 30
+          },
+          {
+            "family": 5,
+            "task": 0,
+            "baseline": "sylvan1",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 3.07693531921973,
+            "ci95": [
+              2.090045154807333,
+              4.589165073499706
+            ],
+            "wins": 29
+          },
+          {
+            "family": 5,
+            "task": 0,
+            "baseline": "sylvan4",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 71.09832209758804,
+            "ci95": [
+              57.369598400224376,
+              86.16511043091349
+            ],
+            "wins": 30
+          },
+          {
+            "family": 5,
+            "task": 0,
+            "baseline": "sylvan4",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 3.8232023904502146,
+            "ci95": [
+              2.872485233797707,
+              5.445398637854061
+            ],
+            "wins": 30
+          },
+          {
+            "family": 5,
+            "task": 1,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 1.41816935390573,
+            "ci95": [
+              1.3779628740923249,
+              1.4417744498405805
+            ],
+            "wins": 30
+          },
+          {
+            "family": 5,
+            "task": 1,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 2.8122299080245736,
+            "ci95": [
+              2.5457756583702196,
+              3.0818948564608672
+            ],
+            "wins": 30
+          },
+          {
+            "family": 5,
+            "task": 1,
+            "baseline": "sylvan1",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 1062.5957096653624,
+            "ci95": [
+              992.9954949746841,
+              1206.9043816031315
+            ],
+            "wins": 30
+          },
+          {
+            "family": 5,
+            "task": 1,
+            "baseline": "sylvan1",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 421.71829216674485,
+            "ci95": [
+              356.0624400245204,
+              531.0941830889913
+            ],
+            "wins": 30
+          },
+          {
+            "family": 5,
+            "task": 1,
+            "baseline": "sylvan4",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 2732.3978946445254,
+            "ci95": [
+              2389.46238051051,
+              2938.0699406393296
+            ],
+            "wins": 30
+          },
+          {
+            "family": 5,
+            "task": 1,
+            "baseline": "sylvan4",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 498.75113782743824,
+            "ci95": [
+              378.4076123629893,
+              730.491959046887
+            ],
+            "wins": 30
+          },
+          {
+            "family": 5,
+            "task": 2,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 5.097514548990566,
+            "ci95": [
+              3.8472367393948126,
+              6.630217001074016
+            ],
+            "wins": 30
+          },
+          {
+            "family": 5,
+            "task": 2,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 18.176713389748723,
+            "ci95": [
+              16.23324023249295,
+              22.289029498902412
+            ],
+            "wins": 30
+          },
+          {
+            "family": 5,
+            "task": 2,
+            "baseline": "sylvan1",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 508.29729262226425,
+            "ci95": [
+              473.3851502925381,
+              549.777778128514
+            ],
+            "wins": 30
+          },
+          {
+            "family": 5,
+            "task": 2,
+            "baseline": "sylvan1",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 5.23688585009495,
+            "ci95": [
+              4.981628517257124,
+              5.422845106776978
+            ],
+            "wins": 30
+          },
+          {
+            "family": 5,
+            "task": 2,
+            "baseline": "sylvan4",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 1260.7809150202006,
+            "ci95": [
+              1173.9960194238447,
+              1413.1122149410705
+            ],
+            "wins": 30
+          },
+          {
+            "family": 5,
+            "task": 2,
+            "baseline": "sylvan4",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 5.774835716301135,
+            "ci95": [
+              5.236093976022914,
+              6.074856634545387
+            ],
+            "wins": 30
+          },
+          {
+            "family": 5,
+            "task": 3,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 1.0510107147103442,
+            "ci95": [
+              0.9964104247191679,
+              1.148589852072323
+            ],
+            "wins": 15
+          },
+          {
+            "family": 5,
+            "task": 3,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 1.0856851673869954,
+            "ci95": [
+              0.9323914039148413,
+              1.245685481886352
+            ],
+            "wins": 14
+          },
+          {
+            "family": 5,
+            "task": 3,
+            "baseline": "sylvan1",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 1293.3559227114963,
+            "ci95": [
+              1234.373779786725,
+              1398.908792167777
+            ],
+            "wins": 30
+          },
+          {
+            "family": 5,
+            "task": 3,
+            "baseline": "sylvan1",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 232.30084406618283,
+            "ci95": [
+              215.76629881126715,
+              246.8922009352965
+            ],
+            "wins": 30
+          },
+          {
+            "family": 5,
+            "task": 3,
+            "baseline": "sylvan4",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 3366.3473219067546,
+            "ci95": [
+              3250.124735725172,
+              3437.3907922396884
+            ],
+            "wins": 30
+          },
+          {
+            "family": 5,
+            "task": 3,
+            "baseline": "sylvan4",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 254.13035977629488,
+            "ci95": [
+              247.3208079219198,
+              259.31588821770686
+            ],
+            "wins": 30
+          }
+        ],
+        "warning": "Conditional paired estimates; three seed clusters; explicit refusals retained."
+      }
+    },
+    {
+      "name": "native (sylvan, 6)",
+      "id": 150831512400,
+      "data": {
+        "status": {
+          "sylvan1/resource": 30,
+          "r9/resource": 30,
+          "sylvan4/resource": 30,
+          "r8/resource": 60,
+          "sylvan1/exact": 90,
+          "r9/exact": 90,
+          "sylvan4/exact": 90,
+          "r8/exact": 60
+        },
+        "comparisons": [
+          {
+            "family": 6,
+            "task": 0,
+            "baseline": "sylvan1",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 26.36282279360142,
+            "ci95": [
+              25.117852793948842,
+              29.00138963218153
+            ],
+            "wins": 30
+          },
+          {
+            "family": 6,
+            "task": 0,
+            "baseline": "sylvan1",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 1.2160483216103164,
+            "ci95": [
+              1.1681608746769585,
+              1.2919516885295375
+            ],
+            "wins": 27
+          },
+          {
+            "family": 6,
+            "task": 0,
+            "baseline": "sylvan4",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 67.3755629313992,
+            "ci95": [
+              58.94449429156669,
+              81.40744120964993
+            ],
+            "wins": 30
+          },
+          {
+            "family": 6,
+            "task": 0,
+            "baseline": "sylvan4",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 1.3745120072239367,
+            "ci95": [
+              1.190171895685174,
+              1.645811516906439
+            ],
+            "wins": 26
+          },
+          {
+            "family": 6,
+            "task": 1,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 1.038359747684288,
+            "ci95": [
+              0.9921303700497903,
+              1.0762681355959847
+            ],
+            "wins": 19
+          },
+          {
+            "family": 6,
+            "task": 1,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 1.0427415343652142,
+            "ci95": [
+              0.9772941554282,
+              1.124761588062379
+            ],
+            "wins": 16
+          },
+          {
+            "family": 6,
+            "task": 1,
+            "baseline": "sylvan1",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 338.30850811277,
+            "ci95": [
+              327.72047078106925,
+              356.698169470285
+            ],
+            "wins": 30
+          },
+          {
+            "family": 6,
+            "task": 1,
+            "baseline": "sylvan1",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 9.589852919716488,
+            "ci95": [
+              9.07582251175633,
+              10.270493267497397
+            ],
+            "wins": 30
+          },
+          {
+            "family": 6,
+            "task": 1,
+            "baseline": "sylvan4",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 1026.7655411122785,
+            "ci95": [
+              1012.8181123089907,
+              1047.5841560439153
+            ],
+            "wins": 30
+          },
+          {
+            "family": 6,
+            "task": 1,
+            "baseline": "sylvan4",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 17.818416680720365,
+            "ci95": [
+              16.135582350531696,
+              19.280869503407768
+            ],
+            "wins": 30
+          },
+          {
+            "family": 6,
+            "task": 2,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 0.0033043970623397377,
+            "ci95": [
+              0.0031014390082208334,
+              0.0035920857918544636
+            ],
+            "wins": 0
+          },
+          {
+            "family": 6,
+            "task": 2,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 0.3152665169078478,
+            "ci95": [
+              0.3079337116600472,
+              0.32573102070480403
+            ],
+            "wins": 1
+          },
+          {
+            "family": 6,
+            "task": 2,
+            "baseline": "sylvan1",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 1.3770994273544304,
+            "ci95": [
+              1.2290135975779446,
+              1.564168951961865
+            ],
+            "wins": 29
+          },
+          {
+            "family": 6,
+            "task": 2,
+            "baseline": "sylvan1",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 1.7166575353145437,
+            "ci95": [
+              1.5071833436525772,
+              1.9738180044556413
+            ],
+            "wins": 30
+          },
+          {
+            "family": 6,
+            "task": 2,
+            "baseline": "sylvan4",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 3.7431619298620755,
+            "ci95": [
+              3.2870438114027865,
+              4.432416105553159
+            ],
+            "wins": 30
+          },
+          {
+            "family": 6,
+            "task": 2,
+            "baseline": "sylvan4",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 2.506824260868191,
+            "ci95": [
+              2.1742334970148325,
+              2.696822529938764
+            ],
+            "wins": 30
+          }
+        ],
+        "warning": "Conditional paired estimates; three seed clusters; explicit refusals retained."
+      }
+    },
+    {
+      "name": "native (sylvan, 2)",
+      "id": 150831512406,
+      "data": {
+        "status": {
+          "sylvan1/exact": 120,
+          "r9/exact": 120,
+          "sylvan4/exact": 120,
+          "r8/exact": 120
+        },
+        "comparisons": [
+          {
+            "family": 2,
+            "task": 0,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 0.13996068495380534,
+            "ci95": [
+              0.12967995428647294,
+              0.14625876704464585
+            ],
+            "wins": 0
+          },
+          {
+            "family": 2,
+            "task": 0,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 0.18109986314233267,
+            "ci95": [
+              0.15557371999761546,
+              0.20582227915667606
+            ],
+            "wins": 0
+          },
+          {
+            "family": 2,
+            "task": 0,
+            "baseline": "sylvan1",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 601.7097106711399,
+            "ci95": [
+              527.8960924775798,
+              665.0709444963995
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "task": 0,
+            "baseline": "sylvan1",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 9.72636182400441,
+            "ci95": [
+              8.206072136533269,
+              12.209726475215785
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "task": 0,
+            "baseline": "sylvan4",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 921.7510706825782,
+            "ci95": [
+              844.8335555922282,
+              1016.6877570044712
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "task": 0,
+            "baseline": "sylvan4",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 12.495725983022494,
+            "ci95": [
+              10.55299149133114,
+              15.42622432385284
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "task": 1,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 1.4460460730804636,
+            "ci95": [
+              1.3813795862781135,
+              1.5753549647899918
+            ],
+            "wins": 28
+          },
+          {
+            "family": 2,
+            "task": 1,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 2.236859919344089,
+            "ci95": [
+              1.959840403823051,
+              2.911611068258402
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "task": 1,
+            "baseline": "sylvan1",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 7029.16123549772,
+            "ci95": [
+              5454.670062227104,
+              9748.034778218289
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "task": 1,
+            "baseline": "sylvan1",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 3651.6998552448695,
+            "ci95": [
+              1182.4479309386923,
+              15196.278728204517
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "task": 1,
+            "baseline": "sylvan4",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 12139.003132459564,
+            "ci95": [
+              9798.907671984667,
+              16803.56409235069
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "task": 1,
+            "baseline": "sylvan4",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 5019.97455620638,
+            "ci95": [
+              1940.8100752431967,
+              11571.473555641838
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "task": 2,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 4.968342990008658,
+            "ci95": [
+              4.609034319380945,
+              5.430512987679324
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "task": 2,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 22.17651145409971,
+            "ci95": [
+              21.128686863517803,
+              22.816425768777997
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "task": 2,
+            "baseline": "sylvan1",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 3507.2605991405067,
+            "ci95": [
+              2900.185798672172,
+              4207.3226340574065
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "task": 2,
+            "baseline": "sylvan1",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 9.957241345951877,
+            "ci95": [
+              9.753634287023356,
+              10.334536390980148
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "task": 2,
+            "baseline": "sylvan4",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 5870.178630656962,
+            "ci95": [
+              5088.4661709005895,
+              6744.713868006459
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "task": 2,
+            "baseline": "sylvan4",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 11.08810143738287,
+            "ci95": [
+              10.783113668128557,
+              11.50006073565953
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "task": 3,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 0.9252781683969528,
+            "ci95": [
+              0.7026892790661415,
+              1.1280364904453872
+            ],
+            "wins": 12
+          },
+          {
+            "family": 2,
+            "task": 3,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 0.8903210775558023,
+            "ci95": [
+              0.5515801713064518,
+              1.2707080280064367
+            ],
+            "wins": 14
+          },
+          {
+            "family": 2,
+            "task": 3,
+            "baseline": "sylvan1",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 7533.212490912331,
+            "ci95": [
+              6920.811976594178,
+              8642.209479568772
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "task": 3,
+            "baseline": "sylvan1",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 559.5462195060201,
+            "ci95": [
+              343.94783240999743,
+              761.8431622960071
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "task": 3,
+            "baseline": "sylvan4",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 13047.048116394171,
+            "ci95": [
+              11210.001989439274,
+              14175.594559400455
+            ],
+            "wins": 30
+          },
+          {
+            "family": 2,
+            "task": 3,
+            "baseline": "sylvan4",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 716.4425487677117,
+            "ci95": [
+              410.22716965590286,
+              1083.4770876685905
+            ],
+            "wins": 30
+          }
+        ],
+        "warning": "Conditional paired estimates; three seed clusters; explicit refusals retained."
+      }
+    },
+    {
+      "name": "native (sylvan, 4)",
+      "id": 150831512408,
+      "data": {
+        "status": {
+          "sylvan1/exact": 120,
+          "r9/exact": 120,
+          "sylvan4/exact": 120,
+          "r8/exact": 120
+        },
+        "comparisons": [
+          {
+            "family": 4,
+            "task": 0,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 0.5224374857543923,
+            "ci95": [
+              0.4926875987361479,
+              0.5382005725325553
+            ],
+            "wins": 0
+          },
+          {
+            "family": 4,
+            "task": 0,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 0.8329208808027699,
+            "ci95": [
+              0.7713791427216141,
+              0.8935790550942482
+            ],
+            "wins": 8
+          },
+          {
+            "family": 4,
+            "task": 0,
+            "baseline": "sylvan1",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 89.0050416340743,
+            "ci95": [
+              67.76122733797706,
+              103.20480385332269
+            ],
+            "wins": 30
+          },
+          {
+            "family": 4,
+            "task": 0,
+            "baseline": "sylvan1",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 3.331538517442846,
+            "ci95": [
+              2.940282497221626,
+              3.6508514396541285
+            ],
+            "wins": 30
+          },
+          {
+            "family": 4,
+            "task": 0,
+            "baseline": "sylvan4",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 294.9962802336765,
+            "ci95": [
+              283.7272809780599,
+              312.39289919049804
+            ],
+            "wins": 30
+          },
+          {
+            "family": 4,
+            "task": 0,
+            "baseline": "sylvan4",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 4.930045809385042,
+            "ci95": [
+              4.6608107854750775,
+              5.210710423485038
+            ],
+            "wins": 30
+          },
+          {
+            "family": 4,
+            "task": 1,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 0.9905790145920012,
+            "ci95": [
+              0.9597589759022486,
+              1.0387559443373233
+            ],
+            "wins": 15
+          },
+          {
+            "family": 4,
+            "task": 1,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 0.9211167631347198,
+            "ci95": [
+              0.8227219054729237,
+              1.0184288959033607
+            ],
+            "wins": 8
+          },
+          {
+            "family": 4,
+            "task": 1,
+            "baseline": "sylvan1",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 1228.255347497938,
+            "ci95": [
+              1101.5929072059175,
+              1439.5219528147254
+            ],
+            "wins": 30
+          },
+          {
+            "family": 4,
+            "task": 1,
+            "baseline": "sylvan1",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 182.823338467918,
+            "ci95": [
+              137.0799446351305,
+              283.75835421379304
+            ],
+            "wins": 30
+          },
+          {
+            "family": 4,
+            "task": 1,
+            "baseline": "sylvan4",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 3833.556872246885,
+            "ci95": [
+              3736.115089480325,
+              3976.611385865047
+            ],
+            "wins": 30
+          },
+          {
+            "family": 4,
+            "task": 1,
+            "baseline": "sylvan4",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 207.7619533689223,
+            "ci95": [
+              168.5514313185105,
+              244.45219709613357
+            ],
+            "wins": 30
+          },
+          {
+            "family": 4,
+            "task": 2,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 1.9927719863859488,
+            "ci95": [
+              1.7200477010115063,
+              2.2235929681798443
+            ],
+            "wins": 29
+          },
+          {
+            "family": 4,
+            "task": 2,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 5.726809665079193,
+            "ci95": [
+              5.1800157962796165,
+              6.073437750503257
+            ],
+            "wins": 30
+          },
+          {
+            "family": 4,
+            "task": 2,
+            "baseline": "sylvan1",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 572.8033059559189,
+            "ci95": [
+              536.2327808082943,
+              593.1767976146247
+            ],
+            "wins": 30
+          },
+          {
+            "family": 4,
+            "task": 2,
+            "baseline": "sylvan1",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 5.484682971687877,
+            "ci95": [
+              5.149648634168021,
+              5.792200575261338
+            ],
+            "wins": 30
+          },
+          {
+            "family": 4,
+            "task": 2,
+            "baseline": "sylvan4",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 1421.284207009557,
+            "ci95": [
+              1328.3359238247842,
+              1559.033739664731
+            ],
+            "wins": 30
+          },
+          {
+            "family": 4,
+            "task": 2,
+            "baseline": "sylvan4",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 7.432923087025021,
+            "ci95": [
+              6.87504023272791,
+              8.19918194593632
+            ],
+            "wins": 30
+          },
+          {
+            "family": 4,
+            "task": 3,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 0.9689996618326477,
+            "ci95": [
+              0.8652879438026306,
+              1.0604779012901437
+            ],
+            "wins": 13
+          },
+          {
+            "family": 4,
+            "task": 3,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 0.9369702630309446,
+            "ci95": [
+              0.8342981270822615,
+              1.0069416404881943
+            ],
+            "wins": 13
+          },
+          {
+            "family": 4,
+            "task": 3,
+            "baseline": "sylvan1",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 1276.5730986173162,
+            "ci95": [
+              1203.4794289566044,
+              1433.617732556148
+            ],
+            "wins": 30
+          },
+          {
+            "family": 4,
+            "task": 3,
+            "baseline": "sylvan1",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 209.20234530948042,
+            "ci95": [
+              200.93411464721757,
+              218.74759347216414
+            ],
+            "wins": 30
+          },
+          {
+            "family": 4,
+            "task": 3,
+            "baseline": "sylvan4",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 4646.623286013349,
+            "ci95": [
+              4463.099943254086,
+              4928.206420469031
+            ],
+            "wins": 30
+          },
+          {
+            "family": 4,
+            "task": 3,
+            "baseline": "sylvan4",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 239.08827764401377,
+            "ci95": [
+              219.13734363071995,
+              273.0769024158651
+            ],
+            "wins": 30
+          }
+        ],
+        "warning": "Conditional paired estimates; three seed clusters; explicit refusals retained."
+      }
+    },
+    {
+      "name": "native (sylvan, 3)",
+      "id": 150831512468,
+      "data": {
+        "status": {
+          "sylvan1/exact": 120,
+          "r9/exact": 120,
+          "sylvan4/exact": 120,
+          "r8/exact": 120
+        },
+        "comparisons": [
+          {
+            "family": 3,
+            "task": 0,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 0.20305961321566052,
+            "ci95": [
+              0.18235537292771875,
+              0.21873647974640165
+            ],
+            "wins": 0
+          },
+          {
+            "family": 3,
+            "task": 0,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 0.1745197648763055,
+            "ci95": [
+              0.16244906071564313,
+              0.18861548011381107
+            ],
+            "wins": 0
+          },
+          {
+            "family": 3,
+            "task": 0,
+            "baseline": "sylvan1",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 11.551534535187196,
+            "ci95": [
+              11.323619353977746,
+              11.69355302576361
+            ],
+            "wins": 30
+          },
+          {
+            "family": 3,
+            "task": 0,
+            "baseline": "sylvan1",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 6.339962942768064,
+            "ci95": [
+              5.91991066541978,
+              6.89331378832283
+            ],
+            "wins": 30
+          },
+          {
+            "family": 3,
+            "task": 0,
+            "baseline": "sylvan4",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 22.363359691238447,
+            "ci95": [
+              21.677572365559048,
+              23.059341844429447
+            ],
+            "wins": 30
+          },
+          {
+            "family": 3,
+            "task": 0,
+            "baseline": "sylvan4",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 11.060793687385738,
+            "ci95": [
+              10.924144253699335,
+              11.31689954365638
+            ],
+            "wins": 30
+          },
+          {
+            "family": 3,
+            "task": 1,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 0.956945790348416,
+            "ci95": [
+              0.91864917615041,
+              1.0195094209271665
+            ],
+            "wins": 15
+          },
+          {
+            "family": 3,
+            "task": 1,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 0.9197600165333015,
+            "ci95": [
+              0.8875912599076364,
+              0.9865920564358391
+            ],
+            "wins": 10
+          },
+          {
+            "family": 3,
+            "task": 1,
+            "baseline": "sylvan1",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 127.45760093288753,
+            "ci95": [
+              97.6162319176131,
+              148.72173063673475
+            ],
+            "wins": 30
+          },
+          {
+            "family": 3,
+            "task": 1,
+            "baseline": "sylvan1",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 31.5882256476847,
+            "ci95": [
+              21.831543582873074,
+              41.3312756213876
+            ],
+            "wins": 30
+          },
+          {
+            "family": 3,
+            "task": 1,
+            "baseline": "sylvan4",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 296.48562590982334,
+            "ci95": [
+              226.7897173375172,
+              413.11053460904697
+            ],
+            "wins": 30
+          },
+          {
+            "family": 3,
+            "task": 1,
+            "baseline": "sylvan4",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 34.261171014538974,
+            "ci95": [
+              30.842937600126692,
+              37.452962023569086
+            ],
+            "wins": 30
+          },
+          {
+            "family": 3,
+            "task": 2,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 4.876379965130589,
+            "ci95": [
+              4.1484071805571565,
+              6.152218696036704
+            ],
+            "wins": 30
+          },
+          {
+            "family": 3,
+            "task": 2,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 252.6267975016899,
+            "ci95": [
+              133.21245470954338,
+              499.08041083041076
+            ],
+            "wins": 30
+          },
+          {
+            "family": 3,
+            "task": 2,
+            "baseline": "sylvan1",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 39.96484137005746,
+            "ci95": [
+              24.42540190481818,
+              68.80264502175707
+            ],
+            "wins": 30
+          },
+          {
+            "family": 3,
+            "task": 2,
+            "baseline": "sylvan1",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 5.855618355689448,
+            "ci95": [
+              5.487216427017792,
+              6.420648116890446
+            ],
+            "wins": 30
+          },
+          {
+            "family": 3,
+            "task": 2,
+            "baseline": "sylvan4",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 90.80470726001309,
+            "ci95": [
+              57.34150151078259,
+              147.6187849710309
+            ],
+            "wins": 30
+          },
+          {
+            "family": 3,
+            "task": 2,
+            "baseline": "sylvan4",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 6.272053560712609,
+            "ci95": [
+              5.8533554037442315,
+              6.532902173858118
+            ],
+            "wins": 30
+          },
+          {
+            "family": 3,
+            "task": 3,
+            "baseline": "r8",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 1.0337691034349703,
+            "ci95": [
+              1.0019955135972334,
+              1.062563571720746
+            ],
+            "wins": 19
+          },
+          {
+            "family": 3,
+            "task": 3,
+            "baseline": "r8",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 1.0164523223615616,
+            "ci95": [
+              0.9739841589787943,
+              1.048709347111909
+            ],
+            "wins": 14
+          },
+          {
+            "family": 3,
+            "task": 3,
+            "baseline": "sylvan1",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 242.83335812650057,
+            "ci95": [
+              201.13900011320166,
+              287.8332723656687
+            ],
+            "wins": 30
+          },
+          {
+            "family": 3,
+            "task": 3,
+            "baseline": "sylvan1",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 187.2269453096645,
+            "ci95": [
+              177.30706391646135,
+              204.337791134652
+            ],
+            "wins": 30
+          },
+          {
+            "family": 3,
+            "task": 3,
+            "baseline": "sylvan4",
+            "metric": "cold",
+            "pairs": 30,
+            "ratio": 538.402243993221,
+            "ci95": [
+              443.72603091046483,
+              620.9870434605688
+            ],
+            "wins": 30
+          },
+          {
+            "family": 3,
+            "task": 3,
+            "baseline": "sylvan4",
+            "metric": "op",
+            "pairs": 30,
+            "ratio": 153.37845960951827,
+            "ci95": [
+              136.5029398068708,
+              190.54110568270963
+            ],
+            "wins": 30
+          }
+        ],
+        "warning": "Conditional paired estimates; three seed clusters; explicit refusals retained."
+      }
+    }
+  ]
+}

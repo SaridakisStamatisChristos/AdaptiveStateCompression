@@ -1,0 +1,25 @@
+name: ASC-X core research qualification
+on:
+  push:
+    branches: [research/asc-x-dominance]
+    paths:
+      - 'research/asc-x/**'
+      - '.github/workflows/ascx-core.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  portable-core:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Configure
+        run: cmake -S research/asc-x -B build/ascx -DCMAKE_BUILD_TYPE=Debug
+      - name: Build
+        run: cmake --build build/ascx --config Debug
+      - name: Test
+        run: ctest --test-dir build/ascx -C Debug --output-on-failure

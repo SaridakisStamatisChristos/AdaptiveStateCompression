@@ -1,0 +1,3 @@
+# ASC-X R7 recovered source qualification
+
+This successor branch is based on Phase II checkpoint 25e957b3ab0a1591853afa0dc0d7600d676a6326. R7 research implementation headers, six correctness suites and frozen native build comparator have been imported; full prior raw evidence and archived prototype bundle remain separately preserved. The new runner distinguishes refusal, timeout, semantic and infrastructure/execution errors. Native workflow qualifies CUDD against the unchanged R7 portfolio using the R7 workloads. No production modification, release or merge. Further experiments and gate closure are separate work. See NATIVE-PROTOCOL.md.

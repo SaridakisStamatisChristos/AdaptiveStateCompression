@@ -1,0 +1,7 @@
+# R10.3 research-only checkpoint
+
+Parent adcbf7b0c774a9ce02a4df9d980266f752ac4485. No production replacement or merge. Historical R10 evidence recovered: 42/42 native archives, 50,400 principal observations, 49,389 exact, 776 refusals, 235 timeouts, no unexpected semantic failures. Local R10.3 experiments: 5,334 exact timing observations across cache and algebra cohorts. Full raw evidence is in the separately packaged checkpoint.
+
+Candidate D implements exact cross-lattice dense Boolean operations with bounded gcd-grid allocation, overflow checks and existing fallbacks. Candidate F adds bounded symbolic overlap certificates for at most eight operands; setup cost charged. R10.2 remains the default. F is experimental: GCC/Clang repeated-digit Boolean first gains 4.358x/4.656x, changed 4.831x/6.681x, membership 2.818x/4.041x. Symbolic intersection membership 20.45x/13.30x versus R10.2. Clang symbolic changed-operand aggregate versus D 0.772x fails >=0.9 gate. No fresh native comparison or universal dominance claim. Local GCC and Clang ASan/UBSan tests passed; remote MSVC and matched native, broader historical and lifecycle coverage remain open. R11 not authorized until these blockers are reconciled.
+
+Sources are research additions only; the bundled benchmark harness requires Linux and existing historical headers. The six imported blobs are byte-identical to local tested files.

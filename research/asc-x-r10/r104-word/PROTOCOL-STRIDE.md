@@ -1,0 +1,2 @@
+# AA follow-up pilot (frozen prior to measurements)
+AA = Z with arbitrary-ratio GCD stride intersection and difference and multiplication-only scatter for bounded union, retaining exact power-of-two path. Intersection's coarsest grid is lcm(a,b), with explicit overflow handling. Compare P/R/Z/AA, fresh 48321..48328 seeds, all six families, all four ops, five reps, same oracle and full validated session timing. Report all paired cells and status counts, not a native holdout. Only structural criteria permitted. Preserve X/Y/Z results separately.

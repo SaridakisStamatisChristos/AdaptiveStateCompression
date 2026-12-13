@@ -1,0 +1,112 @@
+name: ASC-X R10.4 full matrix AI
+on:
+  push:
+    branches: [research/asc-x-dominance]
+    paths:
+      - 'research/asc-x-r10/r104-full-matrix/**'
+      - '.github/workflows/ascx-r104-full-matrix.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [cudd, sylvan]
+        family: [0,1,2,3,4,5,6]
+        compiler: [g++, clang++]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      CXX: ${{ matrix.compiler }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Record environment
+        run: |
+          mkdir -p r104-evidence
+          { git rev-parse HEAD; uname -a; lscpu; "$CXX" --version; python3 --version; } > r104-evidence/environment.txt
+          git ls-files -z asc.hpp research benchmarks/cudd/phase2_closure | xargs -0 sha256sum > r104-evidence/SOURCE.sha256
+          echo 'b0618fdad119d17a4971e1261313f51206ab92ebce53ceb78db7de457d6218af  asc.hpp' | sha256sum -c
+      - name: Build pinned CUDD and comparator
+        if: matrix.engine == 'cudd'
+        run: |
+          set -euxo pipefail
+          git clone https://github.com/cuddorg/cudd.git "$RUNNER_TEMP/cudd"
+          cd "$RUNNER_TEMP/cudd"
+          git checkout --detach f54f533303640afd5dbe47a05ebeabb3066f2a25
+          test "$(git rev-parse HEAD)" = f54f533303640afd5dbe47a05ebeabb3066f2a25
+          autoreconf -fi
+          ./configure --prefix="$RUNNER_TEMP/cudd-install" --enable-static --disable-shared CFLAGS="-O3 -DNDEBUG -std=gnu11"
+          make -j2
+          make install
+          cd "$GITHUB_WORKSPACE"
+          "$CXX" -std=c++20 -O3 -DNDEBUG -DR9_CUDD -I. -Iresearch/asc-x-r10/r103 -Iresearch/asc-x-r10/r104 -Iresearch/asc-x-r10/inplace -Iresearch/asc-x-r10/refine -Iresearch/asc-x-r10/src -Iresearch/asc-x-r9/src -Iresearch/asc-x-r9/refine -Iresearch/asc-x/src -Iresearch/asc-x-r8/src -I"$RUNNER_TEMP/cudd-install/include" research/asc-x-r10/r104-inline-cache/bench_broad.cpp "$RUNNER_TEMP/cudd-install/lib/libcudd.a" -lm -pthread -o /tmp/r104bench
+      - name: Build pinned Sylvan and comparator
+        if: matrix.engine == 'sylvan'
+        run: |
+          cmake -S research/asc-x-r10/r104-full-matrix -B build/sylvan -DCMAKE_BUILD_TYPE=Release -DR104_SYLVAN=ON
+          cmake --build build/sylvan --target r104_sylvan --parallel 2
+          test "$(git -C build/sylvan/_deps/lace-src rev-parse HEAD)" = d6ff29179d9a5035dd91a8f6b58f635964460e34
+          test "$(git -C build/sylvan/_deps/sylvan-src rev-parse HEAD)" = fe8f9463a5f64ea8542534d82dd74a6766de127b
+          cp build/sylvan/r104_sylvan /tmp/r104bench
+      - name: Build frozen R7 isolated comparator
+        run: |
+          "$CXX" -std=c++20 -O3 -DNDEBUG -DR103_R7 -Iresearch/asc-x/src research/asc-x-r10/r104-inline-cache/bench_broad.cpp -o /tmp/r7bench
+      - name: Fresh native matrix
+        run: python3 research/asc-x-r10/r104-full-matrix/run.py r104-evidence/paired.csv /tmp/r104bench /tmp/r7bench ${{ matrix.engine }} ${{ matrix.family }}
+      - name: All historical ASC policies (same runner)
+        if: always() && matrix.engine == 'cudd'
+        run: python3 research/asc-x-r10/r104-full-matrix/run.py r104-evidence/historical.csv /tmp/r104bench /tmp/r7bench historical ${{ matrix.family }}
+      - name: Lifecycle companion CUDD
+        if: always() && matrix.engine == 'cudd'
+        run: |
+          "$CXX" -std=c++20 -O3 -DNDEBUG -DR9_CUDD -I. -Iresearch/asc-x-r10/r103 -Iresearch/asc-x-r10/r104 -Iresearch/asc-x-r10/inplace -Iresearch/asc-x-r10/refine -Iresearch/asc-x-r10/src -Iresearch/asc-x-r9/src -Iresearch/asc-x-r9/refine -Iresearch/asc-x/src -Iresearch/asc-x-r8/src -I"$RUNNER_TEMP/cudd-install/include" research/asc-x-r10/r104-full-matrix/bench_lifecycle.cpp "$RUNNER_TEMP/cudd-install/lib/libcudd.a" -lm -pthread -o /tmp/r104life
+          python3 research/asc-x-r10/r104-full-matrix/run_lifecycle.py r104-evidence/life.csv /tmp/r104life cudd ${{ matrix.family }}
+      - name: Lifecycle companion Sylvan
+        if: always() && matrix.engine == 'sylvan'
+        run: |
+          cmake --build build/sylvan --target r104_life_sylvan --parallel 2
+          python3 research/asc-x-r10/r104-full-matrix/run_lifecycle.py r104-evidence/life.csv build/sylvan/r104_life_sylvan sylvan ${{ matrix.family }}
+      - name: Retain outcomes
+        if: always()
+        run: |
+          cd r104-evidence
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r104-full-${{ matrix.engine }}-${{ matrix.family }}-${{ matrix.compiler }}
+          path: r104-evidence/
+          if-no-files-found: warn
+  companions:
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [g++, clang++]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Derived-heavy, sparse and allocation matrix
+        env:
+          CXX: ${{ matrix.compiler }}
+        run: |
+          set -euo pipefail
+          mkdir -p r104-companion
+          P=research/asc-x-r10/r104-full-matrix
+          INC=(-I. -Iresearch/asc-x-r10/r103 -Iresearch/asc-x-r10/r104 -Iresearch/asc-x-r10/inplace -Iresearch/asc-x-r10/refine -Iresearch/asc-x-r10/src -Iresearch/asc-x-r9/src -Iresearch/asc-x-r9/refine -Iresearch/asc-x-r8/src -Iresearch/asc-x/src)
+          { git rev-parse HEAD; uname -a; lscpu; "$CXX" --version; } > r104-companion/environment.txt
+          for name in bench_hot bench_sparse measure_memory; do
+            "$CXX" -std=c++20 -O3 -DNDEBUG "${INC[@]}" "$P/$name.cpp" -o "/tmp/$name"
+            "/tmp/$name" > "r104-companion/$name.csv"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r104-full-companion-${{ matrix.compiler }}
+          path: r104-companion/
