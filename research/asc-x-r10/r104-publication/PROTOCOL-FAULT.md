@@ -1,0 +1,1 @@
+Supplementary diagnostic after primary AF data. Insert getrusage immediately outside changed timing, identical recipe/op and result verification. Compare fresh processes 4 seeds 49001/49007/49013/49019, 7 reps, 4 ops, symbolic family 6, AD/AF/view. GCC only. Instrumentation may alter code layout; cannot replace historical timing. Capture counts and exact results; no gate waiver.
