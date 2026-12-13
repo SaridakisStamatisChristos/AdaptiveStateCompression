@@ -1,0 +1,148 @@
+{
+  "reference": "73e8e3cd9ab8d37a6450cac7069b5b38e382293e",
+  "headers": [
+    {
+      "source": "research/asc-x/recovered/radix_sparse.hpp",
+      "path": "include/asc/detail/aa/research/asc-x/recovered/radix_sparse.hpp",
+      "blob": "3b377f21075d56576a84340e221d16fcb831f530"
+    },
+    {
+      "source": "research/asc-x/src/algebra.hpp",
+      "path": "include/asc/detail/aa/research/asc-x/src/algebra.hpp",
+      "blob": "fb8554beef3e2117efd481aa90693d0c3a838bd3"
+    },
+    {
+      "source": "research/asc-x/src/block_index.hpp",
+      "path": "include/asc/detail/aa/research/asc-x/src/block_index.hpp",
+      "blob": "ed6cee1f6735ad03023438d47f9f57a30f6e4b47"
+    },
+    {
+      "source": "research/asc-x/src/convolution.hpp",
+      "path": "include/asc/detail/aa/research/asc-x/src/convolution.hpp",
+      "blob": "05769cc1c499c6080a865db01746a4c5e99a35e8"
+    },
+    {
+      "source": "research/asc-x-r10/inplace/inplace.hpp",
+      "path": "include/asc/detail/aa/research/asc-x-r10/inplace/inplace.hpp",
+      "blob": "8a68bfefa4c98ad6656bab33cd18370174112757"
+    },
+    {
+      "source": "research/asc-x-r10/r103/i_basis.hpp",
+      "path": "include/asc/detail/aa/research/asc-x-r10/r103/i_basis.hpp",
+      "blob": "fa0404a9771e937c4fd009c50e852e6b95ca4387"
+    },
+    {
+      "source": "research/asc-x-r10/r103/i_combined.hpp",
+      "path": "include/asc/detail/aa/research/asc-x-r10/r103/i_combined.hpp",
+      "blob": "cda87e37fbe8dab5ed9551c684c030513d4fba7f"
+    },
+    {
+      "source": "research/asc-x-r10/r103/i_product.hpp",
+      "path": "include/asc/detail/aa/research/asc-x-r10/r103/i_product.hpp",
+      "blob": "11263578ac26e6ece14f75ef5022920ad0e1f3f3"
+    },
+    {
+      "source": "research/asc-x-r10/r103/i_view.hpp",
+      "path": "include/asc/detail/aa/research/asc-x-r10/r103/i_view.hpp",
+      "blob": "b7f053c57d0f117f7abc62f70ae001a5b2fb83e2"
+    },
+    {
+      "source": "research/asc-x-r10/r103/j_cache.hpp",
+      "path": "include/asc/detail/aa/research/asc-x-r10/r103/j_cache.hpp",
+      "blob": "82371cb369b2babd964c021d6c2da94fa1030019"
+    },
+    {
+      "source": "research/asc-x-r10/r103/lattice.hpp",
+      "path": "include/asc/detail/aa/research/asc-x-r10/r103/lattice.hpp",
+      "blob": "d608fc6d693be92be2045e376ac0a2d6a02b9d98"
+    },
+    {
+      "source": "research/asc-x-r10/r104/cache.hpp",
+      "path": "include/asc/detail/aa/research/asc-x-r10/r104/cache.hpp",
+      "blob": "f3dcca5d377fa5bdca66e2f1370e898d5f2987b6"
+    },
+    {
+      "source": "research/asc-x-r10/r104/direct_engine.hpp",
+      "path": "include/asc/detail/aa/research/asc-x-r10/r104/direct_engine.hpp",
+      "blob": "8363db9939d5807e995ec6a7b712706d3ba715fa"
+    },
+    {
+      "source": "research/asc-x-r10/r104/hot_cache.hpp",
+      "path": "include/asc/detail/aa/research/asc-x-r10/r104/hot_cache.hpp",
+      "blob": "2378feb1fc34f1e1d3735367db882d7bf6140d20"
+    },
+    {
+      "source": "research/asc-x-r10/r104/lifecycle.hpp",
+      "path": "include/asc/detail/aa/research/asc-x-r10/r104/lifecycle.hpp",
+      "blob": "c9041cecd9ac6df664d17523b454cb56a116ef16"
+    },
+    {
+      "source": "research/asc-x-r10/r104-repair/fast_engine.hpp",
+      "path": "include/asc/detail/aa/research/asc-x-r10/r104-repair/fast_engine.hpp",
+      "blob": "4af46dac76695d515ad61e1e3c3cf8480a9e7f8e"
+    },
+    {
+      "source": "research/asc-x-r10/r104-word/stride_engine.hpp",
+      "path": "include/asc/detail/aa/research/asc-x-r10/r104-word/stride_engine.hpp",
+      "blob": "cafe7886b37fbd44b831f58532875f3349bbe31a"
+    },
+    {
+      "source": "research/asc-x-r10/r104-word/stride_session.hpp",
+      "path": "include/asc/detail/aa/research/asc-x-r10/r104-word/stride_session.hpp",
+      "blob": "e8058b6a54bf6ebec7ff211653fd4db60b9f5035"
+    },
+    {
+      "source": "research/asc-x-r10/r104-word/word_grid.hpp",
+      "path": "include/asc/detail/aa/research/asc-x-r10/r104-word/word_grid.hpp",
+      "blob": "6dc4513134761742cef9d7351c493cd623e753b9"
+    },
+    {
+      "source": "research/asc-x-r10/refine/fast.hpp",
+      "path": "include/asc/detail/aa/research/asc-x-r10/refine/fast.hpp",
+      "blob": "38aa073eebc67711b033115a31b46c9c91186fe6"
+    },
+    {
+      "source": "research/asc-x-r10/src/r10.hpp",
+      "path": "include/asc/detail/aa/research/asc-x-r10/src/r10.hpp",
+      "blob": "f738f71c625bb01c7d7996b90e49b9078beb6c18"
+    },
+    {
+      "source": "research/asc-x-r8/src/offset_dag_r8.hpp",
+      "path": "include/asc/detail/aa/research/asc-x-r8/src/offset_dag_r8.hpp",
+      "blob": "92ff55e4191681304383c1439e08d322926865d4"
+    },
+    {
+      "source": "research/asc-x-r8/src/portfolio_r8.hpp",
+      "path": "include/asc/detail/aa/research/asc-x-r8/src/portfolio_r8.hpp",
+      "blob": "54250b1063f8f72d294944d90cdfbf22e648beac"
+    },
+    {
+      "source": "research/asc-x-r8/src/product_sets_r8.hpp",
+      "path": "include/asc/detail/aa/research/asc-x-r8/src/product_sets_r8.hpp",
+      "blob": "a52c26e2043409b06b063761be41ffcc85c42479"
+    },
+    {
+      "source": "research/asc-x-r9/refine/view.hpp",
+      "path": "include/asc/detail/aa/research/asc-x-r9/refine/view.hpp",
+      "blob": "dc953d48c77ccbb78363d13d44eb0b0f19414557"
+    },
+    {
+      "source": "research/asc-x-r9/src/r9.hpp",
+      "path": "include/asc/detail/aa/research/asc-x-r9/src/r9.hpp",
+      "blob": "46119748fb7ca74ece23ff145010c105f1469aff"
+    }
+  ],
+  "forwarders": {
+    "research/asc-x-r10/inplace/fast.hpp": "../refine/fast.hpp",
+    "research/asc-x-r10/r103/r9.hpp": "../../asc-x-r9/src/r9.hpp",
+    "research/asc-x-r10/r103/inplace.hpp": "../inplace/inplace.hpp",
+    "research/asc-x-r10/refine/r10.hpp": "../src/r10.hpp",
+    "research/asc-x-r10/src/view.hpp": "../../asc-x-r9/refine/view.hpp",
+    "research/asc-x-r8/src/block_index.hpp": "../../asc-x/src/block_index.hpp",
+    "research/asc-x-r8/src/algebra.hpp": "../../asc-x/src/algebra.hpp",
+    "research/asc-x-r8/src/convolution.hpp": "../../asc-x/src/convolution.hpp",
+    "research/asc-x-r8/recovered/radix_sparse.hpp": "../../asc-x/recovered/radix_sparse.hpp",
+    "research/asc-x-r9/refine/r9.hpp": "../src/r9.hpp",
+    "research/asc-x-r9/src/portfolio_r8.hpp": "../../asc-x-r8/src/portfolio_r8.hpp"
+  }
+}

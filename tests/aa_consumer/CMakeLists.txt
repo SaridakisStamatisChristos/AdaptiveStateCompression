@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.21)
+project(AAInstalledConsumer LANGUAGES CXX)
+find_package(ASC CONFIG REQUIRED)
+add_executable(aa_consumer main.cpp)
+target_link_libraries(aa_consumer PRIVATE ASC::aa ASC::symbolic)
+enable_testing()
+add_test(NAME aa_installed_consumer COMMAND aa_consumer)

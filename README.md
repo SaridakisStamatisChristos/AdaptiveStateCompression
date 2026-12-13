@@ -1,4 +1,8 @@
-# ASC v15.0 — consolidated exact reachability engine
+# ASC — exact reachability and set algebra
+
+**ASC-X AA is the selected engine for new set-algebra workloads (promotion candidate).** Use [`<asc/aa.hpp>` / `ASC::aa`](docs/ASC-X-AA.md). The existing v15 solver and symbolic interfaces remain supported; the original description follows.
+
+## ASC v15.0 — consolidated exact reachability engine
 
 ASC is a C++20, header-only exact subset-sum and reachability-set algebra system for nonnegative uint64 weights. This is the next locally qualified research release after independently reviewed ASC v14.0 Consolidated RC2. The feature-development freeze is retained: v15 extracts the symbolic library, repairs diagnostics and configuration, and documents exact structured-family bounds. No general polynomial-time or SOTA claim is made.
 
