@@ -41,7 +41,7 @@ jobs:
         run: |
           mkdir -p provenance
           git archive --format=zip --output=provenance/native-timed-source.zip 191abd1097e8f35181b52faab407157fb5ab94d6 asc.hpp research/asc-x research/asc-x-r8 research/asc-x-r9 research/asc-x-r10 benchmarks/cudd/phase2_closure .github/workflows/ascx-r103-native.yml
-          git archive --format=zip --output=provenance/closure-source.zip HEAD asc.hpp research/asc-x research/asc-x-r8 research/asc-x-r9 research/asc-x-r10 benchmarks/cudd/phase2_closure .github/workflows/ascx-r103.yml .github/workflows/ascx-r103-native.yml
+          git archive --format=zip --output=provenance/closure-source.zip HEAD asc.hpp research/asc-x research/asc-x-r8 research/asc-x-r9 research/asc-x-r10 benchmarks/cudd/phase2_closure .github/workflows/ascx-r103.yml .github/workflows/ascx-r103-native.yml .github/workflows/ascx-r103-i.yml
           (cd provenance && sha256sum *.zip > SHA256SUMS)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
