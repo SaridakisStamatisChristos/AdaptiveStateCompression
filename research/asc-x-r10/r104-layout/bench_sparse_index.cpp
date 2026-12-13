@@ -1,0 +1,15 @@
+#include "../r104/sparse_engine.hpp"
+#include "../r104-inline-cache/session.hpp"
+#include "session.hpp"
+#include "sparse_session.hpp"
+#include "direct_session.hpp"
+#include "../r104/unified_session.hpp"
+#include <chrono>
+#include <iostream>
+#include <random>
+#include <set>
+using namespace ascx;using V=std::vector<U>;using C=std::chrono::steady_clock;
+double ns(C::time_point t){return std::chrono::duration<double,std::nano>(C::now()-t).count();}
+template<class S> struct SessionEngine {S session;typename S::Handle h;explicit SessionEngine(const V& w):session({w}),h(session.operand(0)){}static SessionEngine build(const V& w){return SessionEngine(w);}auto count() const{return session.count(h);}bool query(U v) const{return session.query(h,v);}};
+template<class E> void measure(const V&w,const V&truth,const V&qs,unsigned f,unsigned seed,int n,int rep,const char*p){auto t=C::now();auto e=E::build(w);double setup=ns(t);size_t count=0;t=C::now();for(int k=0;k<4096;++k){auto c=e.count();count+=c.low;asm volatile("" : : "g"(&c) : "memory");}double card=ns(t)/4096;size_t hits=0;t=C::now();for(U x:qs)hits+=e.query(x);double first=ns(t)/qs.size();size_t warm=0;t=C::now();for(U x:qs)warm+=e.query(x);double again=ns(t)/qs.size();if(count!=truth.size()*4096||hits!=warm)throw std::runtime_error("count");for(U x:truth)if(!e.query(x))throw std::runtime_error("missing");for(U x:qs)if(e.query(x)!=std::binary_search(truth.begin(),truth.end(),x))throw std::runtime_error("query");std::cout<<f<<','<<seed<<','<<n<<','<<rep<<','<<p<<",exact,"<<setup<<','<<card<<','<<first<<','<<again<<'\n';}
+int main(){std::cout<<"family,seed,n,rep,policy,status,setup_ns,count_ns,first_ns,warm_ns\n";for(unsigned f=0;f<5;++f)for(unsigned seed:{49491,49493,49499})for(int n:{8,12,16}){std::mt19937_64 g(seed+1000*f+n);V w;for(int i=0;i<n;++i){U x=f==0?g()>>12:f==1?g():f==2?(g()%7+1)*1000000007ULL:f==3?U(1)<<(i*3):g()%4096;w.push_back(x);}std::set<U>s;for(U m=0;m<(U(1)<<n);++m){U z=0;bool ok=true;for(int i=0;i<n;++i)if(m>>i&1){if(w[i]>MAX-z){ok=false;break;}z+=w[i];}if(ok)s.insert(z);}V truth(s.begin(),s.end()),qs;for(int i=0;i<4096;++i)qs.push_back(i%2?truth[g()%truth.size()]:g());for(int r=0;r<3;++r){std::array<int,10>order{0,1,2,3,4,5,6,7,8,9};std::shuffle(order.begin(),order.end(),g);for(int p:order)switch(p){case 0:measure<r102::Engine>(w,truth,qs,f,seed,n,r,"r102");break;case 1:measure<r103d::Engine>(w,truth,qs,f,seed,n,r,"j");break;case 2:measure<r104::SparseEngine>(w,truth,qs,f,seed,n,r,"o");break;case 3:measure<SessionEngine<r104p::Session>>(w,truth,qs,f,seed,n,r,"p");break;case 4:measure<SessionEngine<r104ai::Session>>(w,truth,qs,f,seed,n,r,"ai");break;case 5:measure<SessionEngine<r104layout::Session<false,false>>>(w,truth,qs,f,seed,n,r,"aj");break;case 6:measure<SessionEngine<r104layout::Session<true,false>>>(w,truth,qs,f,seed,n,r,"ak");break;case 7:measure<SessionEngine<r104layout::Session<true,true>>>(w,truth,qs,f,seed,n,r,"al");break;case 8:measure<SessionEngine<r104am::Session<true,true>>>(w,truth,qs,f,seed,n,r,"am");break;case 9:measure<SessionEngine<r104an::Session<true,true>>>(w,truth,qs,f,seed,n,r,"an");break;}}}}
