@@ -1,0 +1,85 @@
+name: AA promotion native qualification
+on:
+  push:
+    branches: [feature/ascx-aa-promotion]
+    paths:
+      - 'include/asc/**'
+      - 'tools/aa-source-manifest.json'
+      - 'tools/verify_aa.py'
+      - '.github/workflows/aa-native.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [g++, clang++]
+        engine: [cudd, sylvan]
+        family: [0,1,2,3,4,5,6]
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: _aa_reference
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 73e8e3cd9ab8d37a6450cac7069b5b38e382293e
+          path: _aa_reference
+          persist-credentials: false
+      - name: Verify and overlay exact promoted headers
+        run: python3 ../tools/verify_aa.py --reference .
+      - name: Record environment
+        run: |
+          mkdir -p r104-evidence
+          { git rev-parse HEAD; uname -a; lscpu; ${{ matrix.compiler }} --version; python3 --version; } > r104-evidence/environment.txt
+          sha256sum research/asc-x-r10/r103/* research/asc-x-r10/r104/* research/asc-x-r10/r104-repair/* research/asc-x-r10/r104-word/* research/asc-x-r10/r104-word-native/* > r104-evidence/SOURCE.sha256
+          echo 'b0618fdad119d17a4971e1261313f51206ab92ebce53ceb78db7de457d6218af  asc.hpp' | sha256sum -c
+      - name: Build pinned CUDD and comparator
+        if: matrix.engine == 'cudd'
+        run: |
+          set -euxo pipefail
+          git clone https://github.com/cuddorg/cudd.git "$RUNNER_TEMP/cudd"
+          cd "$RUNNER_TEMP/cudd"
+          git checkout --detach f54f533303640afd5dbe47a05ebeabb3066f2a25
+          test "$(git rev-parse HEAD)" = f54f533303640afd5dbe47a05ebeabb3066f2a25
+          autoreconf -fi
+          ./configure --prefix="$RUNNER_TEMP/cudd-install" --enable-static --disable-shared CFLAGS="-O3 -DNDEBUG -std=gnu11"
+          make -j2
+          make install
+          cd "$GITHUB_WORKSPACE/_aa_reference"
+          ${{ matrix.compiler }} -std=c++20 -O3 -DNDEBUG -DR9_CUDD -I. -Iresearch/asc-x-r10/r103 -Iresearch/asc-x-r10/r104 -Iresearch/asc-x-r10/inplace -Iresearch/asc-x-r10/refine -Iresearch/asc-x-r10/src -Iresearch/asc-x-r9/src -Iresearch/asc-x-r9/refine -Iresearch/asc-x/src -Iresearch/asc-x-r8/src -I"$RUNNER_TEMP/cudd-install/include" research/asc-x-r10/r104-word/bench_broad.cpp "$RUNNER_TEMP/cudd-install/lib/libcudd.a" -lm -pthread -o /tmp/r104bench
+      - name: Build pinned Sylvan and comparator
+        if: matrix.engine == 'sylvan'
+        run: |
+          cmake -S research/asc-x-r10/r104-word-native -B build/sylvan -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=${{ matrix.compiler }} -DR104_SYLVAN=ON
+          cmake --build build/sylvan --target r104_sylvan --parallel 2
+          test "$(git -C build/sylvan/_deps/lace-src rev-parse HEAD)" = d6ff29179d9a5035dd91a8f6b58f635964460e34
+          test "$(git -C build/sylvan/_deps/sylvan-src rev-parse HEAD)" = fe8f9463a5f64ea8542534d82dd74a6766de127b
+          cp build/sylvan/r104_sylvan /tmp/r104bench
+      - name: Freeze fresh holdout seeds
+        run: |
+          python3 -c 'from pathlib import Path; p=Path("research/asc-x-r10/r104-word-native/run.py"); s=p.read_text(); assert "(48601,48607,48611)" in s; p.write_text(s.replace("(48601,48607,48611)","(69203,69209,69217)").replace("(48600,)","(69200,)"))'
+          sha256sum research/asc-x-r10/r104-word-native/run.py > r104-evidence/HOLDOUT.sha256
+      - name: Exact smoke
+        run: |
+          python3 research/asc-x-r10/r104-word-native/run.py r104-evidence/smoke.csv /tmp/r104bench /tmp/r104bench ${{ matrix.engine }} ${{ matrix.family }} smoke
+          cat r104-evidence/smoke.csv
+      - name: Frozen paired operation qualification
+        run: python3 research/asc-x-r10/r104-word-native/run.py r104-evidence/paired.csv /tmp/r104bench /tmp/r104bench ${{ matrix.engine }} ${{ matrix.family }} full
+      - name: Retain outcomes
+        if: always()
+        run: |
+          cd r104-evidence
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: aa-promotion-${{ matrix.compiler }}-${{ matrix.engine }}-${{ matrix.family }}
+          path: _aa_reference/r104-evidence/
+          if-no-files-found: warn

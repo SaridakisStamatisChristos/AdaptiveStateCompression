@@ -1,0 +1,61 @@
+name: AA integration qualification
+on:
+  push:
+    branches: [main, 'feature/ascx-aa-promotion']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  portable:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-24.04, compiler: g++, portable: 'OFF'}
+          - {os: ubuntu-24.04, compiler: clang++, portable: 'OFF'}
+          - {os: ubuntu-24.04, compiler: g++, portable: 'ON'}
+          - {os: windows-2022, compiler: cl, portable: 'OFF'}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: python tools/verify_aa.py
+      - run: python tools/consolidate.py --check
+      - if: runner.os != 'Windows'
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=${{ matrix.compiler }} -DASC_PORTABLE_ARITHMETIC=${{ matrix.portable }}
+      - if: runner.os == 'Windows'
+        run: cmake -S . -B build -DASC_PORTABLE_ARITHMETIC=${{ matrix.portable }}
+      - run: cmake --build build --config Release --parallel 2
+      - run: ctest --test-dir build -C Release --parallel 2 --output-on-failure
+      - run: cmake --install build --config Release --prefix install-aa
+      - run: cmake -S tests/aa_consumer -B consumer-build -DCMAKE_PREFIX_PATH=${{ github.workspace }}/install-aa
+      - run: cmake --build consumer-build --config Release
+      - run: ctest --test-dir consumer-build -C Release --output-on-failure
+  sanitizer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: cmake -S . -B build-san -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_CXX_COMPILER=clang++ -DASC_SANITIZER=address,undefined
+      - run: cmake --build build-san --target aa_contract aa_chain aa_stride --parallel 2
+      - run: ctest --test-dir build-san -R '^aa_' --output-on-failure
+        env:
+          ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
+          UBSAN_OPTIONS: halt_on_error=1
+  symbolic-only:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: cmake -S . -B build-symbolic -DASC_BUILD_FULL=OFF -DASC_BUILD_TESTS=ON
+      - run: cmake --build build-symbolic --parallel 2
+      - run: ctest --test-dir build-symbolic --output-on-failure
+      - run: cmake --install build-symbolic --prefix install-symbolic
+      - run: test ! -f install-symbolic/include/asc/aa.hpp
