@@ -53,7 +53,8 @@ jobs:
           test "$(git -C build/sylvan/_deps/sylvan-src rev-parse HEAD)" = fe8f9463a5f64ea8542534d82dd74a6766de127b
           cp build/sylvan/r104_sylvan /tmp/r104bench
       - name: Build frozen R7 isolated comparator
-        run: "$CXX" -std=c++20 -O3 -DNDEBUG -DR103_R7 -Iresearch/asc-x/src research/asc-x-r10/r104-inline-cache/bench_broad.cpp -o /tmp/r7bench
+        run: |
+          "$CXX" -std=c++20 -O3 -DNDEBUG -DR103_R7 -Iresearch/asc-x/src research/asc-x-r10/r104-inline-cache/bench_broad.cpp -o /tmp/r7bench
       - name: Fresh native matrix
         run: python3 research/asc-x-r10/r104-full-matrix/run.py r104-evidence/paired.csv /tmp/r104bench /tmp/r7bench ${{ matrix.engine }} ${{ matrix.family }}
       - name: All historical ASC policies (same runner)
