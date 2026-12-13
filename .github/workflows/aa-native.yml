@@ -1,17 +1,27 @@
-name: AA promotion native qualification
+name: AA native benchmark execution and evidence audit
 on:
   push:
-    branches: [feature/ascx-aa-promotion]
+    branches: [main, feature/ascx-aa-promotion]
     paths:
       - 'include/asc/**'
       - 'tools/aa-source-manifest.json'
       - 'tools/verify_aa.py'
+      - 'tools/aa_native_ci.py'
+      - 'tools/test_aa_native_ci.py'
       - '.github/workflows/aa-native.yml'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
+  audit-policy:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: python3 tools/test_aa_native_ci.py
   native:
+    needs: audit-policy
     strategy:
       fail-fast: false
       matrix:
@@ -66,12 +76,13 @@ jobs:
         run: |
           python3 -c 'from pathlib import Path; p=Path("research/asc-x-r10/r104-word-native/run.py"); s=p.read_text(); assert "(48601,48607,48611)" in s; p.write_text(s.replace("(48601,48607,48611)","(69203,69209,69217)").replace("(48600,)","(69200,)"))'
           sha256sum research/asc-x-r10/r104-word-native/run.py > r104-evidence/HOLDOUT.sha256
+          sha256sum ../tools/aa_native_ci.py ../tools/test_aa_native_ci.py > r104-evidence/AUDIT-SOURCE.sha256
       - name: Exact smoke
         run: |
-          python3 research/asc-x-r10/r104-word-native/run.py r104-evidence/smoke.csv /tmp/r104bench /tmp/r104bench ${{ matrix.engine }} ${{ matrix.family }} smoke
+          python3 ../tools/aa_native_ci.py research/asc-x-r10/r104-word-native/run.py r104-evidence/smoke.csv /tmp/r104bench ${{ matrix.engine }} ${{ matrix.family }} smoke
           cat r104-evidence/smoke.csv
       - name: Frozen paired operation qualification
-        run: python3 research/asc-x-r10/r104-word-native/run.py r104-evidence/paired.csv /tmp/r104bench /tmp/r104bench ${{ matrix.engine }} ${{ matrix.family }} full
+        run: python3 ../tools/aa_native_ci.py research/asc-x-r10/r104-word-native/run.py r104-evidence/paired.csv /tmp/r104bench ${{ matrix.engine }} ${{ matrix.family }} full
       - name: Retain outcomes
         if: always()
         run: |
@@ -80,6 +91,6 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: aa-promotion-${{ matrix.compiler }}-${{ matrix.engine }}-${{ matrix.family }}
+          name: aa-audited-${{ matrix.compiler }}-${{ matrix.engine }}-${{ matrix.family }}
           path: _aa_reference/r104-evidence/
           if-no-files-found: warn

@@ -1,4 +1,4 @@
-# ASC-X AA — selected algebra engine (promotion candidate)
+# ASC-X AA — selected algebra engine (integrated on main)
 
 AA is the selected reference implementation for new exact reachability-set algebra applications. Existing v15 solver and symbolic APIs are preserved, not redirected or removed. The public alias is exactly `ascx::r104aa::Session<true,true,true>`. No later experimental candidate is included.
 
@@ -15,4 +15,4 @@ C++20; use `-Iinclude` or link `ASC::aa` after `find_package(ASC CONFIG REQUIRED
 
 Source anchor: 73e8e3cd9ab8d37a6450cac7069b5b38e382293e. The 26 implementation headers are byte-identical Git blobs from that commit; 11 forwarding headers only resolve original include paths in the installed layout. Verify with `python3 tools/verify_aa.py`. No AB–AO source is vendored.
 
-Original native GCC evidence: [14/14 jobs](https://github.com/SaridakisStamatisChristos/AdaptiveStateCompression/actions/runs/49130744904), all 52 comparable mixed cells won. Fresh GCC/Clang native qualification, complete historical gates, lifecycle and memory performance qualification remain distinct requirements. This integration is not a universal SOTA claim or an assertion that all R10.4 gates passed. No release tag until qualification review.
+Original native GCC evidence: [14/14 jobs](https://github.com/SaridakisStamatisChristos/AdaptiveStateCompression/actions/runs/49130744904), all 52 comparable mixed cells won. Fresh GCC/Clang native results and remaining performance limitations are documented in [the native CI audit](AA-NATIVE-CI-AUDIT.md). Complete historical gates, lifecycle and memory performance qualification remain open. This integration is not a universal SOTA claim or an assertion that all R10.4 gates passed. No release tag until qualification review.

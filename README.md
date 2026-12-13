@@ -1,6 +1,6 @@
 # ASC — exact reachability and set algebra
 
-**ASC-X AA is the selected engine for new set-algebra workloads (promotion candidate).** Use [`<asc/aa.hpp>` / `ASC::aa`](docs/ASC-X-AA.md). The existing v15 solver and symbolic interfaces remain supported; the original description follows.
+**ASC-X AA is the selected engine for new set-algebra workloads (integrated on main).** Use [`<asc/aa.hpp>` / `ASC::aa`](docs/ASC-X-AA.md). The existing v15 solver and symbolic interfaces remain supported; the original description follows.
 
 ## ASC v15.0 — consolidated exact reachability engine
 
@@ -55,4 +55,4 @@ See `docs/V15-RELEASE-REPORT.md`, `docs/SYMBOLIC-THEOREMS.md`, `docs/RELEASE-GAT
 
 A budget measures tracked heap payload and specified child objects, not total process RSS, allocator metadata or caller buffers. Resource results are not negative certificates. A trusted snapshot has structurally validated graph bytes, not authenticated weight provenance. KnowledgeStore's fallback requires scratch headroom in addition to the reserved store pool and the final result; a 4 MiB cap may legitimately refuse a composition. The theoretical key encoding ceiling is not a guarantee of buildability under any given fuel or memory budget.
 
-Native Windows/MSVC and Ubuntu, direct CUDD comparison, full implementation formal verification and independent review of v15 remain open. No license was assigned or public release authorized. No remote repository was changed.
+Native Windows/MSVC and Ubuntu, direct CUDD comparison, full implementation formal verification and independent review of v15 remain open. No license was assigned or public release authorized. The v15 historical report is preserved; AA is now integrated on main. See [the AA native CI audit](docs/AA-NATIVE-CI-AUDIT.md) for current scope and limitations.
