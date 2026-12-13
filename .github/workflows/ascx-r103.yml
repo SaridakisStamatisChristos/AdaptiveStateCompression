@@ -30,3 +30,20 @@ jobs:
         run: cmake -S research/asc-x-r10/r103 -B build/r103
       - run: cmake --build build/r103 --config RelWithDebInfo --parallel 2
       - run: ctest --test-dir build/r103 -C RelWithDebInfo --output-on-failure --verbose
+  provenance:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Archive pinned timed sources and current research
+        run: |
+          mkdir -p provenance
+          git archive --format=zip --output=provenance/native-timed-source.zip 191abd1097e8f35181b52faab407157fb5ab94d6 asc.hpp research/asc-x research/asc-x-r8 research/asc-x-r9 research/asc-x-r10 benchmarks/cudd/phase2_closure .github/workflows/ascx-r103-native.yml
+          git archive --format=zip --output=provenance/closure-source.zip HEAD asc.hpp research/asc-x research/asc-x-r8 research/asc-x-r9 research/asc-x-r10 benchmarks/cudd/phase2_closure .github/workflows/ascx-r103.yml .github/workflows/ascx-r103-native.yml
+          (cd provenance && sha256sum *.zip > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r103-source-provenance
+          path: provenance/
