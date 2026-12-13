@@ -40,7 +40,7 @@ jobs:
           make -j2
           make install
           cd "$GITHUB_WORKSPACE"
-          g++ -std=c++20 -O3 -DNDEBUG -DR9_CUDD -I. -Iresearch/asc-x-r10/r103 -Iresearch/asc-x-r10/inplace -Iresearch/asc-x-r10/refine -Iresearch/asc-x-r10/src -Iresearch/asc-x-r9/src -Iresearch/asc-x-r9/refine -Iresearch/asc-x/src -Iresearch/asc-x-r8/src -I"$RUNNER_TEMP/cudd-install/include" research/asc-x-r10/r104-word/bench_broad.cpp "$RUNNER_TEMP/cudd-install/lib/libcudd.a" -lm -pthread -o /tmp/r104bench
+          g++ -std=c++20 -O3 -DNDEBUG -DR9_CUDD -I. -Iresearch/asc-x-r10/r103 -Iresearch/asc-x-r10/r104 -Iresearch/asc-x-r10/inplace -Iresearch/asc-x-r10/refine -Iresearch/asc-x-r10/src -Iresearch/asc-x-r9/src -Iresearch/asc-x-r9/refine -Iresearch/asc-x/src -Iresearch/asc-x-r8/src -I"$RUNNER_TEMP/cudd-install/include" research/asc-x-r10/r104-word/bench_broad.cpp "$RUNNER_TEMP/cudd-install/lib/libcudd.a" -lm -pthread -o /tmp/r104bench
       - name: Build pinned Sylvan and comparator
         if: matrix.engine == 'sylvan'
         run: |
