@@ -29,9 +29,11 @@ def validate_payload(files):
         raise ValueError("missing installed CMake package")
     if files.get("share/asc/VERSION") != (VERSION + "\n").encode():
         raise ValueError("incorrect installed VERSION")
-    for name in ("README.md", "CHANGELOG.md", "CITATION.cff", "THIRD_PARTY_NOTICES.md", "LICENSE-STATUS.md", "V16-RC1-RELEASE.md"):
+    for name in ("README.md", "CHANGELOG.md", "CITATION.cff", "THIRD_PARTY_NOTICES.md", "LICENSE-STATUS.md", "V16-RC1-RELEASE.md", "LICENSE"):
         if "share/asc/" + name not in files:
             raise ValueError("missing installed documentation: " + name)
+    if not files["share/asc/LICENSE"].startswith(b"MIT License"):
+        raise ValueError("missing MIT license text")
     for name in files:
         if not (name.startswith("include/") or "/cmake/ASC/" in name or name.startswith("share/asc/")):
             raise ValueError("unexpected installed file: " + name)

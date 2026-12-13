@@ -1,6 +1,6 @@
 # ASC-X AA v16.0.0-rc1 — release readiness
 
-Status: release candidate preparation; publication blocked on license and redistribution authority.
+Status: owner-authorized MIT release candidate; publication gated on CI.
 
 ## Scope
 
@@ -15,8 +15,8 @@ AA is the primary new exact set-algebra interface, with the frozen v15 APIs reta
 | Native execution and audit | PASS at baseline | https://github.com/SaridakisStamatisChristos/AdaptiveStateCompression/actions/runs/49163434037 (29/29) |
 | Public package/API | Previously tested; new versioned SDK packaging checks required | ASC::aa, ASC::asc, ASC::symbolic; installed consumer tests |
 | Version, release notes and citation | Prepared | VERSION, CHANGELOG.md, CITATION.cff |
-| License and redistribution | BLOCKED | docs/LICENSE-STATUS.md |
-| GitHub prerelease/tag | BLOCKED | No publication until license approval and current package CI pass |
+| License and redistribution | OWNER AUTHORIZED (MIT; scope limited to rights held) | LICENSE, docs/LICENSE-STATUS.md |
+| GitHub prerelease/tag | CI-GATED | Exact main commit, packaging and integration success required |
 | Universal performance dominance | NOT ESTABLISHED | docs/AA-NATIVE-CI-AUDIT.md |
 | Historical, memory, full lifecycle and independent review | OPEN | Research scope; not claimed closed |
 
@@ -38,8 +38,8 @@ python3 tools/package_rc.py stage-rc ASC-X-AA-v16.0.0-rc1-sdk.zip --commit "$(gi
 python3 tools/package_rc.py --verify ASC-X-AA-v16.0.0-rc1-sdk.zip
 ```
 
-The package is a relocatable installed header SDK, not a source checkout or full historical archive. It includes a manifest of every payload file, deterministic ZIP metadata and a source revision record. Identical staged bytes and metadata produce identical ZIP bytes with the same Python/zlib implementation. CI tests packaging but does not publish an SDK while rights are unresolved. The root SHA256SUMS is historical v15 evidence, not the current release manifest; do not overwrite it.
+The package is a relocatable installed header SDK, not a source checkout or full historical archive. It includes a manifest of every payload file, deterministic ZIP metadata and a source revision record. Identical staged bytes and metadata produce identical ZIP bytes with the same Python/zlib implementation. CI tests packaging and records verification; a separate main-only release workflow publishes the verified SDK only after both integration and packaging CI succeed. The root SHA256SUMS is historical v15 evidence, not the current release manifest; do not overwrite it.
 
-## Publication procedure (after rights/license and CI approval)
+## Publication procedure (after CI approval)
 
-Use GitHub Releases to create `v16.0.0-rc1` on the exact approved green main commit, mark it as a prerelease, use the changelog and this report for notes, and upload the verified SDK and checksum. Do not use the historical SHA256SUMS as the release checksum. Do not silently relabel a release candidate as a final or SOTA release.
+The main-only publication workflow uses GitHub Releases to create `v16.0.0-rc1` on the exact approved green main commit, mark it as a prerelease, use the changelog and this report for notes, and upload the verified SDK and checksum. Do not use the historical SHA256SUMS as the release checksum. Do not silently relabel a release candidate as a final or SOTA release.

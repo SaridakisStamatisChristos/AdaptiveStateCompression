@@ -1,0 +1,89 @@
+name: Publish authorized AA v16.0.0-rc1
+on:
+  push:
+    branches: [main]
+    paths: ['VERSION']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: publish-aa-v16-rc1
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: v16.0.0-rc1
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify release scope and wait for exact-commit quality gates
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(cat VERSION)" = "16.0.0-rc1"
+          grep -qx 'MIT License' LICENSE
+          python3 tools/verify_aa.py
+          git fetch --no-tags origin 4af219caface42fbabcb69619a9f26dd3f544438
+          git diff --exit-code 4af219caface42fbabcb69619a9f26dd3f544438 HEAD -- include/ asc.hpp asc-symbolic.hpp asc-v14.0.hpp asc-v15.0.hpp tools/aa-source-manifest.json
+          check_run() {
+            local workflow="$1" count="$2" id result
+            for attempt in $(seq 1 100); do
+              id=$(gh api "repos/$GH_REPO/actions/workflows/$workflow/runs?head_sha=$GITHUB_SHA&event=push&per_page=10" --jq '.workflow_runs | sort_by(.id) | last | .id // empty')
+              if [[ -n "$id" ]]; then
+                result=$(gh api "repos/$GH_REPO/actions/runs/$id" --jq 'if .status == "completed" then .conclusion else "pending" end')
+                if [[ "$result" == "success" ]]; then
+                  gh api "repos/$GH_REPO/actions/runs/$id/jobs?per_page=100" | jq -e --argjson count "$count" '.total_count == $count and ([.jobs[] | select(.conclusion == "success")] | length) == $count' >/dev/null
+                  printf '%s\n' "$id"
+                  return 0
+                fi
+                [[ "$result" == "pending" ]] || { echo "$workflow: $result" >&2; return 1; }
+              fi
+              sleep 20
+            done
+            echo "Timed out waiting for $workflow" >&2
+            return 1
+          }
+          integration=$(check_run aa-integration.yml 6)
+          package=$(check_run aa-release-readiness.yml 2)
+          printf 'Integration run %s, packaging run %s\n' "$integration" "$package"
+          echo "PACKAGE_RUN=$package" >> "$GITHUB_ENV"
+      - name: Reproduce and verify the exact tested SDK
+        run: |
+          set -euo pipefail
+          cmake -S . -B build-release -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++
+          cmake --install build-release --prefix stage-release
+          python3 tools/package_rc.py stage-release ASC-X-AA-v16.0.0-rc1-sdk.zip --commit "$GITHUB_SHA"
+          python3 tools/package_rc.py --verify ASC-X-AA-v16.0.0-rc1-sdk.zip
+          sha256sum ASC-X-AA-v16.0.0-rc1-sdk.zip > ASC-X-AA-v16.0.0-rc1-sdk.zip.sha256
+          gh run download "$PACKAGE_RUN" --pattern 'rc-package-verification-*' --dir verified-ci
+          digest=$(cut -d' ' -f1 ASC-X-AA-v16.0.0-rc1-sdk.zip.sha256)
+          for compiler in 'g++' 'clang++'; do
+            f="verified-ci/rc-package-verification-$compiler/verification.txt"
+            grep -Fx "Source $GITHUB_SHA" "$f"
+            grep -F "$digest  " "$f"
+          done
+      - name: Publish prerelease without replacing an existing tag or release
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo 'Release already exists; refusing to replace it.' >&2
+            exit 1
+          fi
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG"; then
+            echo 'Tag already exists; refusing to replace it.' >&2
+            exit 1
+          else
+            test "$?" -eq 2
+          fi
+          gh release create "$TAG" ASC-X-AA-v16.0.0-rc1-sdk.zip ASC-X-AA-v16.0.0-rc1-sdk.zip.sha256 --target "$GITHUB_SHA" --title "ASC-X AA v16.0.0-rc1" --prerelease --latest=false --notes-file CHANGELOG.md
+          gh release view "$TAG" --json tagName,isPrerelease,url

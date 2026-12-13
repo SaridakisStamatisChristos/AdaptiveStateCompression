@@ -13,11 +13,11 @@ class PackageTests(unittest.TestCase):
         paths = ["include/asc/aa.hpp", "include/asc/diagram.hpp", "include/asc/asc.hpp",
                  "lib/cmake/ASC/ASCConfig.cmake"]
         paths += ["share/asc/" + p for p in ("README.md", "CHANGELOG.md", "CITATION.cff",
-                    "THIRD_PARTY_NOTICES.md", "LICENSE-STATUS.md", "V16-RC1-RELEASE.md", "VERSION")]
+                    "THIRD_PARTY_NOTICES.md", "LICENSE-STATUS.md", "V16-RC1-RELEASE.md", "VERSION", "LICENSE")]
         for n in paths:
             p = self.stage / n
             p.parent.mkdir(parents=True, exist_ok=True)
-            p.write_bytes((VERSION + "\n").encode() if n.endswith("/VERSION") else b"fixture\n")
+            p.write_bytes((VERSION + "\n").encode() if n.endswith("/VERSION") else b"MIT License\n" if n.endswith("/LICENSE") else b"fixture\n")
     def tearDown(self):
         self.temp.cleanup()
     def test_determinism(self):
@@ -28,6 +28,10 @@ class PackageTests(unittest.TestCase):
         verify(a)
     def test_missing_header(self):
         (self.stage/"include/asc/aa.hpp").unlink()
+        with self.assertRaises(ValueError):
+            make(self.stage,self.root/"a.zip","a"*40)
+    def test_missing_license(self):
+        (self.stage/"share/asc/LICENSE").unlink()
         with self.assertRaises(ValueError):
             make(self.stage,self.root/"a.zip","a"*40)
     def test_bad_path(self):

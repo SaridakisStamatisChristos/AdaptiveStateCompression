@@ -16,7 +16,7 @@
 ### Known limitations
 - Clang repeated and mixed throughput does not establish dominance over CUDD or Sylvan.
 - Historical performance gates, complete lifecycle/memory qualification and independent scientific review remain open.
-- No project license has been assigned; no public tag or release is authorized until redistribution rights and licensing are resolved.
+- MIT licensing authorized by the owner for source within their licensing rights; third-party terms remain unaffected. Public prerelease is gated on CI.
 
 ## 15.0.0 — historical reference
 

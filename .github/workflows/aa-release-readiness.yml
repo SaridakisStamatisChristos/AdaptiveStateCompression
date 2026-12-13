@@ -42,7 +42,7 @@ jobs:
       - run: cmake --build build-rc --target aa_contract aa_chain aa_stride --parallel 2
       - run: ctest --test-dir build-rc -R '^aa_' --output-on-failure
       - run: cmake --install build-rc --prefix stage-rc
-      - name: Build and verify reproducible package (not published)
+      - name: Build and verify reproducible package
         run: |
           python3 tools/package_rc.py stage-rc "$RUNNER_TEMP/aa-sdk.zip" --commit "$GITHUB_SHA"
           python3 tools/package_rc.py stage-rc "$RUNNER_TEMP/aa-sdk-second.zip" --commit "$GITHUB_SHA"
@@ -54,7 +54,7 @@ jobs:
           cmake -S tests/aa_consumer -B consumer-rc -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=${{ matrix.compiler }} -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/unpacked-sdk"
           cmake --build consumer-rc --parallel 2
           ctest --test-dir consumer-rc --output-on-failure
-      - name: Record verification without publishing source
+      - name: Record package verification
         run: |
           printf 'Source %s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/verification.txt"
           sha256sum "$RUNNER_TEMP/aa-sdk.zip" >> "$RUNNER_TEMP/verification.txt"

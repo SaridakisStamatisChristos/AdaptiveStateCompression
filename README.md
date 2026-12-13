@@ -15,7 +15,7 @@ int main() {
 
 Install with CMake and link `ASC::aa` (C++20). Use `find_package(ASC 16 CONFIG REQUIRED)` for this release. CMake's numeric package version is `16.0.0`; `ASC_RELEASE_VERSION` is `16.0.0-rc1`. The legacy v15 source interfaces are retained; consumers explicitly requesting major 15 must update the CMake version constraint or stay on the v15 reference branch.
 
-[Release status and evidence](docs/V16-RC1-RELEASE.md) · [Changelog](CHANGELOG.md) · [License status](docs/LICENSE-STATUS.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+[Release status and evidence](docs/V16-RC1-RELEASE.md) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE) · [License scope](docs/LICENSE-STATUS.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 ## Historical ASC v15.0 — consolidated exact reachability engine
 
@@ -70,4 +70,4 @@ See `docs/V15-RELEASE-REPORT.md`, `docs/SYMBOLIC-THEOREMS.md`, `docs/RELEASE-GAT
 
 A budget measures tracked heap payload and specified child objects, not total process RSS, allocator metadata or caller buffers. Resource results are not negative certificates. A trusted snapshot has structurally validated graph bytes, not authenticated weight provenance. KnowledgeStore's fallback requires scratch headroom in addition to the reserved store pool and the final result; a 4 MiB cap may legitimately refuse a composition. The theoretical key encoding ceiling is not a guarantee of buildability under any given fuel or memory budget.
 
-The historical v15 ledger is preserved. AA's cross-platform integration and native execution CI are green; full performance dominance and independent scientific review remain open. The repository has no assigned project license; the public release/tag remains blocked on rights and license approval. See [the AA native CI audit](docs/AA-NATIVE-CI-AUDIT.md) and [release readiness](docs/V16-RC1-RELEASE.md).
+The historical v15 ledger is preserved. AA's cross-platform integration and native execution CI are green; full performance dominance and independent scientific review remain open. The project is MIT-licensed to the extent authorized by the rights holder; third-party terms and historical provenance remain separate. The prerelease is subject to release CI. See [the AA native CI audit](docs/AA-NATIVE-CI-AUDIT.md) and [release readiness](docs/V16-RC1-RELEASE.md).
