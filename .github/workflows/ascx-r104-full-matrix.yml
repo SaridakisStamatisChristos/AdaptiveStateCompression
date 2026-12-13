@@ -43,7 +43,7 @@ jobs:
           make -j2
           make install
           cd "$GITHUB_WORKSPACE"
-          "$CXX" -std=c++20 -O3 -DNDEBUG -DR9_CUDD -I. -Iresearch/asc-x-r10/r103 -Iresearch/asc-x-r10/inplace -Iresearch/asc-x-r10/refine -Iresearch/asc-x-r10/src -Iresearch/asc-x-r9/src -Iresearch/asc-x-r9/refine -Iresearch/asc-x/src -Iresearch/asc-x-r8/src -I"$RUNNER_TEMP/cudd-install/include" research/asc-x-r10/r104-inline-cache/bench_broad.cpp "$RUNNER_TEMP/cudd-install/lib/libcudd.a" -lm -pthread -o /tmp/r104bench
+          "$CXX" -std=c++20 -O3 -DNDEBUG -DR9_CUDD -I. -Iresearch/asc-x-r10/r103 -Iresearch/asc-x-r10/r104 -Iresearch/asc-x-r10/inplace -Iresearch/asc-x-r10/refine -Iresearch/asc-x-r10/src -Iresearch/asc-x-r9/src -Iresearch/asc-x-r9/refine -Iresearch/asc-x/src -Iresearch/asc-x-r8/src -I"$RUNNER_TEMP/cudd-install/include" research/asc-x-r10/r104-inline-cache/bench_broad.cpp "$RUNNER_TEMP/cudd-install/lib/libcudd.a" -lm -pthread -o /tmp/r104bench
       - name: Build pinned Sylvan and comparator
         if: matrix.engine == 'sylvan'
         run: |
@@ -63,7 +63,7 @@ jobs:
       - name: Lifecycle companion CUDD
         if: always() && matrix.engine == 'cudd'
         run: |
-          "$CXX" -std=c++20 -O3 -DNDEBUG -DR9_CUDD -I. -Iresearch/asc-x-r10/r103 -Iresearch/asc-x-r10/inplace -Iresearch/asc-x-r10/refine -Iresearch/asc-x-r10/src -Iresearch/asc-x-r9/src -Iresearch/asc-x-r9/refine -Iresearch/asc-x/src -Iresearch/asc-x-r8/src -I"$RUNNER_TEMP/cudd-install/include" research/asc-x-r10/r104-full-matrix/bench_lifecycle.cpp "$RUNNER_TEMP/cudd-install/lib/libcudd.a" -lm -pthread -o /tmp/r104life
+          "$CXX" -std=c++20 -O3 -DNDEBUG -DR9_CUDD -I. -Iresearch/asc-x-r10/r103 -Iresearch/asc-x-r10/r104 -Iresearch/asc-x-r10/inplace -Iresearch/asc-x-r10/refine -Iresearch/asc-x-r10/src -Iresearch/asc-x-r9/src -Iresearch/asc-x-r9/refine -Iresearch/asc-x/src -Iresearch/asc-x-r8/src -I"$RUNNER_TEMP/cudd-install/include" research/asc-x-r10/r104-full-matrix/bench_lifecycle.cpp "$RUNNER_TEMP/cudd-install/lib/libcudd.a" -lm -pthread -o /tmp/r104life
           python3 research/asc-x-r10/r104-full-matrix/run_lifecycle.py r104-evidence/life.csv /tmp/r104life cudd ${{ matrix.family }}
       - name: Lifecycle companion Sylvan
         if: always() && matrix.engine == 'sylvan'

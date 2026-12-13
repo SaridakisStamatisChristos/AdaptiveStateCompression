@@ -48,7 +48,7 @@ if(p=="carry")life::cudd(x,f,task);else
 #ifdef R9_SYLVAN
 if(p=="sylvan1"||p=="sylvan4")life::sy2::run(x,f,task,p);else
 #endif
-if(p=="ai")life::session_lifecycle<r104ai::Session>(x,f,task);else if(p=="p_session")life::session_lifecycle<r104p::Session>(x,f,task);else if(p=="r104")life::successor(x,f,task);else if(p=="recipe"||p=="j_materialize")life::recipe(x,f,task,p);else life::local(x,f,task,p);
+if(p=="ai")life::session_lifecycle<ascx::r104ai::Session>(x,f,task);else if(p=="p_session")life::session_lifecycle<ascx::r104p::Session>(x,f,task);else if(p=="r104")life::successor(x,f,task);else if(p=="recipe"||p=="j_materialize")life::recipe(x,f,task,p);else life::local(x,f,task,p);
 #ifdef R9_CUDD
 }catch(const Exhausted&){std::cout<<"resource\n";
 #endif
