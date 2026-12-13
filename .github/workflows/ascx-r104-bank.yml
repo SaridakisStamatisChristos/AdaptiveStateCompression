@@ -1,0 +1,33 @@
+name: ASC-X R10.4 representation bank qualification
+on:
+  push:
+    branches: [research/asc-x-dominance]
+    paths:
+      - 'research/asc-x-r10/r104-bank/**'
+      - 'research/asc-x-r10/r104-repair/**'
+      - '.github/workflows/ascx-r104-bank.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  portable:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-24.04, compiler: g++, sanitize: OFF}
+          - {os: ubuntu-24.04, compiler: clang++, sanitize: OFF}
+          - {os: ubuntu-24.04, compiler: clang++, sanitize: ON}
+          - {os: windows-2022, compiler: default, sanitize: OFF}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - if: runner.os == 'Linux'
+        run: cmake -S research/asc-x-r10/r104-bank -B build/r104-bank -DCMAKE_CXX_COMPILER=${{ matrix.compiler }} -DCMAKE_BUILD_TYPE=RelWithDebInfo -DASCX_SANITIZE=${{ matrix.sanitize }}
+      - if: runner.os == 'Windows'
+        run: cmake -S research/asc-x-r10/r104-bank -B build/r104-bank
+      - run: cmake --build build/r104-bank --config RelWithDebInfo --parallel 2
+      - run: ctest --test-dir build/r104-bank -C RelWithDebInfo --output-on-failure --verbose
