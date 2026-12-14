@@ -1,0 +1,10 @@
+g++ (Debian 14.2.0-19) 14.2.0
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Linux x86_64
+model name	: AMD EPYC 9V74 80-Core Processor
+b70be273cddfc880f5eed54a42f7aa30270c69ef9ae2772609de651aa6a760d3  research/asc-x-r10/r104-word/bench_stride.cpp
+2a9d24d2580779ada7cdbb01161952daa5b94f1f7fe1445293c522bde79c057b  research/asc-x-r10/r104-word/word_engine.hpp
+7be2cb2886efe81089eda4bf68e204bbe4f129adae00f810dd7f9c30d4799c1f  research/asc-x-r10/r104-word/stride_engine.hpp
