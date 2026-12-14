@@ -24,6 +24,7 @@ Set op(const Set&a,const Set&b,int o){
  return r;
 }
 int main(){
+ std::cerr<<"family,seed,kind,gcd_or_view_sentinel\n";
  std::cout<<"family,seed,op,side,count\n";
  for(unsigned seed:{48600,48601,48607,48611,69200,69203,69209,69217})
  for(unsigned f=0;f<7;++f){
@@ -42,6 +43,14 @@ int main(){
      case 6:x=U(!s?1:s==1?2+seed%2:3-seed%2)<<(3*i);
     }w[s].push_back(x);
    }std::shuffle(w[s].begin(),w[s].end(),g);
+  }
+  if(f==6){
+   ascx::r103i::ViewPlan view(w);assert(view.symbolic());
+   for(auto &v:w)std::cerr<<f<<','<<seed<<",view,0\n";
+  }else for(auto &v:w){
+   auto rep=ascx::r104aa::StrideEngine::build(v,ascx::r103d::Sparse::Mode::automatic,256);
+   U step=0;for(U y:v)step=std::gcd(step,y);
+   std::cerr<<f<<','<<seed<<','<<rep.kind()<<','<<step<<'\n';
   }
   Session a(w);
   for(unsigned s:{1,2})for(int o=0;o<4;++o){

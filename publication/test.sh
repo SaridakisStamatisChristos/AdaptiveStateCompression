@@ -7,5 +7,5 @@ for t in aa_stride aa_contract aa_chain v15_diagram; do
  "$d/$t"
 done
 g++ -std=c++20 -O2 -I../include oracle.cpp -o "$d/oracle"
-"$d/oracle" > oracle.csv
+"$d/oracle" > oracle.csv 2> routes.csv
 wc -l oracle.csv

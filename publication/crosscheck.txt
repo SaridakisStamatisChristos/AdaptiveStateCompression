@@ -1,0 +1,23 @@
+All 2600 available envelopes and 100 geometric means reproduced
+                          repeat_us  mixed_us
+run      compiler lib                        
+expanded Clang    cudd     0.735596  0.833852
+                  sylvan   0.833877  0.781303
+         GCC      cudd     1.597121  1.323899
+                  sylvan   2.073999  1.471916
+original GCC      cudd     1.668548  1.380712
+                  sylvan   2.303475  1.507522
+repair   Clang    cudd     0.742962  0.877744
+                  sylvan   0.835075  0.728229
+         GCC      cudd     1.633269  1.206786
+                  sylvan   2.482605  1.531868
+                           aa_median  native_median
+compiler lib    metric                             
+Clang    cudd   mixed_us    9.718750       8.640625
+                repeat_us  10.046900       7.156250
+         sylvan mixed_us   10.015650       7.140625
+                repeat_us  10.046900       7.703125
+GCC      cudd   mixed_us    6.562500       9.406250
+                repeat_us   4.421875       5.625000
+         sylvan mixed_us    6.421875      10.937500
+                repeat_us   4.375000       6.281250

@@ -1,0 +1,95 @@
+\begin{thebibliography}{10}
+
+\bibitem{trie}
+Diego Arroyuelo and Juan~Pablo Castillo.
+\newblock Trie-compressed adaptive set intersection.
+\newblock In {\em CPM}, 2023.
+\newblock \url{https://doi.org/10.4230/LIPIcs.CPM.2023.1}.
+
+\bibitem{bw}
+Alexander Barvinok and Kevin Woods.
+\newblock Short rational generating functions for lattice point problems.
+\newblock {\em Journal of the American Mathematical Society}, 2003.
+\newblock \url{https://doi.org/10.1090/S0894-0347-03-00428-4}.
+
+\bibitem{behle}
+Markus Behle.
+\newblock On threshold {BDDs} and the optimal variable ordering problem.
+\newblock {\em Journal of Combinatorial Optimization}, 2008.
+\newblock \url{https://doi.org/10.1007/s10878-007-9123-z}.
+
+\bibitem{automata}
+Bernard Boigelot and Pierre Wolper.
+\newblock Representing arithmetic constraints with finite automata: An
+  overview.
+\newblock In {\em ICLP}, 2002.
+\newblock \url{https://doi.org/10.1007/3-540-45619-8_1}.
+
+\bibitem{bring}
+Karl Bringmann.
+\newblock A near-linear pseudopolynomial time algorithm for subset sum.
+\newblock In {\em SODA}, 2017.
+\newblock \url{https://doi.org/10.1137/1.9781611974782.69}.
+
+\bibitem{conv}
+Karl Bringmann, Nick Fischer, and Vasileios Nakos.
+\newblock Deterministic and {Las Vegas} algorithms for sparse nonnegative
+  convolution.
+\newblock In {\em SODA}, 2022.
+\newblock \url{https://doi.org/10.1137/1.9781611977073.119}.
+
+\bibitem{dense}
+Karl Bringmann and Philip Wellnitz.
+\newblock On near-linear-time algorithms for dense subset sum.
+\newblock In {\em SODA}, 2021.
+\newblock \url{https://doi.org/10.1137/1.9781611976465.107}.
+
+\bibitem{bry}
+Randal~E. Bryant.
+\newblock Graph-based algorithms for {Boolean} function manipulation.
+\newblock {\em IEEE Transactions on Computers}, 1986.
+\newblock \url{https://doi.org/10.1109/TC.1986.1676819}.
+
+\bibitem{roar}
+Samy Chambi, Daniel Lemire, Owen Kaser, and Robert Godin.
+\newblock Better bitmap performance with {Roaring} bitmaps.
+\newblock {\em Software: Practice and Experience}, 46, 2016.
+\newblock \url{https://doi.org/10.1002/spe.2325}.
+
+\bibitem{chan}
+Timothy~M. Chan.
+\newblock Derandomizing pseudopolynomial algorithms for subset sum.
+\newblock arXiv:2601.01390, 2026.
+
+\bibitem{hs}
+Ellis Horowitz and Sartaj Sahni.
+\newblock Computing partitions with applications to the knapsack problem.
+\newblock {\em Journal of the ACM}, 1974.
+\newblock \url{https://doi.org/10.1145/321812.321823}.
+
+\bibitem{kx}
+Konstantinos Koiliaris and Chao Xu.
+\newblock A faster pseudopolynomial time algorithm for subset sum.
+\newblock In {\em SODA}, 2017.
+\newblock \url{https://doi.org/10.1137/1.9781611974782.68}.
+
+\bibitem{ss}
+Richard Schroeppel and Adi Shamir.
+\newblock A {$T=O(2^{n/2})$}, {$S=O(2^{n/4})$} algorithm for certain
+  {NP}-complete problems.
+\newblock {\em SIAM Journal on Computing}, 1981.
+\newblock \url{https://doi.org/10.1137/0210033}.
+
+\bibitem{cudd}
+Fabio Somenzi.
+\newblock {\em {CUDD}: {CU} Decision Diagram Package}.
+\newblock University of Colorado at Boulder, release 2.7.0 edition, 2018.
+
+\bibitem{syl}
+Tom van Dijk and Jaco van~de Pol.
+\newblock {Sylvan}: multi-core framework for decision diagrams.
+\newblock {\em International Journal on Software Tools for Technology
+  Transfer}, 19:675--696, 2017.
+\newblock \url{https://doi.org/10.1007/s10009-016-0433-2}.
+
+\end{thebibliography}
