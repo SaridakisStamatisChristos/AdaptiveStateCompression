@@ -1,6 +1,6 @@
 ---
 abstract: |
-  A reachable sum can be the answer to one query or an element of a set used in many later operations. These uses put different demands on a representation. We study ASC-X AA, a C++20 implementation that retains finite sets of unsigned 64-bit sums. Its dispatcher can change the coordinate grid of a bitmap, defer a Boolean operation on a certified product, or reuse the input recipes to construct a sumset. We derive the conditions under which these choices preserve membership and cardinality, and bound the work of matching two different grids. A separate GCC replay on grids of steps 3, 5 and 7 finds median first-call time ratios of 1.97 to 3.31 in favor of AA over its word-grid predecessor for three Boolean operations. We then reconstruct three native benchmark runs from 70 archived shards. Two of 28 family--operation cells per comparison lack a fully paired native policy. In the repaired run, for a warmed sequence alternating two operand pairs, the geometric means of native time divided by AA time are 1.206 and 1.532 against CUDD and Sylvan adapters under GCC, but 0.878 and 0.728 under Clang. All 52 comparable Clang cells favor the adapters on that sequence. These measurements separate the cost of constructing a set from the cost of finding an existing result. They do not establish an improved worst-case bound for subset sum or isolate a causal compiler effect.
+  A reachable sum can be the answer to one query or an element of a set used in many later operations. These uses put different demands on a representation. We study ASC-X AA, a C++20 implementation that retains finite sets of unsigned 64-bit sums. Its dispatcher can change the coordinate grid of a bitmap, defer a Boolean operation on a certified product, or reuse the input recipes to construct a sumset. We derive the conditions under which these choices preserve membership and cardinality, and bound the work of matching two different grids. A separate GCC replay on grids of steps 3, 5 and 7 finds median first-call time ratios of 1.97 to 3.31 in favor of AA over its word-grid predecessor for three Boolean operations. Across three native runs, 26 of 28 family--operation cells per comparison have a fully paired native policy. In the repaired Clang run, AA was faster on 42 of 52 first compositions and 51 of 52 changed-operand cells across CUDD and Sylvan adapters. Both adapters were faster in every cell when alternating two warmed pairs. For that sequence, geometric mean native-to-AA time ratios were 0.878 and 0.728 under Clang versus 1.206 and 1.532 under GCC. The results distinguish construction from retrieval without isolating a causal compiler effect or improving the worst-case complexity of subset sum.
 author:
 - Stamatis-Christos Saridakis
 bibliography:
@@ -162,6 +162,8 @@ All 2,520 full AA observations completed exactly under the harness. In every coh
 
 # Results
 
+In the repaired Clang run, AA had lower aggregate time for seven of nine timing metrics against each adapter and lower whole-process peak RSS. The two timing disadvantages were repeated and mixed requests. These ten measures overlap: setup contributes to the cold proxy, and both count tests read the same stored field. Counting favorable metrics cannot predict total application time. Tables 2 and 3 distinguish the individual phases.
+
 <div id="tab:warm">
 
 | Run | Build | Adapter | Repeated $G$ | Wins | Mixed $G$ | Wins |
@@ -185,22 +187,24 @@ The clearest reversal occurs after both keys are warm. In E the GCC comparison f
 
 ![Each point is one available cell. Diamonds show geometric means. The logarithmic axis separates ratios favoring the native adapter (left of one) from ratios favoring AA (right). Vertical displacement within rows separates ordered points.](latency.pdf){#fig:latency width=".98\\linewidth"}
 
-These differences concern short calls. In R, taking the median across 26 cell medians for the CUDD comparison, mixed requests cost 6.56 ns for AA and 9.41 ns for the selected adapters under GCC. The corresponding Clang values are 9.72 and 8.64 ns. Small changes in generated code or timer overhead could matter at this scale. Fixing the native policy to packed caching throughout R gives mixed geometric means of 1.207 and 1.532 under GCC, 0.878 and 0.728 under Clang, in CUDD and Sylvan order. Thus the qualitative reversal survives this policy restriction. Repeated magnitudes are more sensitive: the GCC Sylvan ratio rises from 1.692 to 2.483 against packed alone.
+These differences concern short calls. In R, taking the median across 26 cell medians for the CUDD comparison, mixed requests cost 6.56 ns for AA and 9.41 ns for the selected adapters under GCC. The corresponding Clang values are 9.72 and 8.64 ns. For a paired estimate, we subtract the selected native time from AA time within each repetition, take the median within each cell, then the median across cells. This gives Clang mixed penalties of 1.19 ns against CUDD and 2.94 ns against Sylvan. The corresponding repeated penalties are 2.84 and 2.31 ns. Small changes in generated code or timer overhead could matter at this scale. Fixing the native policy to packed caching throughout R gives mixed geometric means of 1.207 and 1.532 under GCC, 0.878 and 0.728 under Clang, in CUDD and Sylvan order. Thus the qualitative reversal survives this policy restriction. Repeated magnitudes are more sensitive: the GCC Sylvan ratio rises from 1.692 to 2.483 against packed alone.
 
 <div id="tab:rest">
 
-| Metric            | GCC CUDD | GCC Sylvan | Clang CUDD | Clang Sylvan |
-|:------------------|---------:|-----------:|-----------:|-------------:|
-| Setup             |   267.19 |    1494.23 |     289.16 |      1397.37 |
-| Setup plus first  |   243.65 |    1189.68 |     238.69 |      1018.30 |
-| First composition |     4.27 |      10.79 |       4.33 |         6.74 |
-| Changed operand   |    13.82 |      20.96 |      18.15 |        25.26 |
-| Membership batch  |    15.55 |      15.20 |       8.79 |         9.27 |
-| Single count      |   685.19 |    1001.57 |     329.23 |       750.87 |
-| Batched count     |    20906 |      19858 |      18061 |        23694 |
-| Peak RSS          |    1.916 |      1.907 |      1.903 |        1.903 |
+| Metric            | GCC CUDD | GCC Sylvan |  Clang CUDD | Clang Sylvan |
+|:------------------|---------:|-----------:|------------:|-------------:|
+| Setup             |   267.19 |    1494.23 | 289.16 (26) | 1397.37 (26) |
+| Setup plus first  |   243.65 |    1189.68 | 238.69 (26) | 1018.30 (26) |
+| First composition |     4.27 |      10.79 |   4.33 (19) |    6.74 (23) |
+| Changed operand   |    13.82 |      20.96 |  18.15 (25) |   25.26 (26) |
+| Repeated pair     |    1.342 |      1.692 |   0.743 (1) |    0.832 (2) |
+| Mixed pairs       |    1.206 |      1.532 |   0.878 (0) |    0.728 (0) |
+| Membership batch  |    15.55 |      15.20 |   8.79 (26) |    9.27 (26) |
+| Single count      |   685.19 |    1001.57 | 329.23 (26) |  750.87 (26) |
+| Batched count     |    20906 |      19858 |  18061 (26) |   23694 (26) |
+| Peak RSS          |    1.916 |      1.907 |  1.903 (26) |   1.903 (26) |
 
-: Run R. Geometric means of native cost divided by AA cost over 26 cells per column. RSS measures whole-process space. Each row selects its own policy.
+: Run R. Geometric means of native cost divided by AA cost over 26 comparable cells per column. Parentheses give strict AA wins under Clang. Each metric selects its own policy. RSS measures whole-process space.
 
 </div>
 
@@ -247,7 +251,7 @@ Release: `17c4253f06dbd9f5fa78003dda0d42b2e0321888`.
 
 Reference: `73e8e3cd9ab8d37a6450cac7069b5b38e382293e`. The [publication directory](https://github.com/SaridakisStamatisChristos/AdaptiveStateCompression/tree/research/ascx-aa-publication/publication) contains the raw ZIPs, source checks, case generator, analysis scripts, proof supplement and per-policy tables. No benchmark was rerun to replace a failed comparator. The software license is MIT within the rights held by its contributors.
 
-For finite reachability sets, the appropriate coordinates depend on the operation. Matching grids can avoid examining unrelated positions, a closed product can avoid explicit expansion, and retained recipes permit sumset reconstruction. Once a result is cached, none of these advantages guarantees faster retrieval. Separating these phases is essential to interpreting the implementation.
+For finite reachability sets, the appropriate coordinates depend on the operation. Matching grids can avoid examining unrelated positions, a closed product can avoid explicit expansion, and retained recipes permit sumset reconstruction. Under Clang, AA won 42 of 52 comparable first compositions, 51 of 52 changed-operand cells and all 52 membership batches. For repeated requests it won three cells, tied one and lost 48. It lost all 52 mixed cells. A client choosing an implementation should measure the frequency of new compositions and cache hits in its own workload.
 
 #### Preparation disclosure.
 

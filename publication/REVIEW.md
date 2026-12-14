@@ -34,3 +34,7 @@ The ingredients are recognizable prior art. A reviewer can reasonably ask why th
 |F|Mixed could imply varying operations|Defined fixed operation and two warm keys. Added absolute ns values|
 |G|General stride path absent in native pairs|Rebuilt routes, conducted separate pilot, added negative controls and Table 4|
 |H|Overlong source hash, bibliography math case and split pseudocode|Reflowed commit identifiers, protected complexity notation, moved procedure to one page and rebuilt archive|
+
+### Reconciliation revision
+
+The initial abstract emphasized warmed calls. The revision now reports first and changed timings alongside the warmed reversal, shows all ten R metrics together in Table 3, and adds a paired absolute gap calculation. The archive, comparator selection rule, exclusion policy and all original results are unchanged. The Clang first-call advantage is aggregate and includes ten individual losses. The two warmed aggregate deficits remain. No independent review status changed.

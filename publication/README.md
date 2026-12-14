@@ -38,3 +38,5 @@ python compare.py
 ~~~
 
 To analyze the preserved pilot without rerunning it, just run python compare.py inside stride/. Its raw table uses ns, whereas native tables use microseconds. The two family codes 5 mean different things. No submission, merge or publication workflow is required for reproduction.
+
+The revised Table 3 and paired Clang times are reproduced with python reconcile.py after python analyze.py. See METHODS.md and paired_gaps.csv.
