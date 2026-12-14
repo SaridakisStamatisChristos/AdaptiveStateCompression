@@ -1,0 +1,3 @@
+# Secondary replay after native route audit
+
+Run the intact 73e8e3c bench_stride.cpp under GCC only using the original O3 settings. Keep all six pilot families, four operations, eight original pilot seeds and five repetitions. This is post hoc and reuses historical inputs. No new holdout. Primary descriptive contrast is Z time over AA time for first and changed F5 operations with nominal steps 3, 5 and 7. Use the median of 40 paired ratios per policy, family, operation and metric. Include every metric and P and R as context. No pooling with native data. Require exact matched pairs throughout for each reported cell. No terminal performance gate.
