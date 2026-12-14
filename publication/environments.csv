@@ -1,0 +1,71 @@
+run,compiler,lib,artifact,family,cpu,version,python
+original,GCC,sylvan,16684526338,1,Intel(R) Xeon(R) 6975P-C,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+original,GCC,cudd,16683975311,3,AMD EPYC 9V74 80-Core Processor,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+original,GCC,sylvan,16683565529,6,AMD EPYC 7763 64-Core Processor,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+original,GCC,cudd,16683455600,4,Intel(R) Xeon(R) 6975P-C,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+original,GCC,cudd,16683429599,1,AMD EPYC 7763 64-Core Processor,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+original,GCC,sylvan,16683196453,5,Intel(R) Xeon(R) 6975P-C,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+original,GCC,cudd,16683172340,5,AMD EPYC 7763 64-Core Processor,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+original,GCC,cudd,16683058763,2,Intel(R) Xeon(R) 6975P-C,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+original,GCC,cudd,16683047824,6,AMD EPYC 9V74 80-Core Processor,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+original,GCC,sylvan,16682828638,0,Intel(R) Xeon(R) 6975P-C,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+original,GCC,sylvan,16682789652,3,AMD EPYC 9V74 80-Core Processor,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+original,GCC,sylvan,16682714328,4,AMD EPYC 9V74 80-Core Processor,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+original,GCC,cudd,16682707896,0,Intel(R) Xeon(R) 6975P-C,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+original,GCC,sylvan,16682524647,2,AMD EPYC 7763 64-Core Processor,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+expanded,Clang,cudd,16696550975,1,AMD EPYC 9V74 80-Core Processor,Ubuntu clang version 18.1.3 (1ubuntu1),Python 3.12.3
+expanded,GCC,cudd,16696501178,1,INTEL(R) XEON(R) PLATINUM 8573C,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+expanded,GCC,sylvan,16696447924,1,AMD EPYC 7763 64-Core Processor,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+expanded,Clang,sylvan,16696092495,1,Intel(R) Xeon(R) 6975P-C,Ubuntu clang version 18.1.3 (1ubuntu1),Python 3.12.3
+expanded,GCC,sylvan,16695770308,4,Intel(R) Xeon(R) 6975P-C,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+expanded,Clang,sylvan,16695745082,6,INTEL(R) XEON(R) PLATINUM 8573C,Ubuntu clang version 18.1.3 (1ubuntu1),Python 3.12.3
+expanded,Clang,sylvan,16695741042,3,AMD EPYC 9V45 96-Core Processor,Ubuntu clang version 18.1.3 (1ubuntu1),Python 3.12.3
+expanded,Clang,sylvan,16695720328,5,Intel(R) Xeon(R) 6975P-C,Ubuntu clang version 18.1.3 (1ubuntu1),Python 3.12.3
+expanded,Clang,sylvan,16695701471,2,AMD EPYC 9V74 80-Core Processor,Ubuntu clang version 18.1.3 (1ubuntu1),Python 3.12.3
+expanded,Clang,cudd,16695635912,4,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,Ubuntu clang version 18.1.3 (1ubuntu1),Python 3.12.3
+expanded,Clang,cudd,16695601866,2,Intel(R) Xeon(R) 6975P-C,Ubuntu clang version 18.1.3 (1ubuntu1),Python 3.12.3
+expanded,Clang,cudd,16695525478,5,Intel(R) Xeon(R) 6975P-C,Ubuntu clang version 18.1.3 (1ubuntu1),Python 3.12.3
+expanded,GCC,sylvan,16695516573,6,AMD EPYC 7763 64-Core Processor,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+expanded,GCC,cudd,16695450592,0,AMD EPYC 9V45 96-Core Processor,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+expanded,GCC,cudd,16695388001,2,AMD EPYC 7763 64-Core Processor,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+expanded,Clang,cudd,16695377264,3,AMD EPYC 7763 64-Core Processor,Ubuntu clang version 18.1.3 (1ubuntu1),Python 3.12.3
+expanded,GCC,cudd,16695251549,6,INTEL(R) XEON(R) PLATINUM 8573C,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+expanded,GCC,sylvan,16695174145,2,Intel(R) Xeon(R) 6975P-C,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+expanded,GCC,sylvan,16695149168,3,Intel(R) Xeon(R) 6975P-C,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+expanded,Clang,sylvan,16694939535,0,AMD EPYC 9V45 96-Core Processor,Ubuntu clang version 18.1.3 (1ubuntu1),Python 3.12.3
+expanded,GCC,cudd,16694933997,3,AMD EPYC 9V74 80-Core Processor,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+expanded,GCC,cudd,16694924330,4,Intel(R) Xeon(R) 6975P-C,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+expanded,Clang,sylvan,16694819038,4,Intel(R) Xeon(R) 6975P-C,Ubuntu clang version 18.1.3 (1ubuntu1),Python 3.12.3
+expanded,Clang,cudd,16694777935,0,AMD EPYC 9V45 96-Core Processor,Ubuntu clang version 18.1.3 (1ubuntu1),Python 3.12.3
+expanded,Clang,cudd,16694599610,6,AMD EPYC 9V45 96-Core Processor,Ubuntu clang version 18.1.3 (1ubuntu1),Python 3.12.3
+expanded,GCC,cudd,16694588144,5,Intel(R) Xeon(R) 6975P-C,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+expanded,GCC,sylvan,16694568245,5,AMD EPYC 9V45 96-Core Processor,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+expanded,GCC,sylvan,16694164516,0,Intel(R) Xeon(R) 6975P-C,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+repair,GCC,sylvan,16698286720,1,AMD EPYC 7763 64-Core Processor,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+repair,Clang,cudd,16698010313,1,Intel(R) Xeon(R) 6975P-C,Ubuntu clang version 18.1.3 (1ubuntu1),Python 3.12.3
+repair,GCC,cudd,16697900918,1,Intel(R) Xeon(R) 6975P-C,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+repair,Clang,sylvan,16697664204,1,Intel(R) Xeon(R) 6975P-C,Ubuntu clang version 18.1.3 (1ubuntu1),Python 3.12.3
+repair,GCC,cudd,16697540258,0,AMD EPYC 9V45 96-Core Processor,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+repair,GCC,cudd,16697466893,3,AMD EPYC 9V45 96-Core Processor,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+repair,GCC,sylvan,16697421607,2,AMD EPYC 7763 64-Core Processor,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+repair,Clang,cudd,16697360866,6,INTEL(R) XEON(R) PLATINUM 8573C,Ubuntu clang version 18.1.3 (1ubuntu1),Python 3.12.3
+repair,Clang,sylvan,16697356841,2,Intel(R) Xeon(R) 6975P-C,Ubuntu clang version 18.1.3 (1ubuntu1),Python 3.12.3
+repair,GCC,sylvan,16697325969,6,Intel(R) Xeon(R) 6975P-C,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+repair,GCC,sylvan,16697320263,0,AMD EPYC 7763 64-Core Processor,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+repair,Clang,sylvan,16697310907,3,Intel(R) Xeon(R) 6975P-C,Ubuntu clang version 18.1.3 (1ubuntu1),Python 3.12.3
+repair,Clang,cudd,16697277340,2,AMD EPYC 7763 64-Core Processor,Ubuntu clang version 18.1.3 (1ubuntu1),Python 3.12.3
+repair,Clang,cudd,16697141949,5,Intel(R) Xeon(R) 6975P-C,Ubuntu clang version 18.1.3 (1ubuntu1),Python 3.12.3
+repair,Clang,sylvan,16697056465,5,AMD EPYC 7763 64-Core Processor,Ubuntu clang version 18.1.3 (1ubuntu1),Python 3.12.3
+repair,Clang,cudd,16697041765,4,Intel(R) Xeon(R) 6975P-C,Ubuntu clang version 18.1.3 (1ubuntu1),Python 3.12.3
+repair,Clang,sylvan,16696946250,0,AMD EPYC 7763 64-Core Processor,Ubuntu clang version 18.1.3 (1ubuntu1),Python 3.12.3
+repair,GCC,sylvan,16696896589,4,AMD EPYC 9V74 80-Core Processor,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+repair,GCC,cudd,16696867582,6,AMD EPYC 7763 64-Core Processor,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+repair,Clang,sylvan,16696851800,6,Intel(R) Xeon(R) 6975P-C,Ubuntu clang version 18.1.3 (1ubuntu1),Python 3.12.3
+repair,GCC,cudd,16696806961,4,Intel(R) Xeon(R) 6975P-C,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+repair,Clang,cudd,16696733920,3,Intel(R) Xeon(R) 6975P-C,Ubuntu clang version 18.1.3 (1ubuntu1),Python 3.12.3
+repair,Clang,cudd,16696604061,0,Intel(R) Xeon(R) 6975P-C,Ubuntu clang version 18.1.3 (1ubuntu1),Python 3.12.3
+repair,GCC,sylvan,16696563234,3,AMD EPYC 9V74 80-Core Processor,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+repair,GCC,sylvan,16696542618,5,INTEL(R) XEON(R) PLATINUM 8573C,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+repair,GCC,cudd,16696174795,2,AMD EPYC 9V74 80-Core Processor,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+repair,GCC,cudd,16695954182,5,AMD EPYC 7763 64-Core Processor,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,Python 3.12.3
+repair,Clang,sylvan,16695899475,4,Intel(R) Xeon(R) 6975P-C,Ubuntu clang version 18.1.3 (1ubuntu1),Python 3.12.3

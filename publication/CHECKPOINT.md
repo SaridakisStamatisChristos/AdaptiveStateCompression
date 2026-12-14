@@ -1,1 +1,1 @@
-A–D checkpoint. Next E1–E5. See tests.txt, finite.txt, verification.txt. No independent external review.
+E1–E5 completed. F1 next. See METHODS.md and processed.zip. No pooled repeats. Raw and processed checksums follow at H.
