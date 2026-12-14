@@ -1,1 +1,1 @@
-A1–A5 recovery checkpoint. Next B1. Run python verify.py from publication in a full clone. Raw digests in artifacts.json. Experimental reanalysis pending.
+A–D checkpoint. Next E1–E5. See tests.txt, finite.txt, verification.txt. No independent external review.

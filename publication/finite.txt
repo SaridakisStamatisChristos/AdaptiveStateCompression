@@ -1,0 +1,2 @@
+147456 grid pairs, NTT prime and generator checked
+ROBDD enumeration passed through m=12
