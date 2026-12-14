@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use or discuss this research software, cite its exact version and source revision."
+title: "AdaptiveStateCompression (ASC-X AA)"
+type: software
+authors:
+  - name: "AdaptiveStateCompression contributors"
+version: "16.0.0-rc1"
+license: MIT
+repository-code: "https://github.com/SaridakisStamatisChristos/AdaptiveStateCompression"
+abstract: "C++20 exact reachability-set algebra and subset-sum research library; the v16 release candidate integrates the frozen AA implementation. Performance claims are limited to documented benchmark cohorts."

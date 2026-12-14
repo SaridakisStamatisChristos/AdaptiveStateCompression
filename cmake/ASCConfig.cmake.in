@@ -1,4 +1,5 @@
 @PACKAGE_INIT@
+set(ASC_RELEASE_VERSION "@ASC_RELEASE_VERSION@")
 include(CMakeFindDependencyMacro)
 if(@ASC_BUILD_FULL@)
   find_dependency(Threads)
