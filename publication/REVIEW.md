@@ -38,3 +38,20 @@ The ingredients are recognizable prior art. A reviewer can reasonably ask why th
 ### Reconciliation revision
 
 The initial abstract emphasized warmed calls. The revision now reports first and changed timings alongside the warmed reversal, shows all ten R metrics together in Table 3, and adds a paired absolute gap calculation. The archive, comparator selection rule, exclusion policy and all original results are unchanged. The Clang first-call advantage is aggregate and includes ten individual losses. The two warmed aggregate deficits remain. No independent review status changed.
+
+## S1 adversarial revision ledger
+
+Internal review using separate algorithms. Independent human review is outstanding.
+
+|Challenge|Disposition|
+|---|---|
+|A bound by distinct results ignores duplicate handles|Count original keys modulo exactly three operation symmetries and two diagonal shortcuts. Sweep n from 1 to 6. Clearing indices refutes any session-wide bound in distinct keys alone.|
+|A rapid hit implies cheap materialization|Rejected. Include fallback work and relocation, distinguish live slots and storage, and retain the output lower bound in P8.|
+|The earlier Clang deficit could disappear on one host|Both adapters won all mixed and repeated Clang cells in S1. Both also won GCC repeated. General causation remains unproved.|
+|The reference comparisons omit simple arrays|Added memoized vector and bitmap controls. Reported bitmap advantages, censored E cells and the common-coverage reversal for vectors.|
+|New workload names exaggerate independent evidence|E varies mainly in order and has only two lengths. A–D target specific structures. No population interval or independent real-world workload claim.|
+|Disabling a feature may leave its route inactive|Untimed counter replay found no inline visits for C and D. Preserve their cells. Stack and inline effects merit caution because the sham differs measurably from AA.|
+|Reported wins may depend on exclusions or rounding|Rank-based decimal calculation checked all paired estimates and omissions. Scripted table check corrected the Clang vector cold ratio from double-rounded 2.48 to 2.47. Refusals remain in raw.csv.|
+|An independent oracle might expose a bad digit formula|Recomputed both count targets by masks or local alphabets. Full probing on E and independent hardware replication remain open.|
+
+Recommendation for an external reviewer is to challenge cache accounting and conversion costs, inspect the specialized controls, then repeat with separately chosen applications on a second host. The manuscript is a bounded algorithm-engineering study. No empirical performance claim establishes priority.

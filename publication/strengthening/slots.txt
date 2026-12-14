@@ -1,0 +1,7 @@
+1 originals, 2 slots per epoch, refusal after two epochs
+2 originals, 9 slots per epoch, refusal after two epochs
+3 originals, 21 slots per epoch, refusal after two epochs
+4 originals, 38 slots per epoch, refusal after two epochs
+5 originals, 60 slots per epoch, refusal after two epochs
+6 originals, 87 slots per epoch, refusal after two epochs
+1022 publications followed by refusal on one key

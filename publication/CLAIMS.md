@@ -29,3 +29,13 @@ The ASC-X branch uses its own numbering. Follow the offset graph and portfolio i
 |No arbitrary stride Boolean pair in native suite|routes.csv, oracle.cpp and dispatch predicates|Reconstructed from deterministic inputs, no recorded branch trace|
 |Table 4|stride/pilot.csv, comparison.csv and steps.csv|Post hoc GCC comparison to Z only|
 |Historical broad dominance, universal speed, field workload validity|Missing common experiment, external workload and controls|Unsupported|
+
+## S1 amendment
+
+|Statement|Evidence|Qualification|
+|---|---|---|
+|At most (5n²−n)/2 new publications per epoch|Proposition 4, P8, strengthening/slots.cpp|Ordered cache, original operands only|
+|Clang first 34/40, mixed 0/40 against diagram adapters|strengthening/raw.csv and summary_s1.csv|Fixed packed policies and new cases only|
+|Bitmap first 15/16 faster than AA under Clang|strengthening/cells_s1.csv|All E comparisons refused, excluded|
+|Word removal benefits changed calls in B|strengthening/trace.csv and cells_s1.csv|Three cells per compiler, route effect|
+|All 5976 records accounted for|strengthening/review.py and audit.txt|Internal second calculation, no outside attestation|

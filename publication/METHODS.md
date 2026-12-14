@@ -33,3 +33,7 @@ The native and pilot numbering systems are distinct. See stride/PROTOCOL.md, hos
 ## Repaired Clang reconciliation
 
 Run python reconcile.py after analyze.py. For each of the 104 eligible repeated or mixed cells across both adapters, use the same policy that minimizes the paired median ratio. Compute 1000 times (AA microseconds minus native microseconds) for each matched seed and repetition, then take the within-cell median and the median of those 26 medians per adapter and metric. Positive gaps indicate additional AA nanoseconds per call. See paired_gaps.csv and reconciliation.txt. These paired estimates differ from subtracting two separately aggregated times. Seven of nine timing aggregates favor AA against each adapter. Lower peak RSS is a separate process-level observation. These measurements overlap and have different units, so no overall winning percentage or application speedup follows.
+
+## S1 amendment
+
+See strengthening/README.md for the fixed comparator study, build, paired schedule, direct controls, oracle, experimental branch and failure policy. S1 has its own raw.csv and analysis. Do not mix it with the original pilot or native archives. Run python tables.py in strengthening/ to verify the two new tables against unrounded values, including the common A–D subset. Run python plot.py with NumPy and Matplotlib to regenerate matched.pdf.

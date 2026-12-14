@@ -1,0 +1,33 @@
+Linux x86_64
+model name	: AMD EPYC 9V74 80-Core Processor
+Python 3.12.16
+g++ (Debian 14.2.0-19) 14.2.0
+clang version 19.1.7 (https://github.com/ziglang/zig-bootstrap de1b01a8c1dddf75a560123ac1c2ab182b4830da)
+Target: x86_64-unknown-linux-musl
+
+String dump of section '.comment':
+  [     0]  GCC: (Debian 14.2.0-19) 14.2.0
+
+
+String dump of section '.comment':
+  [     0]  GCC: (Debian 14.2.0-19) 14.2.0
+  [    1f]  clang version 19.1.7 (https://github.com/ziglang/zig-bootstrap de1b01a8c1dddf75a560123ac1c2ab182b4830da)
+
+f03a6461deb6cf2a70812d2ee79ae8b0f3427cd9488f01143e70de151aac6ad1  /tmp/s1/gcc
+3212aa880d4bc408c6e5a4229e0feae21a6f2e8720228f9f2c82a881beb3f5b6  /tmp/s1/clang
+4fa15a130df611a54b20687d6dd77f9b11f1dbb5acbdf5b841a0dc66a70357fc  /tmp/s1/study.cpp
+c90313ddf4b985a301c34f8357bd9f278addf81bb8ea4799c4a20828f5ed5634  ../../../cudd/cudd/.libs/libcudd.a
+93d28513e54f51c4151b49c2e293612d0b66045dbf9130efd2f4893e9cbef47a  /tmp/sbuild/_deps/sylvan-build/src/libsylvan.a
+b28a2a3ec5f1d74db48e8affedb0f7c872047717674a89ce8c4dfe31bc7939c3  /tmp/sbuild/_deps/lace-build/liblace.a
+d0de30602665d27cc25fc87623ff521fc44a997d71db5698c2f4876d2f143eb8  ../../../ref/research/asc-x-r10/r104-word/bench_broad.cpp
+bdbb5c4803569110a43e2b1bfb849f5089f98b483207d033cafd085e10ee2655  ../../../ref/research/asc-x-r10/r104-word/stride_session.hpp
+7be2cb2886efe81089eda4bf68e204bbe4f129adae00f810dd7f9c30d4799c1f  ../../../ref/research/asc-x-r10/r104-word/stride_engine.hpp
+2a9d24d2580779ada7cdbb01161952daa5b94f1f7fe1445293c522bde79c057b  ../../../ref/research/asc-x-r10/r104-word/word_engine.hpp
+clang version 19.1.7 (https://github.com/ziglang/zig-bootstrap de1b01a8c1dddf75a560123ac1c2ab182b4830da)
+Target: x86_64-unknown-linux-gnu
+	linux-vdso.so.1 
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 
+	/lib64/ld-linux-x86-64.so.2 

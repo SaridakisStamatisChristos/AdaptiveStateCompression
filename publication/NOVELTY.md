@@ -13,3 +13,7 @@ Search date 14 December 2026. Targeted searches of publisher records, arXiv, aut
 |conv|Nonnegative convolution support gives sumsets|AA also exploits recipe concatenation or local closure. No new convolution bound.|
 
 The strongest objection is that familiar components suffice to explain the design. What remains testable is the specific dispatcher, the derivation of its coordinate-dependent work, and the contrast between first computation and cached access in the released comparison. A matched ablation against plain arrays, a run container and fixed-step bitmaps is needed for attribution. CUDD and Sylvan here are adapters, not optimal implementations of all relevant operations. The Chan record was checked under its actual arXiv title. Journal years refer to issue dates. The manual describes concepts, not the tested CUDD revision.
+
+## S1 amendment
+
+The original-key publication bound describes this ordered table and its shortcuts. Its counting argument alone is elementary. The new empirical contribution is the joint comparison of dispatch, fixed wrappers and direct representations, including a common-coverage reversal and a changed-call regression. These data do not establish priority, general optimality or a new complexity class.

@@ -1,6 +1,6 @@
 ---
 abstract: |
-  A reachable sum can be the answer to one query or an element of a set used in many later operations. These uses put different demands on a representation. We study ASC-X AA, a C++20 implementation that retains finite sets of unsigned 64-bit sums. Its dispatcher can change the coordinate grid of a bitmap, defer a Boolean operation on a certified product, or reuse the input recipes to construct a sumset. We derive the conditions under which these choices preserve membership and cardinality, and bound the work of matching two different grids. A separate GCC replay on grids of steps 3, 5 and 7 finds median first-call time ratios of 1.97 to 3.31 in favor of AA over its word-grid predecessor for three Boolean operations. Across three native runs, 26 of 28 family--operation cells per comparison have a fully paired native policy. In the repaired Clang run, AA was faster on 42 of 52 first compositions and 51 of 52 changed-operand cells across CUDD and Sylvan adapters. Both adapters were faster in every cell when alternating two warmed pairs. For that sequence, geometric mean native-to-AA time ratios were 0.878 and 0.728 under Clang versus 1.206 and 1.532 under GCC. The results distinguish construction from retrieval without isolating a causal compiler effect or improving the worst-case complexity of subset sum.
+  A reachable sum can be the answer to one query or an element of a set used in many later operations. These uses put different demands on a representation. We study ASC-X AA, a C++20 implementation that retains finite sets of unsigned 64-bit sums. Its dispatcher can change the coordinate grid of a bitmap, defer a Boolean operation on a certified product, or reuse the input recipes to construct a sumset. We derive the conditions under which these choices preserve membership and cardinality, and bound the work of matching two different grids. A separate GCC replay on grids of steps 3, 5 and 7 finds median first-call time ratios of 1.97 to 3.31 in favor of AA over its word-grid predecessor for three Boolean operations. Across three native runs, 26 of 28 family--operation cells per comparison have a fully paired native policy. In the repaired Clang run, AA was faster on 42 of 52 first compositions and 51 of 52 changed-operand cells across CUDD and Sylvan adapters. Both adapters were faster in every cell when alternating two warmed pairs. For that sequence, geometric mean native-to-AA time ratios were 0.878 and 0.728 under Clang versus 1.206 and 1.532 under GCC. On five new families with fixed policies and one host, AA won 34 of 40 Clang first compositions against the diagram adapters and lost all 40 mixed comparisons. A unit-step bitmap beat AA on 15 of 16 comparable Clang first compositions. We give a tight bound on result publications for original operands and show how cache clearing defeats reuse. These findings do not improve worst-case subset-sum complexity.
 author:
 - Stamatis-Christos Saridakis
 bibliography:
@@ -15,7 +15,7 @@ Consider two lists of weights $(2,4)$ and $(3,6)$. Their reachable sets are $\{0
 
 The distinction also matters for measurement. If a client repeatedly requests the same intersection, it may receive the identifier of an existing result. Timing these requests answers a different question from timing the first intersection. If a client reads a count, it may read a field that another system recomputes from a graph. A comparison is informative only when the work charged to each phase is visible.
 
-We investigate two questions. Under what checkable conditions may a session change representations without losing a reachable value or inventing one? How does the relative cost of first composition, changing one operand, and reusing a result vary across the archived builds? The first answer is a collection of local correctness arguments, including a work bound for intersecting grids and a closure condition for product addition. The second is a reconstruction of every recorded policy, with explicit denominators and missing cells. The results characterize this integration of existing ideas. There is no claim of priority for the component algorithms.
+We investigate two questions. Under what checkable conditions may a session change representations without losing a reachable value or inventing one? How does the relative cost of first composition, changing one operand, and reusing a result vary across the archived builds? The first answer is a collection of local correctness arguments, including a work bound for intersecting grids and a closure condition for product addition. The second is a reconstruction of every recorded policy, with explicit denominators and missing cells. We then test the archived interpretation on new inputs using fixed comparators, direct representations and targeted removals. The results characterize this integration of existing ideas. There is no claim of priority for the component algorithms.
 
 # Prior work and problem boundaries
 
@@ -120,6 +120,20 @@ Original recipes can index one mask per sum, use a certified decoder or rebuild 
 In a 64-bit word model, normalized dense construction takes $O(n(1+\lfloor s/64\rfloor))$ word updates after scanning the recipe, with linear space in the word extent. Sparse Boolean merge takes linear time in the two list lengths. Pair addition can visit their product before sorting. A transform of length $N$ costs $O(N\log N)$ field operations and $O(N)$ workspace. A closed box sum with local cardinalities $p_i,q_i$ tests at most $\sum_i p_i q_i$ pairs with a local lookup per pair. Its masks occupy one word per block in logical extent, apart from the shared basis. Fragments and graph intermediates can grow rapidly. Total session space includes live results, shared objects and conversion buffers. Constant-time identifier lookup and stored counts give no bound on the cost already paid.
 
 For comparison, in width $w\ge2m$ the recipe $2^j+2^{m+j}$ for $0\le j<m$ gives identical low and high blocks. An ordinary ROBDD without complemented edges in low-first order requires $2^m-1$ low tests, since each prefix fixes a different future obligation. The high tests require $2^m+2^{m-1}+\cdots+2$ residuals, plus $w-2m$ shared zero tests. Interleaving matching bits costs three tests per pair plus that suffix. Exponential growth in the first order as width increases is a statement about that representation only. The same sums form a single progression of step $1+2^m$. This example explains why diagram size in the older solver cannot predict AA cost.
+
+## How often does dispatch pay for a transition?
+
+<div class="prop">
+
+**Proposition 4** (Original pairs within a cache epoch). *Consider an ordered-cache session with $1\le n\le6$ originals and limit $H\le65535$. Restrict requests to these originals. Within a period between cache clears, successful requests publish at most $$D(n)=2\binom{n}{2}+n(n+1)/2+n^2=(5n^2-n)/2$$ new results. This is tight with sufficient slots. In $q$ calls spanning $e$ such periods the number of publications is at most $\min(q,eD(n),H-n)$.*
+
+</div>
+
+*Proof.* Union and intersection of identical handles return immediately. Each of the remaining unordered pairs for either operation fills both orientations on its first success. Addition also caches the diagonal. Difference uses every ordered pair. Original slots cannot evict each other. Each first success appends exactly one result, irrespective of equality of represented sets. Summing by period and applying the capacity check gives the bound. Taking every recipe equal to $(1)$ realizes every key, since all four operations then produce small sets. Exhaust the keys in each period with sufficient capacity.$\square$
+
+This distinguishes the cost of selecting a route from that of executing it. For a successful original-only trace let $J$ index publications. Charge $T_j$ for all representation work on miss $j$, including failed attempts followed by fallback, conversion, counting and construction. Let $V$ be the cost of relocating existing storage during vector growth. Excluding initialization and clears, total work is $$\Theta(q)+O\left(V+\sum_{j\in J}(1+T_j)\right).$$ Indeed, validation and the ordered probes take bounded word work. Only a miss enters construction. For example, an eligible concatenation scans at most $m$ combined weights to copy them and another $m$ to select a numeric route. A tiny bitmap then takes $O(mB+B)$ word work for $B$ normalized words. A caught build failure leading to fallback also pays for the subsequent composition. The cost of converting a derived view includes materialization, graph construction, snapshot and restoration, each charged on every actual conversion. Derived keys can collide, so the bound $eD(n)$ does not extend to such traces.
+
+For one fixed original key with no clears, construction occurs at most once. With two copies of $(1)$, asking for their union and clearing after each request fills 1022 result slots at default capacity. The next request refuses although the answer is always $\{0,1\}$. A direct test reproduced this trace and all six values of $D(n)$ over two periods. Cache invalidation can raise retained slot use linearly even when the answer size is constant.
 
 # Experimental reconstruction
 
@@ -235,11 +249,74 @@ The designated pilot family 5 uses nine weights per recipe, each a random intege
 
 AA took less time on all 40 first calls for each of the three Boolean operations in this family. This pattern is specific. Across the other five families the 20 first-call median ratios range from 0.971 to 1.121. Even on the designated family, the difference membership batch favors Z (ratio 0.949). The pilot was selected after identifying the coverage gap, reuses historical seeds and lacks a second local compiler. It supports a narrow implementation comparison, not attribution to one instruction or a claim about unseen grids.
 
+# Matched replication on new inputs
+
+The archived reversal could reflect different hosts, the choice of policy or the short batches. We asked whether it would persist on one host with fixed policies and longer batches. We also asked when a client could use a single conventional representation. We fixed the design before collecting new timings and kept this study (S1) separate from the archive.
+
+## Design and verification
+
+We compiled the same translation unit with GCC 14.2 and Clang 19.1.7 from the Zig distribution, using GNU C++20, `-O3`, `-DNDEBUG`, generic x86-64 tuning, system libstdc++ and identical C archives. Both executables ran on logical CPU 2 of one Linux environment reporting an AMD EPYC 9V74. A fresh process had a 1 GiB address-space limit and a 12 second deadline. We shuffled blocks and policies with seed 381415. Compiler pairs ran consecutively, with each compiler first in 1494 pairs. We fixed the packed carry adapter for CUDD and packed one-worker Sylvan. No fastest-policy selection enters S1.
+
+We used six new seeds, 827401 through 827406, three repetitions and all four operations. For A and B the three recipes have nine weights each. One weight is the grid step and eight multiply it by integers from 2 through 96. A uses steps $(11,13,17)$ and B uses $(3,24,96)$. C has five coefficients in $[1,63]$ and four more scaled by 4096. D adds a perturbation in $[0,6]$ to each of nine small multiples of 113. In E, each of ten or eleven base-16 digits independently admits $\{0,1,2\}$ on the left, $\{0,3\}$ on the first right and $\{0,4\}$ on the second. Two identical weights give the ternary choice. E has only two distinct digit lengths. These designed inputs were withheld from the archived comparisons. They are deliberately sensitive to the routes under study.
+
+A sorted vector merges shifted copies and a unit-step bitmap uses descending shift and OR. Both compute sums by applying the right recipe to the left set, store counts and memoize by right index for a fixed left operand and operation. This specialization removes general handle checks. The vector refuses beyond $2^{20}$ values and the bitmap at extent above $2^{22}$ bits. Warm loops use 4096 calls. Membership still covers 256 probes. Each ratio is the median of 18 paired time ratios within one family and operation. We take an equal-weight geometric mean over complete cells. The cold proxy adds setup and first before division.
+
+Across all controls and probes, 5796 of 5976 processes passed the harness checks. In E the bitmap refused all 144 requests and the vector refused all 36 additions. No process timed out or failed. For A--D we checked every expected value and cardinality, which together imply equality for a set with accurate count. For E the intersection contains only zero and the sum has $6^d$ elements for $d$ digits, since digit choices do not carry. We checked cardinalities and sampled membership. An independent calculation enumerated masks for A--D and checked both E alphabets and the digit formulas. This checks expected counts and reported first counts. It cannot certify every query on E.
+
+<div id="tab:matched">
+
+| Build | Control | $W/N$ |   Cold |  First | Changed | Repeat | Mixed |  Probe |
+|:------|:--------|------:|-------:|-------:|--------:|-------:|------:|-------:|
+| GCC   | CUDD    | 18/20 | 159.98 |  6.826 |  26.738 |  0.512 | 1.189 | 17.256 |
+|       | Sylvan  | 18/20 | 488.26 | 10.468 |  42.200 |  0.573 | 1.211 | 16.124 |
+|       | Vector  |  7/19 |   2.54 |  2.188 |  10.910 |  0.311 | 0.699 |  2.761 |
+|       | Bitmap  |  6/16 |   0.90 |  0.782 |   1.483 |  0.204 | 0.701 |  0.294 |
+| Clang | CUDD    | 16/20 | 162.71 |  3.849 |  27.636 |  0.533 | 0.667 | 15.565 |
+|       | Sylvan  | 18/20 | 499.80 |  6.174 |  44.659 |  0.560 | 0.670 | 13.991 |
+|       | Vector  |  7/19 |   2.47 |  1.132 |   8.866 |  0.119 | 0.447 |  1.417 |
+|       | Bitmap  |  1/16 |   1.06 |  0.193 |   0.719 |  0.119 | 0.455 |  0.145 |
+
+: S1 control time divided by AA time. $W/N$ counts cells with faster AA first composition over eligible cells. Cold includes setup. Probe denotes a membership batch.
+
+</div>
+
+## What persisted?
+
+AA won 34 of 40 Clang first cells against the two diagram adapters (Table 5). Both adapters won every Clang mixed cell. GCC reversed every such mixed comparison. Both adapters won every repeated cell under *both* compilers. Thus even a GCC mixed advantage gives poor guidance for a stream of identical requests. Comparing AA directly, Clang divided by GCC gave 1.708 for first, 2.318 for repeated and 1.677 for mixed. Dropping each seed in turn gave ranges $[1.684,1.724]$, $[2.312,2.320]$ and $[1.676,1.682]$. These are sensitivity ranges within one recording. Shared load and binary layout remain uncontrolled.
+
+![First-call control/AA ratios on a logarithmic color scale. Each family shows union, intersection, difference and addition. Crosses denote refusals. The color saturates at a factor of sixteen in either direction.](matched.pdf){#fig:matched width="\\linewidth"}
+
+The direct controls change the interpretation (Figure 2). On the 16 cells shared by all controls, vector/AA first ratios are 0.970 under GCC and 0.521 under Clang. Including the three additional E cells takes both means above one, although AA wins only seven of nineteen. The bitmap wins fifteen of sixteen Clang first cells and every comparable membership batch under both builds. A client with a known small extent and fixed operands has a strong reason to test a plain bitmap. The separate cost of allocating a diagram manager dominates many cold comparisons. Stored counts and diagram counts likewise have different cost contracts.
+
+## Which mechanisms matter?
+
+We generated a second namespace from the reference headers and compared one change at a time against the same copy with all switches off (sham). Both use 16384 slots so even a run publishing all 8196 compositions fits. A separate untimed trace confirmed 36 general-grid entries in A, 36 power-of-two entries in B, 48 short concatenation attempts across A--D and 72 view operands in E. Inline construction and emission occurred in A and B only. Table 6 includes C and D as inactive controls for this switch.
+
+<div id="tab:remove">
+
+| Removal        | Scope        | Cells | GCC first | Clang first | GCC changed | Clang changed |
+|:---------------|:-------------|------:|----------:|------------:|------------:|--------------:|
+| Stride         | A Boolean    |     3 |     1.225 |       1.077 |       2.879 |         2.146 |
+| Word transform | B Boolean    |     3 |     1.052 |       1.052 |       0.487 |         0.387 |
+| Inline bitmap  | A--D         |    16 |     0.868 |       0.997 |       1.005 |         1.002 |
+| Concatenation  | A--D sums    |     4 |   218.357 |     174.346 |     524.939 |       626.766 |
+| Stack buffer   | A--D sums    |     4 |     1.078 |       1.074 |       0.983 |         1.003 |
+| View plan      | E            |     4 |   778.603 |     342.438 |    6952.806 |      9451.290 |
+| Cache          | A--D Boolean |    12 |     0.930 |       0.744 |       1.082 |         0.969 |
+
+: Removal time divided by sham time in S1. Each row gives the number of eligible cells per build. Values above one favor retaining the mechanism. Boolean rows exclude addition.
+
+</div>
+
+Removing concatenation forces numerical addition. Removing the view plan changes both input construction and the subsequent route. These large penalties measure whole fallback paths. Removing the power-of-two transform *improved* changed time in all three B cells under both compilers. The changed right grid has ratio 32 to the left, compared with eight on the first call. Operand and timing order also change, so the ratio alone cannot explain this result.
+
+Bypassing the cache increased repeated time by factors of 761 and 225 and mixed time by 321 and 166 under GCC and Clang respectively. This includes allocation and retaining duplicate results. Even the sham divided by AA gave 1.065 and 1.172 for first calls. Small differences such as those for stack storage are therefore weak evidence of intrinsic benefit. The complete tables include single and repeated counts, high-water memory, all seed omissions and every removal, including regressions.
+
 # Limitations and implications
 
-The workload is small in number of distinct recipes. F3 and F4 vary order rather than the underlying sets. The paired seeds are odd, so F6 keeps the same first right coefficient. Repetitions share machines and inputs. R repeats E's seeds. The timing distributions therefore describe a finite design. We report all cell ratios instead of a confidence interval that would treat these repetitions as independent workloads. The missing cells are structurally difficult and exclusion changes the estimand.
+The archived workload is small in number of distinct recipes. F3 and F4 vary order rather than the underlying sets. The paired seeds are odd, so F6 keeps the same first right coefficient. Repetitions share machines and inputs. R repeats E's seeds. The timing distributions therefore describe a finite design. We report all cell ratios instead of a confidence interval that would treat these repetitions as independent workloads. The missing cells are structurally difficult and exclusion changes the estimand.
 
-The compiler contrast is observational. Ten of fourteen Clang shards in R used a Xeon 6975P-C, compared with three GCC shards. The drivers, binaries, scheduler and hosts vary together. The fastest native mixed policies mostly return results from a cache implemented in the same research project. These measurements do not identify a bottleneck in either BDD library. A causal study would cross both drivers on each pinned host, interleave binaries, vary batch length, equalize count caching, record route choices and compare direct arrays and fixed-grid bitmaps. Independent unseen recipes and a separate policy-selection sample would test generalization.
+The archived compiler contrast is observational. Ten of fourteen Clang shards in R used a Xeon 6975P-C, compared with three GCC shards. The drivers, binaries, scheduler and hosts vary together. The fastest native mixed policies mostly return results from a cache implemented in the same research project. These measurements do not identify a bottleneck in either BDD library. S1 holds the host and C libraries fixed and varies the C++ build. Its longer batches and new recipes preclude attributing cross-study differences to any one change. The controls differ in cache specialization. A useful extension would vary batch length within a build, equalize count caching, separate selection and evaluation samples and repeat on independent machines. Process high-water memory includes oracle preparation and startup. It cannot resolve representation storage.
 
 The present experiment does not measure a long stream of new handles, reclamation, witness throughput or a full memory budget. A completed local proof obligation does not verify the entire implementation. The historical candidates have no common exhaustive ranking here. The principal practical conclusion is conditional: for a workload dominated by cache hits, evaluating only construction and first composition can recommend the slower implementation.
 
@@ -251,7 +328,7 @@ Release: `17c4253f06dbd9f5fa78003dda0d42b2e0321888`.
 
 Reference: `73e8e3cd9ab8d37a6450cac7069b5b38e382293e`. The [publication directory](https://github.com/SaridakisStamatisChristos/AdaptiveStateCompression/tree/research/ascx-aa-publication/publication) contains the raw ZIPs, source checks, case generator, analysis scripts, proof supplement and per-policy tables. No benchmark was rerun to replace a failed comparator. The software license is MIT within the rights held by its contributors.
 
-For finite reachability sets, the appropriate coordinates depend on the operation. Matching grids can avoid examining unrelated positions, a closed product can avoid explicit expansion, and retained recipes permit sumset reconstruction. Under Clang, AA won 42 of 52 comparable first compositions, 51 of 52 changed-operand cells and all 52 membership batches. For repeated requests it won three cells, tied one and lost 48. It lost all 52 mixed cells. A client choosing an implementation should measure the frequency of new compositions and cache hits in its own workload.
+For finite reachability sets, the appropriate coordinates depend on the operation. Matching grids can avoid examining unrelated positions, a closed product can avoid explicit expansion, and retained recipes permit sumset reconstruction. In the repaired archive under Clang, AA won 42 of 52 comparable first compositions, 51 of 52 changed-operand cells and all 52 membership batches. For repeated requests it won three cells, tied one and lost 48. It lost all 52 mixed cells. The matched study reproduces the Clang mixed disadvantage. The direct controls show that a small known universe can favor a single bitmap. A client should measure extent, frequency of new compositions and cache reuse before choosing a representation.
 
 #### Preparation disclosure.
 
