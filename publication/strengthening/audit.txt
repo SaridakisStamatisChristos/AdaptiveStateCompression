@@ -1,0 +1,8 @@
+route counts 0 [36, 0, 72, 24, 12, 0, 12]
+route counts 1 [0, 36, 72, 24, 12, 0, 12]
+route counts 2 [0, 0, 0, 0, 12, 0, 12]
+route counts 3 [0, 0, 0, 0, 12, 0, 12]
+route counts 4 [0, 0, 0, 0, 0, 72, 0]
+Counter({'exact': 5796, 'resource': 180})
+checked 3120 cell metrics 250 summaries
+Full schedule and status partition verified
