@@ -1,0 +1,35 @@
+research/asc-x/recovered/radix_sparse.hpp 9c83b71013a9053989fd81bf0b2a67f46f57c88e5cda890127a35364b23b66f5
+research/asc-x/src/algebra.hpp 8f9e8319cca42c159b3025abd61212d664f58461af329d257a172c6af035ad93
+research/asc-x/src/block_index.hpp aefc52eef9bed2263afebcc1a4672c75ed6bc015bc186682c0e4ab0d1d39d7e2
+research/asc-x/src/convolution.hpp 1aaa4d80952e14530a61b069042616a8cbc724d4a2cc14eee2d4fc59d100a398
+research/asc-x-r10/inplace/inplace.hpp b1452e848f23d82a35fcc6de39e52f1e4ecdec5a411190134b9d17b97288cb91
+research/asc-x-r10/r103/i_basis.hpp 1c0188dee3c011c424e831f790a0b8f1354cfa2c850865f9c7e18f4943974719
+research/asc-x-r10/r103/i_combined.hpp e6c9b1aedf23d7d1a43946f79d5d66a7458e2d493d4612c622b1c3286f76df42
+research/asc-x-r10/r103/i_product.hpp d02948c5f6319ac498601bcb1761141a383815581759b0dccb6d169ac6ad4649
+research/asc-x-r10/r103/i_view.hpp 869acf771957aafd05d1e790e119fb3c3fbd6fb7fdf7c51e6c61ec9decb5898c
+research/asc-x-r10/r103/j_cache.hpp 1ffbe731ca8656dd1494d32ea0ffcdb0f82320d191a4ba6d51b87adad8f2fb5d
+research/asc-x-r10/r103/lattice.hpp 67b31cc06cf5695a2bd6590efce6761b363377e122e42a657b5c453291fdf820
+research/asc-x-r10/r104/cache.hpp d964a601553d707680af435beea897947b232924b979202f7009886a6d1e0acc
+research/asc-x-r10/r104/direct_engine.hpp 0e5794f7c849a4a0bae1953fe9588194d23980c478149ad6aa23c095d25ecee6
+research/asc-x-r10/r104/hot_cache.hpp 28b0cb75b2b0df704d2805c3cec47c34686c2af4148fdc8f62c6600e33987636
+research/asc-x-r10/r104/lifecycle.hpp 8cc22fd71036bf29e2a0187ca3bbbb3e5ee7ba3dc35e32a08256828c836c5466
+research/asc-x-r10/r104-repair/fast_engine.hpp 56a41bfca99403e04ee7e85a7619faa1d697f6d5e5a03bd332bce51f0ee60136
+research/asc-x-r10/r104-word/stride_engine.hpp 7be2cb2886efe81089eda4bf68e204bbe4f129adae00f810dd7f9c30d4799c1f
+research/asc-x-r10/r104-word/stride_session.hpp bdbb5c4803569110a43e2b1bfb849f5089f98b483207d033cafd085e10ee2655
+research/asc-x-r10/r104-word/word_grid.hpp 4269dcdd2a0ab86fc67aac9169d9b2b5f1edafa6808702b989f4827c58eebfc6
+research/asc-x-r10/refine/fast.hpp 57cede4e445f6e12f9c6e8838da37877ed580f0a040c4a57e9fadc3ecb5b8517
+research/asc-x-r10/src/r10.hpp 5add13e9a8e7d14af62461253470a92bd68ca44e84dfc2884075a63e944739c5
+research/asc-x-r8/src/offset_dag_r8.hpp 61986489b1fd07b54c02187e92ea4f889badb21660b89a10e522e9e03252ea72
+research/asc-x-r8/src/portfolio_r8.hpp 035aec45f6c1d51fffa41944bfc4f240ddd81311b5161d8bb4a1840579027401
+research/asc-x-r8/src/product_sets_r8.hpp 95a481e273493c2c1d113d7c9a1a5439c0b37afd3da49376c5f8f6ad909704a0
+research/asc-x-r9/refine/view.hpp 50d8473d36b2f7477db5be98b4eb75041ff387ce18197a2126bdbd0b341f7d46
+research/asc-x-r9/src/r9.hpp ce25aefdbb1300e8c12e06088e6210bfee326dc16a57554ff64fd3279540d581
+rc-package-verification-clang++ Source 17c4253f06dbd9f5fa78003dda0d42b2e0321888
+c57673d100485c9abc04455facf42a6001293f039c12f51d4ecc2bcfa4e3ae28  /home/runner/work/_temp/aa-sdk.zip
+Verified 81 SDK payload files, 16.0.0-rc1, 17c4253f06dbd9f5fa78003dda0d42b2e0321888
+
+rc-package-verification-g++ Source 17c4253f06dbd9f5fa78003dda0d42b2e0321888
+c57673d100485c9abc04455facf42a6001293f039c12f51d4ecc2bcfa4e3ae28  /home/runner/work/_temp/aa-sdk.zip
+Verified 81 SDK payload files, 16.0.0-rc1, 17c4253f06dbd9f5fa78003dda0d42b2e0321888
+
+72 Counter({'SOURCE.sha256': 9520, 'SHA256SUMS': 420, 'HOLDOUT.sha256': 56, 'AUDIT-SOURCE.sha256': 56})

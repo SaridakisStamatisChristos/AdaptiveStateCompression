@@ -1,0 +1,1442 @@
+[
+ {
+  "id": 16684526338,
+  "name": "r104word-sylvan-1",
+  "size_in_bytes": 16531,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16684526338",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16684526338/zip",
+  "expired": false,
+  "created_at": "2026-12-13T16:20:47Z",
+  "expires_at": "2027-03-13T15:55:37Z",
+  "updated_at": "2026-12-13T16:20:47Z",
+  "digest": "sha256:1290ca8630cc13bc33d9c6dc3643987b5bddef31a9af12fdcfd37fc878dc7131",
+  "workflow_run": {
+   "id": 49130744904,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "research/asc-x-dominance",
+   "head_sha": "73e8e3cd9ab8d37a6450cac7069b5b38e382293e"
+  },
+  "run": 49130744904
+ },
+ {
+  "id": 16683975311,
+  "name": "r104word-cudd-3",
+  "size_in_bytes": 17168,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16683975311",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16683975311/zip",
+  "expired": false,
+  "created_at": "2026-12-13T16:06:19Z",
+  "expires_at": "2027-03-13T15:55:37Z",
+  "updated_at": "2026-12-13T16:06:19Z",
+  "digest": "sha256:cf218f27caf0a0fbec0546aaf757974b933f295e2d9c4ea88109400a43990d0e",
+  "workflow_run": {
+   "id": 49130744904,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "research/asc-x-dominance",
+   "head_sha": "73e8e3cd9ab8d37a6450cac7069b5b38e382293e"
+  },
+  "run": 49130744904
+ },
+ {
+  "id": 16683565529,
+  "name": "r104word-sylvan-6",
+  "size_in_bytes": 18602,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16683565529",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16683565529/zip",
+  "expired": false,
+  "created_at": "2026-12-13T15:56:29Z",
+  "expires_at": "2027-03-13T15:55:37Z",
+  "updated_at": "2026-12-13T15:56:29Z",
+  "digest": "sha256:73bd109153fa51996b2e5032b3a58898832027a08a07856872467533f1f7bfd1",
+  "workflow_run": {
+   "id": 49130744904,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "research/asc-x-dominance",
+   "head_sha": "73e8e3cd9ab8d37a6450cac7069b5b38e382293e"
+  },
+  "run": 49130744904
+ },
+ {
+  "id": 16683455600,
+  "name": "r104word-cudd-4",
+  "size_in_bytes": 17839,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16683455600",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16683455600/zip",
+  "expired": false,
+  "created_at": "2026-12-13T15:56:46Z",
+  "expires_at": "2027-03-13T15:55:37Z",
+  "updated_at": "2026-12-13T15:56:46Z",
+  "digest": "sha256:99d0b2c0a3f5c24c2bebfac665c875ff615befbaa7f0e216e4c6249b72b78f1f",
+  "workflow_run": {
+   "id": 49130744904,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "research/asc-x-dominance",
+   "head_sha": "73e8e3cd9ab8d37a6450cac7069b5b38e382293e"
+  },
+  "run": 49130744904
+ },
+ {
+  "id": 16683429599,
+  "name": "r104word-cudd-1",
+  "size_in_bytes": 15078,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16683429599",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16683429599/zip",
+  "expired": false,
+  "created_at": "2026-12-13T16:17:24Z",
+  "expires_at": "2027-03-13T15:55:37Z",
+  "updated_at": "2026-12-13T16:17:24Z",
+  "digest": "sha256:b4415baf2aecbc1f0a2e7a654669991efaa3cfb0644c7469b9c645f8a4f71302",
+  "workflow_run": {
+   "id": 49130744904,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "research/asc-x-dominance",
+   "head_sha": "73e8e3cd9ab8d37a6450cac7069b5b38e382293e"
+  },
+  "run": 49130744904
+ },
+ {
+  "id": 16683196453,
+  "name": "r104word-sylvan-5",
+  "size_in_bytes": 19335,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16683196453",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16683196453/zip",
+  "expired": false,
+  "created_at": "2026-12-13T15:56:36Z",
+  "expires_at": "2027-03-13T15:55:37Z",
+  "updated_at": "2026-12-13T15:56:36Z",
+  "digest": "sha256:8efe2a7d93b34c5661c4168836fde621c7559a8980ed7b47db6c0e324715adb3",
+  "workflow_run": {
+   "id": 49130744904,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "research/asc-x-dominance",
+   "head_sha": "73e8e3cd9ab8d37a6450cac7069b5b38e382293e"
+  },
+  "run": 49130744904
+ },
+ {
+  "id": 16683172340,
+  "name": "r104word-cudd-5",
+  "size_in_bytes": 17914,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16683172340",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16683172340/zip",
+  "expired": false,
+  "created_at": "2026-12-13T15:56:46Z",
+  "expires_at": "2027-03-13T15:55:37Z",
+  "updated_at": "2026-12-13T15:56:46Z",
+  "digest": "sha256:65cea8d92bef1ca0298af7b8fd5232dac801d5454933fd0f3299ff981c9d162c",
+  "workflow_run": {
+   "id": 49130744904,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "research/asc-x-dominance",
+   "head_sha": "73e8e3cd9ab8d37a6450cac7069b5b38e382293e"
+  },
+  "run": 49130744904
+ },
+ {
+  "id": 16683058763,
+  "name": "r104word-cudd-2",
+  "size_in_bytes": 18677,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16683058763",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16683058763/zip",
+  "expired": false,
+  "created_at": "2026-12-13T16:01:33Z",
+  "expires_at": "2027-03-13T15:55:37Z",
+  "updated_at": "2026-12-13T16:01:33Z",
+  "digest": "sha256:d8882e4852a763855cf93bbd20e12df8ae9f90dcf1ba2ac1a86e14266ec82a27",
+  "workflow_run": {
+   "id": 49130744904,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "research/asc-x-dominance",
+   "head_sha": "73e8e3cd9ab8d37a6450cac7069b5b38e382293e"
+  },
+  "run": 49130744904
+ },
+ {
+  "id": 16683047824,
+  "name": "r104word-cudd-6",
+  "size_in_bytes": 17552,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16683047824",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16683047824/zip",
+  "expired": false,
+  "created_at": "2026-12-13T15:56:47Z",
+  "expires_at": "2027-03-13T15:55:37Z",
+  "updated_at": "2026-12-13T15:56:47Z",
+  "digest": "sha256:441a6bee63bbc9cddcd9d0119bd73616cf9a4c17fcfdade2c5886892d12386a1",
+  "workflow_run": {
+   "id": 49130744904,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "research/asc-x-dominance",
+   "head_sha": "73e8e3cd9ab8d37a6450cac7069b5b38e382293e"
+  },
+  "run": 49130744904
+ },
+ {
+  "id": 16682828638,
+  "name": "r104word-sylvan-0",
+  "size_in_bytes": 19326,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16682828638",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16682828638/zip",
+  "expired": false,
+  "created_at": "2026-12-13T15:56:33Z",
+  "expires_at": "2027-03-13T15:55:37Z",
+  "updated_at": "2026-12-13T15:56:33Z",
+  "digest": "sha256:a8bfccd2fa37db845f572b2bd5c3fa8aaa6993babec4f7c4c0cd32a9b3b6e5ff",
+  "workflow_run": {
+   "id": 49130744904,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "research/asc-x-dominance",
+   "head_sha": "73e8e3cd9ab8d37a6450cac7069b5b38e382293e"
+  },
+  "run": 49130744904
+ },
+ {
+  "id": 16682789652,
+  "name": "r104word-sylvan-3",
+  "size_in_bytes": 19123,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16682789652",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16682789652/zip",
+  "expired": false,
+  "created_at": "2026-12-13T16:00:13Z",
+  "expires_at": "2027-03-13T15:55:37Z",
+  "updated_at": "2026-12-13T16:00:13Z",
+  "digest": "sha256:6f47685bd294758bb62263a07b8c54f557ae7057cadd95dcb74a0417d9f0eb65",
+  "workflow_run": {
+   "id": 49130744904,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "research/asc-x-dominance",
+   "head_sha": "73e8e3cd9ab8d37a6450cac7069b5b38e382293e"
+  },
+  "run": 49130744904
+ },
+ {
+  "id": 16682714328,
+  "name": "r104word-sylvan-4",
+  "size_in_bytes": 18373,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16682714328",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16682714328/zip",
+  "expired": false,
+  "created_at": "2026-12-13T15:56:22Z",
+  "expires_at": "2027-03-13T15:55:37Z",
+  "updated_at": "2026-12-13T15:56:22Z",
+  "digest": "sha256:b84b299f81b4b5dfbfb12c8d790ad50274d194d3448d47886253f8b65dd7ed26",
+  "workflow_run": {
+   "id": 49130744904,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "research/asc-x-dominance",
+   "head_sha": "73e8e3cd9ab8d37a6450cac7069b5b38e382293e"
+  },
+  "run": 49130744904
+ },
+ {
+  "id": 16682707896,
+  "name": "r104word-cudd-0",
+  "size_in_bytes": 18383,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16682707896",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16682707896/zip",
+  "expired": false,
+  "created_at": "2026-12-13T15:56:49Z",
+  "expires_at": "2027-03-13T15:55:37Z",
+  "updated_at": "2026-12-13T15:56:49Z",
+  "digest": "sha256:8f6fbec17ba2b92908a80cb8043d6fc8b3edacd54e8b2598399e8eaca7546eb7",
+  "workflow_run": {
+   "id": 49130744904,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "research/asc-x-dominance",
+   "head_sha": "73e8e3cd9ab8d37a6450cac7069b5b38e382293e"
+  },
+  "run": 49130744904
+ },
+ {
+  "id": 16682524647,
+  "name": "r104word-sylvan-2",
+  "size_in_bytes": 18889,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16682524647",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16682524647/zip",
+  "expired": false,
+  "created_at": "2026-12-13T16:02:42Z",
+  "expires_at": "2027-03-13T15:55:37Z",
+  "updated_at": "2026-12-13T16:02:42Z",
+  "digest": "sha256:e4c87a67c2f0d37bb94b1a9d363fbcbd66f18c3a4d79bb078e8d6d3dc04ab10b",
+  "workflow_run": {
+   "id": 49130744904,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "research/asc-x-dominance",
+   "head_sha": "73e8e3cd9ab8d37a6450cac7069b5b38e382293e"
+  },
+  "run": 49130744904
+ },
+ {
+  "id": 16696550975,
+  "name": "aa-promotion-clang++-cudd-1",
+  "size_in_bytes": 15396,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16696550975",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16696550975/zip",
+  "expired": false,
+  "created_at": "2026-12-13T20:45:16Z",
+  "expires_at": "2027-03-13T20:25:09Z",
+  "updated_at": "2026-12-13T20:45:16Z",
+  "digest": "sha256:2b015837563ce85047d759701a8ec9cb258b635e714b7c2d71f92721cac5d7c1",
+  "workflow_run": {
+   "id": 49159438604,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "feature/ascx-aa-promotion",
+   "head_sha": "a38fab352d0d1d80f9835293bab06dc06b2057ea"
+  },
+  "run": 49159438604
+ },
+ {
+  "id": 16696501178,
+  "name": "aa-promotion-g++-cudd-1",
+  "size_in_bytes": 15976,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16696501178",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16696501178/zip",
+  "expired": false,
+  "created_at": "2026-12-13T20:46:32Z",
+  "expires_at": "2027-03-13T20:25:09Z",
+  "updated_at": "2026-12-13T20:46:32Z",
+  "digest": "sha256:5670a3bbb888f17242c35c082dacb032b37659a14fa912660e3d0bfef5cdcd9d",
+  "workflow_run": {
+   "id": 49159438604,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "feature/ascx-aa-promotion",
+   "head_sha": "a38fab352d0d1d80f9835293bab06dc06b2057ea"
+  },
+  "run": 49159438604
+ },
+ {
+  "id": 16696447924,
+  "name": "aa-promotion-g++-sylvan-1",
+  "size_in_bytes": 16177,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16696447924",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16696447924/zip",
+  "expired": false,
+  "created_at": "2026-12-13T20:52:48Z",
+  "expires_at": "2027-03-13T20:25:09Z",
+  "updated_at": "2026-12-13T20:52:48Z",
+  "digest": "sha256:350839e2d75118a31ad3f510b64f661c5d983063ecbe54c95feab6bd3c4912cb",
+  "workflow_run": {
+   "id": 49159438604,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "feature/ascx-aa-promotion",
+   "head_sha": "a38fab352d0d1d80f9835293bab06dc06b2057ea"
+  },
+  "run": 49159438604
+ },
+ {
+  "id": 16696092495,
+  "name": "aa-promotion-clang++-sylvan-1",
+  "size_in_bytes": 16691,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16696092495",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16696092495/zip",
+  "expired": false,
+  "created_at": "2026-12-13T20:52:17Z",
+  "expires_at": "2027-03-13T20:25:09Z",
+  "updated_at": "2026-12-13T20:52:17Z",
+  "digest": "sha256:76a1e2427bb1c135bedfdab95b64217ed0fd0ca6a7f8f2dedb2fa02d5b34e6bd",
+  "workflow_run": {
+   "id": 49159438604,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "feature/ascx-aa-promotion",
+   "head_sha": "a38fab352d0d1d80f9835293bab06dc06b2057ea"
+  },
+  "run": 49159438604
+ },
+ {
+  "id": 16695770308,
+  "name": "aa-promotion-g++-sylvan-4",
+  "size_in_bytes": 19221,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16695770308",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16695770308/zip",
+  "expired": false,
+  "created_at": "2026-12-13T20:27:11Z",
+  "expires_at": "2027-03-13T20:25:09Z",
+  "updated_at": "2026-12-13T20:27:11Z",
+  "digest": "sha256:664ec946df6fb92ada209fd3a433a4c2ab4ac05eb00f9529651e1130a6c12905",
+  "workflow_run": {
+   "id": 49159438604,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "feature/ascx-aa-promotion",
+   "head_sha": "a38fab352d0d1d80f9835293bab06dc06b2057ea"
+  },
+  "run": 49159438604
+ },
+ {
+  "id": 16695745082,
+  "name": "aa-promotion-clang++-sylvan-6",
+  "size_in_bytes": 19603,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16695745082",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16695745082/zip",
+  "expired": false,
+  "created_at": "2026-12-13T20:28:02Z",
+  "expires_at": "2027-03-13T20:25:09Z",
+  "updated_at": "2026-12-13T20:28:02Z",
+  "digest": "sha256:db86d633ddcec378a8ad4d99b7b0b7d115bb01eb46f0954dc52778f7c7cdef82",
+  "workflow_run": {
+   "id": 49159438604,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "feature/ascx-aa-promotion",
+   "head_sha": "a38fab352d0d1d80f9835293bab06dc06b2057ea"
+  },
+  "run": 49159438604
+ },
+ {
+  "id": 16695741042,
+  "name": "aa-promotion-clang++-sylvan-3",
+  "size_in_bytes": 19482,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16695741042",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16695741042/zip",
+  "expired": false,
+  "created_at": "2026-12-13T20:30:57Z",
+  "expires_at": "2027-03-13T20:25:09Z",
+  "updated_at": "2026-12-13T20:30:57Z",
+  "digest": "sha256:c9af649a656f3d208ea369fe349e6560a6b323afd99c37c7a22c835f56a4dbed",
+  "workflow_run": {
+   "id": 49159438604,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "feature/ascx-aa-promotion",
+   "head_sha": "a38fab352d0d1d80f9835293bab06dc06b2057ea"
+  },
+  "run": 49159438604
+ },
+ {
+  "id": 16695720328,
+  "name": "aa-promotion-clang++-sylvan-5",
+  "size_in_bytes": 19451,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16695720328",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16695720328/zip",
+  "expired": false,
+  "created_at": "2026-12-13T20:26:13Z",
+  "expires_at": "2027-03-13T20:25:09Z",
+  "updated_at": "2026-12-13T20:26:13Z",
+  "digest": "sha256:0ec3ba278b300d7e654ecb9bcdc49bf3f28d9ac20430078d2e6fb6a3a090e8b5",
+  "workflow_run": {
+   "id": 49159438604,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "feature/ascx-aa-promotion",
+   "head_sha": "a38fab352d0d1d80f9835293bab06dc06b2057ea"
+  },
+  "run": 49159438604
+ },
+ {
+  "id": 16695701471,
+  "name": "aa-promotion-clang++-sylvan-2",
+  "size_in_bytes": 19046,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16695701471",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16695701471/zip",
+  "expired": false,
+  "created_at": "2026-12-13T20:33:17Z",
+  "expires_at": "2027-03-13T20:25:09Z",
+  "updated_at": "2026-12-13T20:33:17Z",
+  "digest": "sha256:135ba32446a3b45dc7b9cb544ff43200312f87b70a343d462b03cd2637de5f40",
+  "workflow_run": {
+   "id": 49159438604,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "feature/ascx-aa-promotion",
+   "head_sha": "a38fab352d0d1d80f9835293bab06dc06b2057ea"
+  },
+  "run": 49159438604
+ },
+ {
+  "id": 16695635912,
+  "name": "aa-promotion-clang++-cudd-4",
+  "size_in_bytes": 18258,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16695635912",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16695635912/zip",
+  "expired": false,
+  "created_at": "2026-12-13T20:28:21Z",
+  "expires_at": "2027-03-13T20:25:09Z",
+  "updated_at": "2026-12-13T20:28:21Z",
+  "digest": "sha256:f3e4ca07cdf0fb3a8653d7ebed37b4470c9ac510caf46fd3c81caec51a8f1f5a",
+  "workflow_run": {
+   "id": 49159438604,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "feature/ascx-aa-promotion",
+   "head_sha": "a38fab352d0d1d80f9835293bab06dc06b2057ea"
+  },
+  "run": 49159438604
+ },
+ {
+  "id": 16695601866,
+  "name": "aa-promotion-clang++-cudd-2",
+  "size_in_bytes": 18787,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16695601866",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16695601866/zip",
+  "expired": false,
+  "created_at": "2026-12-13T20:32:55Z",
+  "expires_at": "2027-03-13T20:25:09Z",
+  "updated_at": "2026-12-13T20:32:55Z",
+  "digest": "sha256:be0ed6dba830968f05ee0ea866b3a1f8775f6c39d75db331cf82eb6b7ca68dd4",
+  "workflow_run": {
+   "id": 49159438604,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "feature/ascx-aa-promotion",
+   "head_sha": "a38fab352d0d1d80f9835293bab06dc06b2057ea"
+  },
+  "run": 49159438604
+ },
+ {
+  "id": 16695525478,
+  "name": "aa-promotion-clang++-cudd-5",
+  "size_in_bytes": 18559,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16695525478",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16695525478/zip",
+  "expired": false,
+  "created_at": "2026-12-13T20:26:55Z",
+  "expires_at": "2027-03-13T20:25:09Z",
+  "updated_at": "2026-12-13T20:26:55Z",
+  "digest": "sha256:ad50ea7ac8f3a0bdc41686723c9182e880904037bc656da8586eaa21b22a6150",
+  "workflow_run": {
+   "id": 49159438604,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "feature/ascx-aa-promotion",
+   "head_sha": "a38fab352d0d1d80f9835293bab06dc06b2057ea"
+  },
+  "run": 49159438604
+ },
+ {
+  "id": 16695516573,
+  "name": "aa-promotion-g++-sylvan-6",
+  "size_in_bytes": 18943,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16695516573",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16695516573/zip",
+  "expired": false,
+  "created_at": "2026-12-13T20:27:12Z",
+  "expires_at": "2027-03-13T20:25:09Z",
+  "updated_at": "2026-12-13T20:27:12Z",
+  "digest": "sha256:9eb5312e027052258e35ea5b9bc610a94866b8ea600da647352ad2baece0755d",
+  "workflow_run": {
+   "id": 49159438604,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "feature/ascx-aa-promotion",
+   "head_sha": "a38fab352d0d1d80f9835293bab06dc06b2057ea"
+  },
+  "run": 49159438604
+ },
+ {
+  "id": 16695450592,
+  "name": "aa-promotion-g++-cudd-0",
+  "size_in_bytes": 18183,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16695450592",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16695450592/zip",
+  "expired": false,
+  "created_at": "2026-12-13T20:25:59Z",
+  "expires_at": "2027-03-13T20:25:09Z",
+  "updated_at": "2026-12-13T20:25:59Z",
+  "digest": "sha256:e8df32d337d7d417e2acca2246c6f73de5cce3205436842d8dea8e2203eb680b",
+  "workflow_run": {
+   "id": 49159438604,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "feature/ascx-aa-promotion",
+   "head_sha": "a38fab352d0d1d80f9835293bab06dc06b2057ea"
+  },
+  "run": 49159438604
+ },
+ {
+  "id": 16695388001,
+  "name": "aa-promotion-g++-cudd-2",
+  "size_in_bytes": 18376,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16695388001",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16695388001/zip",
+  "expired": false,
+  "created_at": "2026-12-13T20:33:42Z",
+  "expires_at": "2027-03-13T20:25:09Z",
+  "updated_at": "2026-12-13T20:33:42Z",
+  "digest": "sha256:717275ca1b2f0cc9bba4d8680ff9a8a0769311140c1b66e36c7bbc4abb7752f7",
+  "workflow_run": {
+   "id": 49159438604,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "feature/ascx-aa-promotion",
+   "head_sha": "a38fab352d0d1d80f9835293bab06dc06b2057ea"
+  },
+  "run": 49159438604
+ },
+ {
+  "id": 16695377264,
+  "name": "aa-promotion-clang++-cudd-3",
+  "size_in_bytes": 17394,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16695377264",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16695377264/zip",
+  "expired": false,
+  "created_at": "2026-12-13T20:36:30Z",
+  "expires_at": "2027-03-13T20:25:09Z",
+  "updated_at": "2026-12-13T20:36:30Z",
+  "digest": "sha256:1fc3b7eadce6603bc4797ef0a52d12f13ca763e1e0c5a938edad4b37615c19f6",
+  "workflow_run": {
+   "id": 49159438604,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "feature/ascx-aa-promotion",
+   "head_sha": "a38fab352d0d1d80f9835293bab06dc06b2057ea"
+  },
+  "run": 49159438604
+ },
+ {
+  "id": 16695251549,
+  "name": "aa-promotion-g++-cudd-6",
+  "size_in_bytes": 18690,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16695251549",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16695251549/zip",
+  "expired": false,
+  "created_at": "2026-12-13T20:27:56Z",
+  "expires_at": "2027-03-13T20:25:09Z",
+  "updated_at": "2026-12-13T20:27:56Z",
+  "digest": "sha256:179c98fe3c34227f453c34777b6924c908fc61e6e6521a684c3a7e1e5c67d775",
+  "workflow_run": {
+   "id": 49159438604,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "feature/ascx-aa-promotion",
+   "head_sha": "a38fab352d0d1d80f9835293bab06dc06b2057ea"
+  },
+  "run": 49159438604
+ },
+ {
+  "id": 16695174145,
+  "name": "aa-promotion-g++-sylvan-2",
+  "size_in_bytes": 19565,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16695174145",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16695174145/zip",
+  "expired": false,
+  "created_at": "2026-12-13T20:31:35Z",
+  "expires_at": "2027-03-13T20:25:09Z",
+  "updated_at": "2026-12-13T20:31:35Z",
+  "digest": "sha256:77cc55d8943d8964a6657a28b93230215f7c380c68f60aea265b0620ee91caa5",
+  "workflow_run": {
+   "id": 49159438604,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "feature/ascx-aa-promotion",
+   "head_sha": "a38fab352d0d1d80f9835293bab06dc06b2057ea"
+  },
+  "run": 49159438604
+ },
+ {
+  "id": 16695149168,
+  "name": "aa-promotion-g++-sylvan-3",
+  "size_in_bytes": 20043,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16695149168",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16695149168/zip",
+  "expired": false,
+  "created_at": "2026-12-13T20:30:51Z",
+  "expires_at": "2027-03-13T20:25:09Z",
+  "updated_at": "2026-12-13T20:30:51Z",
+  "digest": "sha256:6641c00fbbbe0bc7cdf7015f5689fc0c233f60eddc5a307b75e594b657c1129a",
+  "workflow_run": {
+   "id": 49159438604,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "feature/ascx-aa-promotion",
+   "head_sha": "a38fab352d0d1d80f9835293bab06dc06b2057ea"
+  },
+  "run": 49159438604
+ },
+ {
+  "id": 16694939535,
+  "name": "aa-promotion-clang++-sylvan-0",
+  "size_in_bytes": 18986,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16694939535",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16694939535/zip",
+  "expired": false,
+  "created_at": "2026-12-13T20:27:12Z",
+  "expires_at": "2027-03-13T20:25:09Z",
+  "updated_at": "2026-12-13T20:27:12Z",
+  "digest": "sha256:6b839d7e643aaabeeeb11782cdee13264869675848a259505f619789693a3b48",
+  "workflow_run": {
+   "id": 49159438604,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "feature/ascx-aa-promotion",
+   "head_sha": "a38fab352d0d1d80f9835293bab06dc06b2057ea"
+  },
+  "run": 49159438604
+ },
+ {
+  "id": 16694933997,
+  "name": "aa-promotion-g++-cudd-3",
+  "size_in_bytes": 17532,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16694933997",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16694933997/zip",
+  "expired": false,
+  "created_at": "2026-12-13T20:37:51Z",
+  "expires_at": "2027-03-13T20:25:09Z",
+  "updated_at": "2026-12-13T20:37:51Z",
+  "digest": "sha256:5f2feff961e65bee3190a9131c281739841d1a234cc1a8fbf8a6b5ebfc168bf6",
+  "workflow_run": {
+   "id": 49159438604,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "feature/ascx-aa-promotion",
+   "head_sha": "a38fab352d0d1d80f9835293bab06dc06b2057ea"
+  },
+  "run": 49159438604
+ },
+ {
+  "id": 16694924330,
+  "name": "aa-promotion-g++-cudd-4",
+  "size_in_bytes": 18196,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16694924330",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16694924330/zip",
+  "expired": false,
+  "created_at": "2026-12-13T20:26:14Z",
+  "expires_at": "2027-03-13T20:25:09Z",
+  "updated_at": "2026-12-13T20:26:14Z",
+  "digest": "sha256:abe4b2d8b89803ec6add01473f1d23232ffaf06afbc0d8ac338ba48a0caf8334",
+  "workflow_run": {
+   "id": 49159438604,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "feature/ascx-aa-promotion",
+   "head_sha": "a38fab352d0d1d80f9835293bab06dc06b2057ea"
+  },
+  "run": 49159438604
+ },
+ {
+  "id": 16694819038,
+  "name": "aa-promotion-clang++-sylvan-4",
+  "size_in_bytes": 18923,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16694819038",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16694819038/zip",
+  "expired": false,
+  "created_at": "2026-12-13T20:26:02Z",
+  "expires_at": "2027-03-13T20:25:09Z",
+  "updated_at": "2026-12-13T20:26:02Z",
+  "digest": "sha256:9bf3ad56843e03d499656256ed1d8a4b835f5c5bd0edd10796b0faff37586fa7",
+  "workflow_run": {
+   "id": 49159438604,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "feature/ascx-aa-promotion",
+   "head_sha": "a38fab352d0d1d80f9835293bab06dc06b2057ea"
+  },
+  "run": 49159438604
+ },
+ {
+  "id": 16694777935,
+  "name": "aa-promotion-clang++-cudd-0",
+  "size_in_bytes": 17804,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16694777935",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16694777935/zip",
+  "expired": false,
+  "created_at": "2026-12-13T20:27:09Z",
+  "expires_at": "2027-03-13T20:25:09Z",
+  "updated_at": "2026-12-13T20:27:09Z",
+  "digest": "sha256:a9ae8ca9929e83f7374ccc4741f6f20f2547597891ab1b2c3fc7087344dc90a5",
+  "workflow_run": {
+   "id": 49159438604,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "feature/ascx-aa-promotion",
+   "head_sha": "a38fab352d0d1d80f9835293bab06dc06b2057ea"
+  },
+  "run": 49159438604
+ },
+ {
+  "id": 16694599610,
+  "name": "aa-promotion-clang++-cudd-6",
+  "size_in_bytes": 17895,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16694599610",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16694599610/zip",
+  "expired": false,
+  "created_at": "2026-12-13T20:26:14Z",
+  "expires_at": "2027-03-13T20:25:09Z",
+  "updated_at": "2026-12-13T20:26:14Z",
+  "digest": "sha256:dd443594a9a24c6bd68e4af8d49b071f655228f4a0e270d9b1a5fe80b5c48eb4",
+  "workflow_run": {
+   "id": 49159438604,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "feature/ascx-aa-promotion",
+   "head_sha": "a38fab352d0d1d80f9835293bab06dc06b2057ea"
+  },
+  "run": 49159438604
+ },
+ {
+  "id": 16694588144,
+  "name": "aa-promotion-g++-cudd-5",
+  "size_in_bytes": 18823,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16694588144",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16694588144/zip",
+  "expired": false,
+  "created_at": "2026-12-13T20:26:18Z",
+  "expires_at": "2027-03-13T20:25:09Z",
+  "updated_at": "2026-12-13T20:26:18Z",
+  "digest": "sha256:9abd4a75ebdb57942cc5e7a6d57500ea28e7fe89822c427300e657f80d075786",
+  "workflow_run": {
+   "id": 49159438604,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "feature/ascx-aa-promotion",
+   "head_sha": "a38fab352d0d1d80f9835293bab06dc06b2057ea"
+  },
+  "run": 49159438604
+ },
+ {
+  "id": 16694568245,
+  "name": "aa-promotion-g++-sylvan-5",
+  "size_in_bytes": 19254,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16694568245",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16694568245/zip",
+  "expired": false,
+  "created_at": "2026-12-13T20:25:50Z",
+  "expires_at": "2027-03-13T20:25:09Z",
+  "updated_at": "2026-12-13T20:25:50Z",
+  "digest": "sha256:7f26123d7adc54d4becc116a41d4ba817c20672866a12c471379cf04b79028c5",
+  "workflow_run": {
+   "id": 49159438604,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "feature/ascx-aa-promotion",
+   "head_sha": "a38fab352d0d1d80f9835293bab06dc06b2057ea"
+  },
+  "run": 49159438604
+ },
+ {
+  "id": 16694164516,
+  "name": "aa-promotion-g++-sylvan-0",
+  "size_in_bytes": 19791,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16694164516",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16694164516/zip",
+  "expired": false,
+  "created_at": "2026-12-13T20:26:17Z",
+  "expires_at": "2027-03-13T20:25:09Z",
+  "updated_at": "2026-12-13T20:26:17Z",
+  "digest": "sha256:1fa30a0f8f6fed45ce8c50c8acfb7fd65bd3ee8546f3435c24069214e422cd31",
+  "workflow_run": {
+   "id": 49159438604,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "feature/ascx-aa-promotion",
+   "head_sha": "a38fab352d0d1d80f9835293bab06dc06b2057ea"
+  },
+  "run": 49159438604
+ },
+ {
+  "id": 16698286720,
+  "name": "aa-audited-g++-sylvan-1",
+  "size_in_bytes": 17292,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16698286720",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16698286720/zip",
+  "expired": false,
+  "created_at": "2026-12-13T21:31:21Z",
+  "expires_at": "2027-03-13T21:02:41Z",
+  "updated_at": "2026-12-13T21:31:21Z",
+  "digest": "sha256:9de50d45ae8f9f3eef58ff775ee7211db2ef65fb1b7c414c90b6cee814de0351",
+  "workflow_run": {
+   "id": 49163434037,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "main",
+   "head_sha": "4af219caface42fbabcb69619a9f26dd3f544438"
+  },
+  "run": 49163434037
+ },
+ {
+  "id": 16698010313,
+  "name": "aa-audited-clang++-cudd-1",
+  "size_in_bytes": 17186,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16698010313",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16698010313/zip",
+  "expired": false,
+  "created_at": "2026-12-13T21:21:45Z",
+  "expires_at": "2027-03-13T21:02:41Z",
+  "updated_at": "2026-12-13T21:21:45Z",
+  "digest": "sha256:b39ad8d9b303c54c9d204c950b40fdcaddf2fbea86528da2f53e8d6e272b7bbe",
+  "workflow_run": {
+   "id": 49163434037,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "main",
+   "head_sha": "4af219caface42fbabcb69619a9f26dd3f544438"
+  },
+  "run": 49163434037
+ },
+ {
+  "id": 16697900918,
+  "name": "aa-audited-g++-cudd-1",
+  "size_in_bytes": 17172,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16697900918",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16697900918/zip",
+  "expired": false,
+  "created_at": "2026-12-13T21:23:16Z",
+  "expires_at": "2027-03-13T21:02:41Z",
+  "updated_at": "2026-12-13T21:23:16Z",
+  "digest": "sha256:c674b01f8755d5fa4c915d409645aa5ffc1b29e80766f6b358993e96d46989ee",
+  "workflow_run": {
+   "id": 49163434037,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "main",
+   "head_sha": "4af219caface42fbabcb69619a9f26dd3f544438"
+  },
+  "run": 49163434037
+ },
+ {
+  "id": 16697664204,
+  "name": "aa-audited-clang++-sylvan-1",
+  "size_in_bytes": 17963,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16697664204",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16697664204/zip",
+  "expired": false,
+  "created_at": "2026-12-13T21:29:37Z",
+  "expires_at": "2027-03-13T21:02:41Z",
+  "updated_at": "2026-12-13T21:29:37Z",
+  "digest": "sha256:e7bfd2124ed74cbec7a6a323efa475bf4952314a90f03267b1997b5adc4f0a4d",
+  "workflow_run": {
+   "id": 49163434037,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "main",
+   "head_sha": "4af219caface42fbabcb69619a9f26dd3f544438"
+  },
+  "run": 49163434037
+ },
+ {
+  "id": 16697540258,
+  "name": "aa-audited-g++-cudd-0",
+  "size_in_bytes": 19477,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16697540258",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16697540258/zip",
+  "expired": false,
+  "created_at": "2026-12-13T21:03:50Z",
+  "expires_at": "2027-03-13T21:02:41Z",
+  "updated_at": "2026-12-13T21:03:50Z",
+  "digest": "sha256:68a971d3524ad22bd68d6ea40a63ed2ab227d2f3e519304a7e023a640a59b9db",
+  "workflow_run": {
+   "id": 49163434037,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "main",
+   "head_sha": "4af219caface42fbabcb69619a9f26dd3f544438"
+  },
+  "run": 49163434037
+ },
+ {
+  "id": 16697466893,
+  "name": "aa-audited-g++-cudd-3",
+  "size_in_bytes": 18930,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16697466893",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16697466893/zip",
+  "expired": false,
+  "created_at": "2026-12-13T21:13:09Z",
+  "expires_at": "2027-03-13T21:02:41Z",
+  "updated_at": "2026-12-13T21:13:09Z",
+  "digest": "sha256:e7ef6944c1e7a9ca2ac3b558ceaa92c6c94111d8dd0cfde134591926c3bf0d2d",
+  "workflow_run": {
+   "id": 49163434037,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "main",
+   "head_sha": "4af219caface42fbabcb69619a9f26dd3f544438"
+  },
+  "run": 49163434037
+ },
+ {
+  "id": 16697421607,
+  "name": "aa-audited-g++-sylvan-2",
+  "size_in_bytes": 20332,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16697421607",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16697421607/zip",
+  "expired": false,
+  "created_at": "2026-12-13T21:11:05Z",
+  "expires_at": "2027-03-13T21:02:41Z",
+  "updated_at": "2026-12-13T21:11:05Z",
+  "digest": "sha256:dd9ea190e3c90b848c2ac5f52470d39c5a0f9bcf9e6bcf0630ebaf9169ba5a8c",
+  "workflow_run": {
+   "id": 49163434037,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "main",
+   "head_sha": "4af219caface42fbabcb69619a9f26dd3f544438"
+  },
+  "run": 49163434037
+ },
+ {
+  "id": 16697360866,
+  "name": "aa-audited-clang++-cudd-6",
+  "size_in_bytes": 19748,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16697360866",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16697360866/zip",
+  "expired": false,
+  "created_at": "2026-12-13T21:05:15Z",
+  "expires_at": "2027-03-13T21:02:41Z",
+  "updated_at": "2026-12-13T21:05:15Z",
+  "digest": "sha256:8704f602571d1591a57da7f4495ea8981e5c9001b2e2b23aafb0816f5424f003",
+  "workflow_run": {
+   "id": 49163434037,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "main",
+   "head_sha": "4af219caface42fbabcb69619a9f26dd3f544438"
+  },
+  "run": 49163434037
+ },
+ {
+  "id": 16697356841,
+  "name": "aa-audited-clang++-sylvan-2",
+  "size_in_bytes": 20487,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16697356841",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16697356841/zip",
+  "expired": false,
+  "created_at": "2026-12-13T21:10:14Z",
+  "expires_at": "2027-03-13T21:02:41Z",
+  "updated_at": "2026-12-13T21:10:14Z",
+  "digest": "sha256:716d5e1d2fd46a5fa95d0404079a8b0d03b6356aa22179dfd3315e0e1fdbec84",
+  "workflow_run": {
+   "id": 49163434037,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "main",
+   "head_sha": "4af219caface42fbabcb69619a9f26dd3f544438"
+  },
+  "run": 49163434037
+ },
+ {
+  "id": 16697325969,
+  "name": "aa-audited-g++-sylvan-6",
+  "size_in_bytes": 20490,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16697325969",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16697325969/zip",
+  "expired": false,
+  "created_at": "2026-12-13T21:03:52Z",
+  "expires_at": "2027-03-13T21:02:41Z",
+  "updated_at": "2026-12-13T21:03:52Z",
+  "digest": "sha256:86d5233d353ff1c474eeac0400bb23fbff4a7900b70fe1e6a2ad3bb4a7d30ed3",
+  "workflow_run": {
+   "id": 49163434037,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "main",
+   "head_sha": "4af219caface42fbabcb69619a9f26dd3f544438"
+  },
+  "run": 49163434037
+ },
+ {
+  "id": 16697320263,
+  "name": "aa-audited-g++-sylvan-0",
+  "size_in_bytes": 20282,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16697320263",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16697320263/zip",
+  "expired": false,
+  "created_at": "2026-12-13T21:03:53Z",
+  "expires_at": "2027-03-13T21:02:41Z",
+  "updated_at": "2026-12-13T21:03:53Z",
+  "digest": "sha256:a6da87d153b317cee2dfd7a85b96ce7ebfaf93b9607c1dbe11bbbeff9fa31cc9",
+  "workflow_run": {
+   "id": 49163434037,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "main",
+   "head_sha": "4af219caface42fbabcb69619a9f26dd3f544438"
+  },
+  "run": 49163434037
+ },
+ {
+  "id": 16697310907,
+  "name": "aa-audited-clang++-sylvan-3",
+  "size_in_bytes": 20913,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16697310907",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16697310907/zip",
+  "expired": false,
+  "created_at": "2026-12-13T21:08:47Z",
+  "expires_at": "2027-03-13T21:02:41Z",
+  "updated_at": "2026-12-13T21:08:47Z",
+  "digest": "sha256:b60571520a0bfcfe13de2b834e911d6b7c4524cc9110ff6624fc4f3e0dca3134",
+  "workflow_run": {
+   "id": 49163434037,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "main",
+   "head_sha": "4af219caface42fbabcb69619a9f26dd3f544438"
+  },
+  "run": 49163434037
+ },
+ {
+  "id": 16697277340,
+  "name": "aa-audited-clang++-cudd-2",
+  "size_in_bytes": 19317,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16697277340",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16697277340/zip",
+  "expired": false,
+  "created_at": "2026-12-13T21:12:05Z",
+  "expires_at": "2027-03-13T21:02:41Z",
+  "updated_at": "2026-12-13T21:12:05Z",
+  "digest": "sha256:890894aeb6ec388e13add71edb77b2241af4bfb8955a92d6d57f16955fe412d2",
+  "workflow_run": {
+   "id": 49163434037,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "main",
+   "head_sha": "4af219caface42fbabcb69619a9f26dd3f544438"
+  },
+  "run": 49163434037
+ },
+ {
+  "id": 16697141949,
+  "name": "aa-audited-clang++-cudd-5",
+  "size_in_bytes": 19803,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16697141949",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16697141949/zip",
+  "expired": false,
+  "created_at": "2026-12-13T21:05:04Z",
+  "expires_at": "2027-03-13T21:02:41Z",
+  "updated_at": "2026-12-13T21:05:04Z",
+  "digest": "sha256:dd823ce1846a896221b92188a7528d2aa6a31bd6905af2c00ef5734780a4a62e",
+  "workflow_run": {
+   "id": 49163434037,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "main",
+   "head_sha": "4af219caface42fbabcb69619a9f26dd3f544438"
+  },
+  "run": 49163434037
+ },
+ {
+  "id": 16697056465,
+  "name": "aa-audited-clang++-sylvan-5",
+  "size_in_bytes": 20009,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16697056465",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16697056465/zip",
+  "expired": false,
+  "created_at": "2026-12-13T21:03:48Z",
+  "expires_at": "2027-03-13T21:02:41Z",
+  "updated_at": "2026-12-13T21:03:48Z",
+  "digest": "sha256:2b60d6ca6397c9128059c3bc1a29ca561407d36842bc7e1200f21b69f55453e8",
+  "workflow_run": {
+   "id": 49163434037,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "main",
+   "head_sha": "4af219caface42fbabcb69619a9f26dd3f544438"
+  },
+  "run": 49163434037
+ },
+ {
+  "id": 16697041765,
+  "name": "aa-audited-clang++-cudd-4",
+  "size_in_bytes": 19045,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16697041765",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16697041765/zip",
+  "expired": false,
+  "created_at": "2026-12-13T21:04:59Z",
+  "expires_at": "2027-03-13T21:02:41Z",
+  "updated_at": "2026-12-13T21:04:59Z",
+  "digest": "sha256:de1e75ab8cbe784c5a26a4a5c36edbddf6b20c7c19b4de0e142f9c2fc1094cbe",
+  "workflow_run": {
+   "id": 49163434037,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "main",
+   "head_sha": "4af219caface42fbabcb69619a9f26dd3f544438"
+  },
+  "run": 49163434037
+ },
+ {
+  "id": 16696946250,
+  "name": "aa-audited-clang++-sylvan-0",
+  "size_in_bytes": 20079,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16696946250",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16696946250/zip",
+  "expired": false,
+  "created_at": "2026-12-13T21:05:01Z",
+  "expires_at": "2027-03-13T21:02:41Z",
+  "updated_at": "2026-12-13T21:05:01Z",
+  "digest": "sha256:7f7716dc2d8490c5280a00ec861ee477049119d28af305c25e9a71a53b930d45",
+  "workflow_run": {
+   "id": 49163434037,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "main",
+   "head_sha": "4af219caface42fbabcb69619a9f26dd3f544438"
+  },
+  "run": 49163434037
+ },
+ {
+  "id": 16696896589,
+  "name": "aa-audited-g++-sylvan-4",
+  "size_in_bytes": 19870,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16696896589",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16696896589/zip",
+  "expired": false,
+  "created_at": "2026-12-13T21:04:02Z",
+  "expires_at": "2027-03-13T21:02:41Z",
+  "updated_at": "2026-12-13T21:04:02Z",
+  "digest": "sha256:acff137c66bc4ae5ded574da83e515ef9e8b459f488d4e6eac609aff5f215909",
+  "workflow_run": {
+   "id": 49163434037,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "main",
+   "head_sha": "4af219caface42fbabcb69619a9f26dd3f544438"
+  },
+  "run": 49163434037
+ },
+ {
+  "id": 16696867582,
+  "name": "aa-audited-g++-cudd-6",
+  "size_in_bytes": 19040,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16696867582",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16696867582/zip",
+  "expired": false,
+  "created_at": "2026-12-13T21:04:00Z",
+  "expires_at": "2027-03-13T21:02:41Z",
+  "updated_at": "2026-12-13T21:04:00Z",
+  "digest": "sha256:1751c494eb976e691ea67382c999f72f9c9dc68ad4f0f9db74bcdf0585350832",
+  "workflow_run": {
+   "id": 49163434037,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "main",
+   "head_sha": "4af219caface42fbabcb69619a9f26dd3f544438"
+  },
+  "run": 49163434037
+ },
+ {
+  "id": 16696851800,
+  "name": "aa-audited-clang++-sylvan-6",
+  "size_in_bytes": 20353,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16696851800",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16696851800/zip",
+  "expired": false,
+  "created_at": "2026-12-13T21:04:39Z",
+  "expires_at": "2027-03-13T21:02:41Z",
+  "updated_at": "2026-12-13T21:04:39Z",
+  "digest": "sha256:c01b0d4bd3a7f3a25f4c2f47370bd59c08a43de31333a76c29bfd888932810d2",
+  "workflow_run": {
+   "id": 49163434037,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "main",
+   "head_sha": "4af219caface42fbabcb69619a9f26dd3f544438"
+  },
+  "run": 49163434037
+ },
+ {
+  "id": 16696806961,
+  "name": "aa-audited-g++-cudd-4",
+  "size_in_bytes": 19207,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16696806961",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16696806961/zip",
+  "expired": false,
+  "created_at": "2026-12-13T21:03:58Z",
+  "expires_at": "2027-03-13T21:02:41Z",
+  "updated_at": "2026-12-13T21:03:58Z",
+  "digest": "sha256:680adebdf8bedaffff9897ee245fe1c502d097ca4bb68f177a8f18c8c6f4142e",
+  "workflow_run": {
+   "id": 49163434037,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "main",
+   "head_sha": "4af219caface42fbabcb69619a9f26dd3f544438"
+  },
+  "run": 49163434037
+ },
+ {
+  "id": 16696733920,
+  "name": "aa-audited-clang++-cudd-3",
+  "size_in_bytes": 19139,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16696733920",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16696733920/zip",
+  "expired": false,
+  "created_at": "2026-12-13T21:13:28Z",
+  "expires_at": "2027-03-13T21:02:41Z",
+  "updated_at": "2026-12-13T21:13:28Z",
+  "digest": "sha256:1ea2ac0aa0168799f4efae3d7dfdfa4c3b2e203e54f9a328503f336650f28d58",
+  "workflow_run": {
+   "id": 49163434037,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "main",
+   "head_sha": "4af219caface42fbabcb69619a9f26dd3f544438"
+  },
+  "run": 49163434037
+ },
+ {
+  "id": 16696604061,
+  "name": "aa-audited-clang++-cudd-0",
+  "size_in_bytes": 19753,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16696604061",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16696604061/zip",
+  "expired": false,
+  "created_at": "2026-12-13T21:04:07Z",
+  "expires_at": "2027-03-13T21:02:41Z",
+  "updated_at": "2026-12-13T21:04:07Z",
+  "digest": "sha256:8717a05ee9a573477288e08834238592ee94316fff519f5d87067119bb55144a",
+  "workflow_run": {
+   "id": 49163434037,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "main",
+   "head_sha": "4af219caface42fbabcb69619a9f26dd3f544438"
+  },
+  "run": 49163434037
+ },
+ {
+  "id": 16696563234,
+  "name": "aa-audited-g++-sylvan-3",
+  "size_in_bytes": 20538,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16696563234",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16696563234/zip",
+  "expired": false,
+  "created_at": "2026-12-13T21:08:33Z",
+  "expires_at": "2027-03-13T21:02:41Z",
+  "updated_at": "2026-12-13T21:08:33Z",
+  "digest": "sha256:76eff42539347a7ba3312fea14088d23ad8bd666822a9368ff281d1a8abee259",
+  "workflow_run": {
+   "id": 49163434037,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "main",
+   "head_sha": "4af219caface42fbabcb69619a9f26dd3f544438"
+  },
+  "run": 49163434037
+ },
+ {
+  "id": 16696542618,
+  "name": "aa-audited-g++-sylvan-5",
+  "size_in_bytes": 20912,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16696542618",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16696542618/zip",
+  "expired": false,
+  "created_at": "2026-12-13T21:03:52Z",
+  "expires_at": "2027-03-13T21:02:41Z",
+  "updated_at": "2026-12-13T21:03:52Z",
+  "digest": "sha256:9aa4c0d03a06af0f1a065900dfbaebb813d86ff129a862c345da67cc21a98d38",
+  "workflow_run": {
+   "id": 49163434037,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "main",
+   "head_sha": "4af219caface42fbabcb69619a9f26dd3f544438"
+  },
+  "run": 49163434037
+ },
+ {
+  "id": 16696174795,
+  "name": "aa-audited-g++-cudd-2",
+  "size_in_bytes": 19474,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16696174795",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16696174795/zip",
+  "expired": false,
+  "created_at": "2026-12-13T21:11:33Z",
+  "expires_at": "2027-03-13T21:02:41Z",
+  "updated_at": "2026-12-13T21:11:33Z",
+  "digest": "sha256:6aab8bc76dbbab7c6493effc5ec2a479437a20f628748b4bccf8d480e83cbaf0",
+  "workflow_run": {
+   "id": 49163434037,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "main",
+   "head_sha": "4af219caface42fbabcb69619a9f26dd3f544438"
+  },
+  "run": 49163434037
+ },
+ {
+  "id": 16695954182,
+  "name": "aa-audited-g++-cudd-5",
+  "size_in_bytes": 19512,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16695954182",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16695954182/zip",
+  "expired": false,
+  "created_at": "2026-12-13T21:04:03Z",
+  "expires_at": "2027-03-13T21:02:41Z",
+  "updated_at": "2026-12-13T21:04:03Z",
+  "digest": "sha256:3ed46206565b8517a9c130ccdc471ba277bcb891260069ed6495b78a52612889",
+  "workflow_run": {
+   "id": 49163434037,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "main",
+   "head_sha": "4af219caface42fbabcb69619a9f26dd3f544438"
+  },
+  "run": 49163434037
+ },
+ {
+  "id": 16695899475,
+  "name": "aa-audited-clang++-sylvan-4",
+  "size_in_bytes": 20201,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16695899475",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16695899475/zip",
+  "expired": false,
+  "created_at": "2026-12-13T21:04:58Z",
+  "expires_at": "2027-03-13T21:02:41Z",
+  "updated_at": "2026-12-13T21:04:58Z",
+  "digest": "sha256:82d1f09b64ff12f2bedb04d6c838a746f6440db4643eb498d2ea369d6a674053",
+  "workflow_run": {
+   "id": 49163434037,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "main",
+   "head_sha": "4af219caface42fbabcb69619a9f26dd3f544438"
+  },
+  "run": 49163434037
+ },
+ {
+  "id": 16721996691,
+  "name": "rc-package-verification-clang++",
+  "size_in_bytes": 309,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16721996691",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16721996691/zip",
+  "expired": false,
+  "created_at": "2026-12-14T06:01:38Z",
+  "expires_at": "2027-03-14T06:00:58Z",
+  "updated_at": "2026-12-14T06:01:38Z",
+  "digest": "sha256:9a171d81963924d11be66cdfae177ee39bdb9dd700c8d1ab2c7cad64c6646532",
+  "workflow_run": {
+   "id": 49223732151,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "main",
+   "head_sha": "17c4253f06dbd9f5fa78003dda0d42b2e0321888"
+  },
+  "run": 49223732151
+ },
+ {
+  "id": 16721763257,
+  "name": "rc-package-verification-g++",
+  "size_in_bytes": 309,
+  "url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16721763257",
+  "archive_download_url": "https://api.github.com/repos/SaridakisStamatisChristos/AdaptiveStateCompression/actions/artifacts/16721763257/zip",
+  "expired": false,
+  "created_at": "2026-12-14T06:01:37Z",
+  "expires_at": "2027-03-14T06:00:58Z",
+  "updated_at": "2026-12-14T06:01:37Z",
+  "digest": "sha256:9a171d81963924d11be66cdfae177ee39bdb9dd700c8d1ab2c7cad64c6646532",
+  "workflow_run": {
+   "id": 49223732151,
+   "repository_id": 1493925946,
+   "head_repository_id": 1493925946,
+   "head_branch": "main",
+   "head_sha": "17c4253f06dbd9f5fa78003dda0d42b2e0321888"
+  },
+  "run": 49223732151
+ }
+]
